@@ -1,1 +1,436 @@
-/* CSS utama Mathick */
+
+/* =========================================
+   MATHICK - MAIN STYLESHEET
+   Every Tick Counts in Math.
+========================================= */
+
+/* 1. WARNA DAN PENGATURAN DASAR */
+:root {
+    --blue: #073477;
+    --blue-dark: #05285C;
+    --blue-light: #EAF1FA;
+
+    --orange: #C95A00;
+    --orange-light: #FFF0E4;
+
+    --green: #08752B;
+    --green-light: #E8F5EC;
+
+    --white: #FFFFFF;
+    --background: #F4F7FB;
+    --text: #26364A;
+    --muted: #68778B;
+    --border: #E3E9F1;
+
+    --shadow: 0 8px 24px rgba(7, 52, 119, 0.08);
+    --radius: 16px;
+}
+
+/* 2. RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+/* 3. HEADER */
+.site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.site-header .container {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo img {
+    display: block;
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+.main-nav a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: var(--orange);
+}
+
+.admin-link {
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.admin-link:hover {
+    color: var(--white);
+    background: var(--blue);
+}
+
+/* 4. HERO */
+.hero {
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(8, 117, 43, 0.08),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #F4F7FB 0%,
+            #FFFFFF 65%,
+            #FFF5EC 100%
+        );
+
+    padding: 105px 0 115px;
+    text-align: center;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    color: var(--blue-dark);
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero-description {
+    max-width: 650px;
+    margin: 0 auto 32px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.button-primary {
+    display: inline-block;
+    background: var(--blue);
+    color: var(--white);
+    padding: 13px 30px;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.button-primary:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+}
+
+/* 5. BAGIAN UMUM */
+.section {
+    padding: 85px 0;
+}
+
+.section-light {
+    background: var(--background);
+}
+
+.section h2 {
+    color: var(--blue-dark);
+    font-size: clamp(27px, 4vw, 36px);
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 650px;
+    margin-bottom: 38px;
+}
+
+/* 6. KARTU JENJANG */
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.level-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: 0.25s ease;
+}
+
+.level-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+}
+
+.level-card h3 {
+    color: var(--blue);
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.level-card:nth-child(2) h3 {
+    color: var(--orange);
+}
+
+.level-card:nth-child(3) h3 {
+    color: var(--green);
+}
+
+.level-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 7. KARTU FITUR */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    transition: 0.25s ease;
+    border-top: 4px solid var(--blue);
+}
+
+.feature-card:nth-child(2),
+.feature-card:nth-child(5) {
+    border-top-color: var(--orange);
+}
+
+.feature-card:nth-child(3),
+.feature-card:nth-child(6) {
+    border-top-color: var(--green);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    color: var(--blue-dark);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 8. BIDANG MATEMATIKA */
+.domain-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.domain-list span {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--blue);
+    border: 1px solid #D5E2F3;
+    border-radius: 30px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.domain-list span:nth-child(2),
+.domain-list span:nth-child(5) {
+    background: var(--orange-light);
+    color: var(--orange);
+    border-color: #F4D5BE;
+}
+
+.domain-list span:nth-child(3),
+.domain-list span:nth-child(6) {
+    background: var(--green-light);
+    color: var(--green);
+    border-color: #CDE8D5;
+}
+
+/* 9. FOOTER */
+.site-footer {
+    background: var(--blue-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 48px 0 28px;
+}
+
+.site-footer .logo {
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.site-footer .logo img {
+    width: 180px;
+}
+
+.site-footer p {
+    color: #E1EAF6;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.site-footer .copyright {
+    color: #B9C9DF;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    margin-top: 28px;
+    padding-top: 20px;
+    font-size: 12px;
+}
+
+/* 10. RESPONSIVE TABLET */
+@media (max-width: 900px) {
+    .site-header .container {
+        flex-wrap: wrap;
+        padding: 16px 0;
+        gap: 16px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .level-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 11. RESPONSIVE HP */
+@media (max-width: 560px) {
+    .container {
+        width: 90%;
+    }
+
+    .site-header .container {
+        justify-content: center;
+    }
+
+    .logo img {
+        width: 165px;
+    }
+
+    .main-nav {
+        gap: 10px 18px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .admin-link {
+        padding: 7px 15px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 75px 0 85px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .level-grid,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .level-card {
+        padding: 24px 16px;
+    }
+
+    .feature-card {
+        padding: 24px;
+    }
+
+    .domain-list {
+        gap: 10px;
+    }
+
+    .domain-list span {
+        font-size: 12px;
+        padding: 9px 14px;
+    }
+}
