@@ -4,21 +4,46 @@
    Every Tick Counts in Math.
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
-    // 1. Memperbarui tahun copyright secara otomatis
-    const copyright = document.querySelector(".copyright");
+    console.log("Mathick berhasil dimuat.");
 
-    if (copyright) {
-        const currentYear = new Date().getFullYear();
+    // Memeriksa koneksi Supabase
+    const supabase = window.mathickSupabase;
 
-        copyright.innerHTML = copyright.innerHTML.replace(
-            /©\s*\d{4}/,
-            "© " + currentYear
-        );
+    if (!supabase) {
+        console.error("Koneksi Supabase belum tersedia.");
+        return;
     }
 
-    // 2. Memastikan JavaScript Mathick berjalan
-    console.log("Mathick berhasil dimuat.");
+    console.log("Koneksi Supabase berhasil disiapkan.");
+
+    // Menguji tabel education_levels
+    const { data: levels, error: levelError } =
+        await supabase
+            .from("education_levels")
+            .select("*");
+
+    if (levelError) {
+        console.error("Gagal membaca education_levels:", levelError.message);
+    } else {
+        console.log("Jenjang pendidikan:", levels.length, "data");
+        console.table(levels);
+    }
+
+    // Menguji tabel domains
+    const { data: domains, error: domainError } =
+        await supabase
+            .from("domains")
+            .select("*");
+
+    if (domainError) {
+        console.error("Gagal membaca domains:", domainError.message);
+    } else {
+        console.log("Bidang matematika:", domains.length, "data");
+        console.table(domains);
+    }
+
+    console.log("Pengujian database Mathick selesai.");
 
 });
