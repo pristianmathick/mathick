@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -74,6 +74,13 @@
             font-size: 18px;
         }
 
+        .section-note {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: -10px 0 18px;
+        }
+
         label {
             display: block;
             font-size: 14px;
@@ -81,7 +88,8 @@
             margin-bottom: 8px;
         }
 
-        input, textarea {
+        input[type="text"],
+        textarea {
             width: 100%;
             padding: 12px;
             border: 1px solid #d8e0e8;
@@ -97,9 +105,84 @@
             line-height: 1.6;
         }
 
-        input:focus, textarea:focus {
+        input:focus,
+        textarea:focus {
             outline: 2px solid #ff8a00;
             border-color: transparent;
+        }
+
+        .category-group {
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 15px;
+            margin-bottom: 16px;
+        }
+
+        .category-group h4 {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .check-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 13px;
+            font-weight: normal;
+            line-height: 1.5;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .check-item input {
+            margin-top: 2px;
+            accent-color: #10243A;
+        }
+
+        .grade-level {
+            margin-bottom: 15px;
+        }
+
+        .grade-level strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .domain-block {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 13px;
+            margin-bottom: 12px;
+        }
+
+        .domain-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .topic-block {
+            margin: 10px 0 10px 12px;
+            padding-left: 12px;
+            border-left: 2px solid #e2e8f0;
+        }
+
+        .topic-title {
+            font-weight: normal;
+            margin-bottom: 8px;
+        }
+
+        .subtopic-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 9px;
+            margin: 8px 0 8px 20px;
         }
 
         .checkbox-row {
@@ -253,6 +336,7 @@
             <input
                 type="text"
                 id="slug"
+                maxlength="255"
                 placeholder="bilangan-rasional"
                 required
             >
@@ -276,6 +360,45 @@
                 id="cover"
                 placeholder="Alamat gambar atau URL gambar (opsional)"
             >
+
+            <hr style="border:0;border-top:1px solid #e2e8f0;margin:10px 0 22px">
+
+            <h3 style="margin-bottom:8px">Kategori Materi</h3>
+
+            <p class="section-note">
+                Pilih jenjang, kelas, dan subtopik yang sesuai dengan materi.
+                Materi dapat memiliki lebih dari satu pilihan.
+            </p>
+
+            <div class="category-group">
+                <h4>1. Jenjang Pendidikan</h4>
+                <div id="levelOptions" class="check-grid">
+                    Memuat jenjang pendidikan...
+                </div>
+            </div>
+
+            <div class="category-group">
+                <h4>2. Kelas</h4>
+                <p class="section-note">
+                    Pilihan kelas akan mengikuti jenjang pendidikan yang dipilih.
+                </p>
+                <div id="gradeOptions">
+                    Pilih jenjang pendidikan terlebih dahulu.
+                </div>
+            </div>
+
+            <div class="category-group">
+                <h4>3. Bidang, Topik, dan Subtopik Matematika</h4>
+                <p class="section-note">
+                    Centang subtopik yang berkaitan dengan materi.
+                    Bidang dan topik mengikuti susunan kategori yang tersedia.
+                </p>
+                <div id="topicOptions">
+                    Memuat bidang matematika...
+                </div>
+            </div>
+
+            <hr style="border:0;border-top:1px solid #e2e8f0;margin:22px 0">
 
             <div class="checkbox-row">
                 <input type="checkbox" id="published" checked>
@@ -341,7 +464,8 @@
 <script src="../assets/js/supabase.js"></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", async function() {
+
+document.addEventListener("DOMContentLoaded", async function () {
 
     const supabase = window.mathickSupabase;
 
@@ -352,7 +476,19 @@ document.addEventListener("DOMContentLoaded", async function() {
     const saveButton = document.getElementById("saveButton");
     const cancelButton = document.getElementById("cancelButton");
 
+    const titleInput = document.getElementById("title");
+    const slugInput = document.getElementById("slug");
+
+    let educationLevels = [];
+    let grades = [];
+    let domains = [];
+    let topics = [];
+    let subtopics = [];
+
+    // =====================================
     // MEMERIKSA AKSES ADMIN
+    // =====================================
+
     async function checkAdmin() {
 
         if (!supabase) {
@@ -380,11 +516,11 @@ document.addEventListener("DOMContentLoaded", async function() {
         return true;
     }
 
+    // =====================================
     // MEMBUAT SLUG OTOMATIS
-    const titleInput = document.getElementById("title");
-    const slugInput = document.getElementById("slug");
+    // =====================================
 
-    titleInput.addEventListener("input", function() {
+    titleInput.addEventListener("input", function () {
 
         if (!document.getElementById("materialId").value) {
 
@@ -395,10 +531,471 @@ document.addEventListener("DOMContentLoaded", async function() {
                 .replace(/[\u0300-\u036f]/g, "")
                 .replace(/[^a-z0-9]+/g, "-")
                 .replace(/^-|-$/g, "");
+
         }
+
     });
 
+    // =====================================
+    // MEMBUAT CHECKBOX
+    // =====================================
+
+    function createCheckbox(container, name, value, checked = false) {
+
+        const label = document.createElement("label");
+        label.className = "check-item";
+
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = name;
+        input.value = value;
+        input.checked = checked;
+
+        const text = document.createElement("span");
+        text.textContent = "";
+
+        label.append(input, text);
+        container.appendChild(label);
+
+        return input;
+    }
+
+    function createNamedCheckbox(container, name, value, text, checked = false) {
+
+        const label = document.createElement("label");
+        label.className = "check-item";
+
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = name;
+        input.value = value;
+        input.checked = checked;
+
+        const span = document.createElement("span");
+        span.textContent = text;
+
+        label.append(input, span);
+        container.appendChild(label);
+
+        return input;
+    }
+
+    // =====================================
+    // MEMUAT DATA KATEGORI DARI SUPABASE
+    // =====================================
+
+    async function loadCategories() {
+
+        const results = await Promise.all([
+
+            supabase.from("education_levels")
+                .select("*")
+                .order("sort_order"),
+
+            supabase.from("grades")
+                .select("*")
+                .order("sort_order"),
+
+            supabase.from("domains")
+                .select("*")
+                .order("sort_order"),
+
+            supabase.from("topics")
+                .select("*")
+                .order("sort_order"),
+
+            supabase.from("subtopics")
+                .select("*")
+                .order("sort_order")
+
+        ]);
+
+        const tableNames = [
+            "education_levels",
+            "grades",
+            "domains",
+            "topics",
+            "subtopics"
+        ];
+
+        for (let i = 0; i < results.length; i++) {
+
+            if (results[i].error) {
+                throw new Error(
+                    "Gagal memuat " + tableNames[i] + ": " +
+                    results[i].error.message
+                );
+            }
+
+        }
+
+        educationLevels = results[0].data || [];
+        grades = results[1].data || [];
+        domains = results[2].data || [];
+        topics = results[3].data || [];
+        subtopics = results[4].data || [];
+
+        renderLevels();
+        renderGrades();
+        renderTopics();
+    }
+
+    // =====================================
+    // MENAMPILKAN JENJANG
+    // =====================================
+
+    function renderLevels(selectedIds = []) {
+
+        const container = document.getElementById("levelOptions");
+        container.replaceChildren();
+
+        if (educationLevels.length === 0) {
+            container.textContent = "Belum ada data jenjang pendidikan.";
+            return;
+        }
+
+        educationLevels.forEach(function (level) {
+
+            createNamedCheckbox(
+                container,
+                "level",
+                level.id,
+                level.name,
+                selectedIds.includes(level.id)
+            );
+
+        });
+
+        container.addEventListener("change", handleLevelChange, { once: true });
+    }
+
+    function handleLevelChange() {
+
+        const selectedLevels = getCheckedValues("level");
+
+        const currentGrades = getCheckedValues("grade");
+
+        const allowedGrades = grades
+            .filter(grade => selectedLevels.includes(grade.education_level_id))
+            .map(grade => grade.id);
+
+        const retainedGrades = currentGrades.filter(
+            id => allowedGrades.includes(id)
+        );
+
+        renderGrades(retainedGrades);
+    }
+
+    // =====================================
+    // MENAMPILKAN KELAS
+    // =====================================
+
+    function renderGrades(selectedIds = []) {
+
+        const container = document.getElementById("gradeOptions");
+        container.replaceChildren();
+
+        const selectedLevels = getCheckedValues("level");
+
+        if (selectedLevels.length === 0) {
+            container.textContent = "Pilih jenjang pendidikan terlebih dahulu.";
+            return;
+        }
+
+        selectedLevels.forEach(function (levelId) {
+
+            const level = educationLevels.find(item => item.id === levelId);
+
+            if (!level) return;
+
+            const group = document.createElement("div");
+            group.className = "grade-level";
+
+            const heading = document.createElement("strong");
+            heading.textContent = level.name;
+
+            const options = document.createElement("div");
+            options.className = "check-grid";
+
+            const levelGrades = grades.filter(
+                grade => grade.education_level_id === levelId
+            );
+
+            if (levelGrades.length === 0) {
+
+                const note = document.createElement("p");
+                note.textContent = "Tidak ada pilihan kelas.";
+                note.style.fontSize = "13px";
+                note.style.color = "#64748b";
+                options.appendChild(note);
+
+            } else {
+
+                levelGrades.forEach(function (grade) {
+
+                    createNamedCheckbox(
+                        options,
+                        "grade",
+                        grade.id,
+                        grade.name,
+                        selectedIds.includes(grade.id)
+                    );
+
+                });
+
+            }
+
+            group.append(heading, options);
+            container.appendChild(group);
+
+        });
+
+    }
+
+    // =====================================
+    // MENAMPILKAN BIDANG, TOPIK, SUBTOPIK
+    // =====================================
+
+    function renderTopics(selectedIds = []) {
+
+        const container = document.getElementById("topicOptions");
+        container.replaceChildren();
+
+        if (domains.length === 0) {
+            container.textContent = "Belum ada bidang matematika.";
+            return;
+        }
+
+        domains.forEach(function (domain) {
+
+            const domainBlock = document.createElement("div");
+            domainBlock.className = "domain-block";
+
+            const domainTitle = document.createElement("div");
+            domainTitle.className = "domain-title";
+            domainTitle.textContent = domain.name;
+
+            domainBlock.appendChild(domainTitle);
+
+            const domainTopics = topics.filter(
+                topic => topic.domain_id === domain.id
+            );
+
+            if (domainTopics.length === 0) {
+
+                const note = document.createElement("p");
+                note.textContent = "Belum ada topik pada bidang ini.";
+                note.style.fontSize = "12px";
+                note.style.color = "#94a3b8";
+
+                domainBlock.appendChild(note);
+
+            }
+
+            domainTopics.forEach(function (topic) {
+
+                const topicBlock = document.createElement("div");
+                topicBlock.className = "topic-block";
+
+                const topicTitle = document.createElement("div");
+                topicTitle.className = "topic-title";
+                topicTitle.textContent = topic.name;
+
+                topicBlock.appendChild(topicTitle);
+
+                const topicSubtopics = subtopics.filter(
+                    subtopic => subtopic.topic_id === topic.id
+                );
+
+                if (topicSubtopics.length === 0) {
+
+                    const note = document.createElement("p");
+                    note.textContent = "Belum ada subtopik.";
+                    note.style.fontSize = "12px";
+                    note.style.color = "#94a3b8";
+
+                    topicBlock.appendChild(note);
+
+                } else {
+
+                    const subtopicList = document.createElement("div");
+                    subtopicList.className = "subtopic-list";
+
+                    topicSubtopics.forEach(function (subtopic) {
+
+                        createNamedCheckbox(
+                            subtopicList,
+                            "subtopic",
+                            subtopic.id,
+                            subtopic.name,
+                            selectedIds.includes(subtopic.id)
+                        );
+
+                    });
+
+                    topicBlock.appendChild(subtopicList);
+
+                }
+
+                domainBlock.appendChild(topicBlock);
+
+            });
+
+            container.appendChild(domainBlock);
+
+        });
+
+    }
+
+    // =====================================
+    // MENGAMBIL CHECKBOX YANG DIPILIH
+    // =====================================
+
+    function getCheckedValues(name) {
+
+        return Array.from(
+            document.querySelectorAll(
+                'input[name="' + name + '"]:checked'
+            )
+        ).map(input => input.value);
+
+    }
+
+    // =====================================
+    // MENYIMPAN KATEGORI MATERI
+    // =====================================
+
+    async function saveMaterialCategories(materialId) {
+
+        const levels = getCheckedValues("level");
+        const selectedGrades = getCheckedValues("grade");
+        const selectedSubtopics = getCheckedValues("subtopic");
+
+        // Hapus hubungan kategori lama
+
+        const tables = [
+            "material_levels",
+            "material_grades",
+            "material_subtopics"
+        ];
+
+        for (const table of tables) {
+
+            const { error } = await supabase
+                .from(table)
+                .delete()
+                .eq("material_id", materialId);
+
+            if (error) {
+                throw new Error(
+                    "Gagal memperbarui kategori " + table + ": " +
+                    error.message
+                );
+            }
+
+        }
+
+        // Simpan jenjang
+
+        if (levels.length > 0) {
+
+            const rows = levels.map(id => ({
+                material_id: materialId,
+                education_level_id: id
+            }));
+
+            const { error } = await supabase
+                .from("material_levels")
+                .insert(rows);
+
+            if (error) throw error;
+
+        }
+
+        // Simpan kelas
+
+        if (selectedGrades.length > 0) {
+
+            const rows = selectedGrades.map(id => ({
+                material_id: materialId,
+                grade_id: id
+            }));
+
+            const { error } = await supabase
+                .from("material_grades")
+                .insert(rows);
+
+            if (error) throw error;
+
+        }
+
+        // Simpan subtopik
+
+        if (selectedSubtopics.length > 0) {
+
+            const rows = selectedSubtopics.map(id => ({
+                material_id: materialId,
+                subtopic_id: id
+            }));
+
+            const { error } = await supabase
+                .from("material_subtopics")
+                .insert(rows);
+
+            if (error) throw error;
+
+        }
+
+    }
+
+    // =====================================
+    // MEMUAT KATEGORI SAAT EDIT
+    // =====================================
+
+    async function loadMaterialCategories(materialId) {
+
+        const results = await Promise.all([
+
+            supabase.from("material_levels")
+                .select("education_level_id")
+                .eq("material_id", materialId),
+
+            supabase.from("material_grades")
+                .select("grade_id")
+                .eq("material_id", materialId),
+
+            supabase.from("material_subtopics")
+                .select("subtopic_id")
+                .eq("material_id", materialId)
+
+        ]);
+
+        for (const result of results) {
+            if (result.error) throw result.error;
+        }
+
+        const selectedLevels = results[0].data.map(
+            item => item.education_level_id
+        );
+
+        const selectedGrades = results[1].data.map(
+            item => item.grade_id
+        );
+
+        const selectedSubtopics = results[2].data.map(
+            item => item.subtopic_id
+        );
+
+        renderLevels(selectedLevels);
+        renderGrades(selectedGrades);
+        renderTopics(selectedSubtopics);
+
+    }
+
+    // =====================================
     // MEMUAT DAFTAR MATERI
+    // =====================================
+
     async function loadMaterials() {
 
         listMessage.textContent = "Memuat data materi...";
@@ -410,18 +1007,20 @@ document.addEventListener("DOMContentLoaded", async function() {
             .order("created_at", { ascending: false });
 
         if (error) {
-            listMessage.textContent = "Gagal memuat materi: " + error.message;
+            listMessage.textContent =
+                "Gagal memuat materi: " + error.message;
             return;
         }
 
         if (!data || data.length === 0) {
-            listMessage.textContent = "Belum ada materi. Silakan tambahkan materi baru.";
+            listMessage.textContent =
+                "Belum ada materi. Silakan tambahkan materi baru.";
             return;
         }
 
         listMessage.textContent = "Jumlah materi: " + data.length;
 
-        data.forEach(function(item, index) {
+        data.forEach(function (item, index) {
 
             const row = document.createElement("tr");
 
@@ -435,7 +1034,10 @@ document.addEventListener("DOMContentLoaded", async function() {
             slugCell.textContent = item.slug;
 
             const statusCell = document.createElement("td");
-            statusCell.textContent = item.is_published ? "Terbit" : "Belum terbit";
+            statusCell.textContent = item.is_published
+                ? "Terbit"
+                : "Belum terbit";
+
             statusCell.className = item.is_published
                 ? "status published"
                 : "status unpublished";
@@ -447,14 +1049,16 @@ document.addEventListener("DOMContentLoaded", async function() {
             const editButton = document.createElement("button");
             editButton.textContent = "Edit";
             editButton.className = "secondary";
-            editButton.addEventListener("click", function() {
+
+            editButton.addEventListener("click", function () {
                 editMaterial(item);
             });
 
             const deleteButton = document.createElement("button");
             deleteButton.textContent = "Hapus";
             deleteButton.className = "danger";
-            deleteButton.addEventListener("click", function() {
+
+            deleteButton.addEventListener("click", function () {
                 deleteMaterial(item);
             });
 
@@ -470,11 +1074,16 @@ document.addEventListener("DOMContentLoaded", async function() {
             );
 
             materialList.appendChild(row);
+
         });
+
     }
 
+    // =====================================
     // MENYIMPAN MATERI BARU ATAU PERUBAHAN
-    form.addEventListener("submit", async function(event) {
+    // =====================================
+
+    form.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
@@ -484,17 +1093,68 @@ document.addEventListener("DOMContentLoaded", async function() {
 
         const id = document.getElementById("materialId").value;
 
+        const selectedLevels = getCheckedValues("level");
+        const selectedGrades = getCheckedValues("grade");
+        const selectedSubtopics = getCheckedValues("subtopic");
+
+        // Validasi kategori
+
+        if (selectedLevels.length === 0) {
+            formMessage.textContent =
+                "Silakan pilih minimal satu jenjang pendidikan.";
+            formMessage.style.color = "#b91c1c";
+            saveButton.disabled = false;
+            saveButton.textContent = id
+                ? "Simpan Perubahan"
+                : "Simpan Materi";
+            return;
+        }
+
+        if (selectedSubtopics.length === 0) {
+            formMessage.textContent =
+                "Silakan pilih minimal satu subtopik matematika.";
+            formMessage.style.color = "#b91c1c";
+            saveButton.disabled = false;
+            saveButton.textContent = id
+                ? "Simpan Perubahan"
+                : "Simpan Materi";
+            return;
+        }
+
+        const allowedGrades = grades
+            .filter(grade =>
+                selectedLevels.includes(grade.education_level_id)
+            )
+            .map(grade => grade.id);
+
+        if (selectedGrades.some(gradeId =>
+            !allowedGrades.includes(gradeId)
+        )) {
+            formMessage.textContent =
+                "Ada pilihan kelas yang tidak sesuai dengan jenjang.";
+            formMessage.style.color = "#b91c1c";
+            saveButton.disabled = false;
+            saveButton.textContent = id
+                ? "Simpan Perubahan"
+                : "Simpan Materi";
+            return;
+        }
+
         const material = {
             title: titleInput.value.trim(),
             slug: slugInput.value.trim(),
             summary: document.getElementById("summary").value.trim(),
             content: document.getElementById("content").value,
-            cover_image_path: document.getElementById("cover").value.trim() || null,
-            is_published: document.getElementById("published").checked,
+            cover_image_path:
+                document.getElementById("cover").value.trim() || null,
+            is_published:
+                document.getElementById("published").checked,
             updated_at: new Date().toISOString()
         };
 
         try {
+
+            let materialId = id;
 
             if (id) {
 
@@ -505,18 +1165,24 @@ document.addEventListener("DOMContentLoaded", async function() {
 
                 if (error) throw error;
 
-                formMessage.textContent = "Materi berhasil diperbarui.";
-
             } else {
 
-                const { error } = await supabase
+                const { data, error } = await supabase
                     .from("materials")
-                    .insert([material]);
+                    .insert([material])
+                    .select("id")
+                    .single();
 
                 if (error) throw error;
 
-                formMessage.textContent = "Materi berhasil ditambahkan.";
+                materialId = data.id;
+
             }
+
+            await saveMaterialCategories(materialId);
+
+            formMessage.textContent =
+                "Materi dan kategori berhasil disimpan.";
 
             formMessage.style.color = "green";
 
@@ -525,35 +1191,76 @@ document.addEventListener("DOMContentLoaded", async function() {
 
         } catch (error) {
 
-            formMessage.textContent = "Gagal menyimpan: " + error.message;
+            formMessage.textContent =
+                "Gagal menyimpan: " + error.message;
+
             formMessage.style.color = "#b91c1c";
 
         } finally {
 
             saveButton.disabled = false;
             saveButton.textContent = "Simpan Materi";
+
         }
+
     });
 
+    // =====================================
     // MENGISI FORM UNTUK EDIT
-    function editMaterial(item) {
+    // =====================================
 
-        document.getElementById("materialId").value = item.id;
-        titleInput.value = item.title || "";
-        slugInput.value = item.slug || "";
-        document.getElementById("summary").value = item.summary || "";
-        document.getElementById("content").value = item.content || "";
-        document.getElementById("cover").value = item.cover_image_path || "";
-        document.getElementById("published").checked = item.is_published;
+    async function editMaterial(item) {
 
-        document.getElementById("formTitle").textContent = "Edit Materi";
-        saveButton.textContent = "Simpan Perubahan";
-        cancelButton.hidden = false;
+        try {
 
-        window.scrollTo({ top: 0, behavior: "smooth" });
+            formMessage.textContent = "Memuat data materi...";
+
+            document.getElementById("materialId").value = item.id;
+            titleInput.value = item.title || "";
+            slugInput.value = item.slug || "";
+
+            document.getElementById("summary").value =
+                item.summary || "";
+
+            document.getElementById("content").value =
+                item.content || "";
+
+            document.getElementById("cover").value =
+                item.cover_image_path || "";
+
+            document.getElementById("published").checked =
+                item.is_published;
+
+            await loadMaterialCategories(item.id);
+
+            document.getElementById("formTitle").textContent =
+                "Edit Materi";
+
+            saveButton.textContent = "Simpan Perubahan";
+            cancelButton.hidden = false;
+
+            formMessage.textContent = "";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        } catch (error) {
+
+            formMessage.textContent =
+                "Gagal memuat kategori materi: " + error.message;
+
+            formMessage.style.color = "#b91c1c";
+
+        }
+
     }
 
+    // =====================================
     // MENGHAPUS MATERI
+    // =====================================
+
     async function deleteMaterial(item) {
 
         const confirmation = confirm(
@@ -569,38 +1276,71 @@ document.addEventListener("DOMContentLoaded", async function() {
             .eq("id", item.id);
 
         if (error) {
+
             alert("Gagal menghapus materi: " + error.message);
             return;
+
         }
 
         alert("Materi berhasil dihapus.");
         await loadMaterials();
+
     }
 
+    // =====================================
     // MEMBATALKAN EDIT
+    // =====================================
+
     function resetForm() {
 
         form.reset();
 
         document.getElementById("materialId").value = "";
-        document.getElementById("formTitle").textContent = "Tambah Materi Baru";
+
+        document.getElementById("formTitle").textContent =
+            "Tambah Materi Baru";
+
         saveButton.textContent = "Simpan Materi";
         cancelButton.hidden = true;
 
         document.getElementById("published").checked = true;
+
+        renderLevels();
+        renderGrades();
+        renderTopics();
+
+        formMessage.textContent = "";
+
     }
 
     cancelButton.addEventListener("click", resetForm);
 
+    // =====================================
     // MULAI APLIKASI
+    // =====================================
+
     const authorized = await checkAdmin();
 
     if (authorized) {
-        await loadMaterials();
+
+        try {
+
+            await loadCategories();
+            await loadMaterials();
+
+        } catch (error) {
+
+            formMessage.textContent = error.message;
+            formMessage.style.color = "#b91c1c";
+
+        }
+
     }
 
 });
+
 </script>
 
 </body>
 </html>
+```
