@@ -1,0 +1,1072 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kelola Kategori — Mathick</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #10243A;
+        }
+
+        header {
+            background: #10243A;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h1 { font-size: 20px; }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading { margin-bottom: 25px; }
+
+        .page-heading h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .panel h3 {
+            margin-bottom: 18px;
+            font-size: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8e0e8;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            margin-bottom: 18px;
+            background: white;
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #ff8a00;
+            border-color: transparent;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 17px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: #10243A;
+            color: white;
+        }
+
+        .secondary {
+            background: #e2e8f0;
+            color: #10243A;
+        }
+
+        .danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .message {
+            margin-top: 13px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        th { background: #f8fafc; }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .actions button { padding: 8px 11px; }
+
+        .small-note {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: -9px 0 17px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .panel { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MATHICK | KELOLA KATEGORI</h1>
+    <a href="index.html">← Kembali ke Dashboard</a>
+</header>
+
+<main>
+
+    <section class="page-heading">
+        <h2>Topik dan Subtopik Matematika</h2>
+        <p>
+            Kelola susunan bidang matematika, topik, dan subtopik
+            yang digunakan untuk mengelompokkan materi pembelajaran.
+        </p>
+    </section>
+
+    <!-- FORM TOPIK -->
+
+    <section class="panel">
+
+        <h3 id="topicFormTitle">Tambah Topik Baru</h3>
+
+        <form id="topicForm">
+
+            <input type="hidden" id="topicId">
+
+            <label for="topicDomain">Bidang Matematika</label>
+            <select id="topicDomain" required>
+                <option value="">Memuat bidang matematika...</option>
+            </select>
+
+            <label for="topicName">Nama Topik</label>
+            <input
+                type="text"
+                id="topicName"
+                maxlength="200"
+                placeholder="Contoh: Bilangan Rasional"
+                required
+            >
+
+            <label for="topicSlug">Slug Topik</label>
+            <input
+                type="text"
+                id="topicSlug"
+                maxlength="200"
+                placeholder="bilangan-rasional"
+                required
+            >
+
+            <label for="topicDescription">Deskripsi Topik</label>
+            <textarea
+                id="topicDescription"
+                placeholder="Deskripsi singkat topik (opsional)"
+            ></textarea>
+
+            <label for="topicOrder">Urutan Topik</label>
+            <input
+                type="number"
+                id="topicOrder"
+                value="0"
+                min="0"
+                step="1"
+            >
+
+            <div class="button-row">
+                <button type="submit" class="primary" id="saveTopic">
+                    Simpan Topik
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary"
+                    id="cancelTopic"
+                    hidden
+                >
+                    Batal Edit
+                </button>
+            </div>
+
+            <p id="topicMessage" class="message" role="status"></p>
+
+        </form>
+
+    </section>
+
+    <!-- DAFTAR TOPIK -->
+
+    <section class="panel">
+
+        <h3>Daftar Topik</h3>
+
+        <p id="topicListMessage" class="message">
+            Memuat data topik...
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Bidang</th>
+                        <th>Topik</th>
+                        <th>Slug</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="topicList"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- FORM SUBTOPIK -->
+
+    <section class="panel">
+
+        <h3 id="subtopicFormTitle">Tambah Subtopik Baru</h3>
+
+        <form id="subtopicForm">
+
+            <input type="hidden" id="subtopicId">
+
+            <label for="subtopicTopic">Pilih Topik</label>
+            <select id="subtopicTopic" required>
+                <option value="">Memuat topik...</option>
+            </select>
+
+            <label for="subtopicName">Nama Subtopik</label>
+            <input
+                type="text"
+                id="subtopicName"
+                maxlength="200"
+                placeholder="Contoh: Pengertian Bilangan Rasional"
+                required
+            >
+
+            <label for="subtopicSlug">Slug Subtopik</label>
+            <input
+                type="text"
+                id="subtopicSlug"
+                maxlength="200"
+                placeholder="pengertian-bilangan-rasional"
+                required
+            >
+
+            <label for="subtopicDescription">Deskripsi Subtopik</label>
+            <textarea
+                id="subtopicDescription"
+                placeholder="Deskripsi singkat subtopik (opsional)"
+            ></textarea>
+
+            <label for="subtopicOrder">Urutan Subtopik</label>
+            <input
+                type="number"
+                id="subtopicOrder"
+                value="0"
+                min="0"
+                step="1"
+            >
+
+            <div class="button-row">
+                <button type="submit" class="primary" id="saveSubtopic">
+                    Simpan Subtopik
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary"
+                    id="cancelSubtopic"
+                    hidden
+                >
+                    Batal Edit
+                </button>
+            </div>
+
+            <p id="subtopicMessage" class="message" role="status"></p>
+
+        </form>
+
+    </section>
+
+    <!-- DAFTAR SUBTOPIK -->
+
+    <section class="panel">
+
+        <h3>Daftar Subtopik</h3>
+
+        <p id="subtopicListMessage" class="message">
+            Memuat data subtopik...
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Bidang</th>
+                        <th>Topik</th>
+                        <th>Subtopik</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="subtopicList"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Mathick — Every Tick Counts in Math.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/supabase.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const supabase = window.mathickSupabase;
+
+    const $ = id => document.getElementById(id);
+
+    let domains = [];
+    let topics = [];
+    let subtopics = [];
+
+    // =====================================
+    // MEMERIKSA AKSES ADMIN
+    // =====================================
+
+    async function checkAdmin() {
+
+        if (!supabase) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const { data: isAdmin, error: adminError } =
+            await supabase.rpc("is_admin");
+
+        if (adminError || isAdmin !== true) {
+            await supabase.auth.signOut();
+            window.location.replace("login.html");
+            return false;
+        }
+
+        return true;
+    }
+
+    // =====================================
+    // MEMBUAT SLUG
+    // =====================================
+
+    function makeSlug(value) {
+
+        return value
+            .toLowerCase()
+            .trim()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+
+    }
+
+    $("topicName").addEventListener("input", function () {
+        if (!$("topicId").value) {
+            $("topicSlug").value = makeSlug(this.value);
+        }
+    });
+
+    $("subtopicName").addEventListener("input", function () {
+        if (!$("subtopicId").value) {
+            $("subtopicSlug").value = makeSlug(this.value);
+        }
+    });
+
+    // =====================================
+    // MEMUAT BIDANG MATEMATIKA
+    // =====================================
+
+    async function loadDomains() {
+
+        const { data, error } = await supabase
+            .from("domains")
+            .select("*")
+            .order("sort_order");
+
+        if (error) throw error;
+
+        domains = data || [];
+
+        const select = $("topicDomain");
+        select.replaceChildren();
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Pilih bidang matematika";
+        select.appendChild(placeholder);
+
+        domains.forEach(function (domain) {
+
+            const option = document.createElement("option");
+            option.value = domain.id;
+            option.textContent = domain.name;
+
+            select.appendChild(option);
+
+        });
+
+    }
+
+    // =====================================
+    // MEMUAT TOPIK
+    // =====================================
+
+    async function loadTopics() {
+
+        const { data, error } = await supabase
+            .from("topics")
+            .select("*")
+            .order("sort_order");
+
+        if (error) throw error;
+
+        topics = data || [];
+
+        renderTopicList();
+        renderTopicSelect();
+
+    }
+
+    // =====================================
+    // MEMUAT SUBTOPIK
+    // =====================================
+
+    async function loadSubtopics() {
+
+        const { data, error } = await supabase
+            .from("subtopics")
+            .select("*")
+            .order("sort_order");
+
+        if (error) throw error;
+
+        subtopics = data || [];
+
+        renderSubtopicList();
+
+    }
+
+    // =====================================
+    // MENAMPILKAN PILIHAN TOPIK
+    // =====================================
+
+    function renderTopicSelect(selectedId = "") {
+
+        const select = $("subtopicTopic");
+        select.replaceChildren();
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Pilih topik";
+        select.appendChild(placeholder);
+
+        topics.forEach(function (topic) {
+
+            const domain = domains.find(
+                item => item.id === topic.domain_id
+            );
+
+            const option = document.createElement("option");
+            option.value = topic.id;
+            option.textContent =
+                (domain ? domain.name + " — " : "") + topic.name;
+
+            option.selected = topic.id === selectedId;
+
+            select.appendChild(option);
+
+        });
+
+    }
+
+    // =====================================
+    // MENAMPILKAN DAFTAR TOPIK
+    // =====================================
+
+    function renderTopicList() {
+
+        const tbody = $("topicList");
+        const message = $("topicListMessage");
+
+        tbody.replaceChildren();
+
+        if (topics.length === 0) {
+            message.textContent =
+                "Belum ada topik. Silakan tambahkan topik baru.";
+            return;
+        }
+
+        message.textContent = "Jumlah topik: " + topics.length;
+
+        topics.forEach(function (topic, index) {
+
+            const domain = domains.find(
+                item => item.id === topic.domain_id
+            );
+
+            const row = document.createElement("tr");
+
+            const values = [
+                index + 1,
+                domain ? domain.name : "Bidang tidak ditemukan",
+                topic.name,
+                topic.slug
+            ];
+
+            values.forEach(function (value) {
+
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+
+            });
+
+            const actionCell = document.createElement("td");
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const edit = document.createElement("button");
+            edit.textContent = "Edit";
+            edit.className = "secondary";
+            edit.addEventListener("click", function () {
+                editTopic(topic);
+            });
+
+            const remove = document.createElement("button");
+            remove.textContent = "Hapus";
+            remove.className = "danger";
+            remove.addEventListener("click", function () {
+                deleteTopic(topic);
+            });
+
+            actions.append(edit, remove);
+            actionCell.appendChild(actions);
+            row.appendChild(actionCell);
+
+            tbody.appendChild(row);
+
+        });
+
+    }
+
+    // =====================================
+    // MENAMPILKAN DAFTAR SUBTOPIK
+    // =====================================
+
+    function renderSubtopicList() {
+
+        const tbody = $("subtopicList");
+        const message = $("subtopicListMessage");
+
+        tbody.replaceChildren();
+
+        if (subtopics.length === 0) {
+            message.textContent =
+                "Belum ada subtopik. Silakan tambahkan subtopik baru.";
+            return;
+        }
+
+        message.textContent = "Jumlah subtopik: " + subtopics.length;
+
+        subtopics.forEach(function (subtopic, index) {
+
+            const topic = topics.find(
+                item => item.id === subtopic.topic_id
+            );
+
+            const domain = topic
+                ? domains.find(item => item.id === topic.domain_id)
+                : null;
+
+            const row = document.createElement("tr");
+
+            const values = [
+                index + 1,
+                domain ? domain.name : "-",
+                topic ? topic.name : "Topik tidak ditemukan",
+                subtopic.name
+            ];
+
+            values.forEach(function (value) {
+
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+
+            });
+
+            const actionCell = document.createElement("td");
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const edit = document.createElement("button");
+            edit.textContent = "Edit";
+            edit.className = "secondary";
+            edit.addEventListener("click", function () {
+                editSubtopic(subtopic);
+            });
+
+            const remove = document.createElement("button");
+            remove.textContent = "Hapus";
+            remove.className = "danger";
+            remove.addEventListener("click", function () {
+                deleteSubtopic(subtopic);
+            });
+
+            actions.append(edit, remove);
+            actionCell.appendChild(actions);
+            row.appendChild(actionCell);
+
+            tbody.appendChild(row);
+
+        });
+
+    }
+
+    // =====================================
+    // MENYIMPAN TOPIK
+    // =====================================
+
+    $("topicForm").addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const button = $("saveTopic");
+        const id = $("topicId").value;
+
+        const record = {
+            domain_id: $("topicDomain").value,
+            name: $("topicName").value.trim(),
+            slug: $("topicSlug").value.trim(),
+            description: $("topicDescription").value.trim() || null,
+            sort_order: Number($("topicOrder").value) || 0
+        };
+
+        button.disabled = true;
+        button.textContent = "Menyimpan...";
+        $("topicMessage").textContent = "";
+
+        try {
+
+            let query;
+
+            if (id) {
+
+                query = await supabase
+                    .from("topics")
+                    .update(record)
+                    .eq("id", id);
+
+            } else {
+
+                query = await supabase
+                    .from("topics")
+                    .insert([record]);
+
+            }
+
+            if (query.error) throw query.error;
+
+            $("topicMessage").textContent =
+                id ? "Topik berhasil diperbarui." : "Topik berhasil ditambahkan.";
+
+            $("topicMessage").style.color = "green";
+
+            resetTopicForm();
+
+            await loadTopics();
+            await renderSubtopicsAfterTopicChange();
+
+        } catch (error) {
+
+            $("topicMessage").textContent =
+                "Gagal menyimpan topik: " + error.message;
+
+            $("topicMessage").style.color = "#b91c1c";
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Simpan Topik";
+
+        }
+
+    });
+
+    // =====================================
+    // EDIT TOPIK
+    // =====================================
+
+    function editTopic(topic) {
+
+        $("topicId").value = topic.id;
+        $("topicDomain").value = topic.domain_id;
+        $("topicName").value = topic.name;
+        $("topicSlug").value = topic.slug;
+        $("topicDescription").value = topic.description || "";
+        $("topicOrder").value = topic.sort_order || 0;
+
+        $("topicFormTitle").textContent = "Edit Topik";
+        $("saveTopic").textContent = "Simpan Perubahan";
+        $("cancelTopic").hidden = false;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+    }
+
+    // =====================================
+    // HAPUS TOPIK
+    // =====================================
+
+    async function deleteTopic(topic) {
+
+        const hasSubtopics = subtopics.some(
+            item => item.topic_id === topic.id
+        );
+
+        if (hasSubtopics) {
+
+            alert(
+                "Topik ini masih memiliki subtopik. " +
+                "Hapus subtopiknya terlebih dahulu."
+            );
+
+            return;
+
+        }
+
+        const confirmation = confirm(
+            'Hapus topik "' + topic.name + '"?'
+        );
+
+        if (!confirmation) return;
+
+        const { error } = await supabase
+            .from("topics")
+            .delete()
+            .eq("id", topic.id);
+
+        if (error) {
+
+            alert("Gagal menghapus topik: " + error.message);
+            return;
+
+        }
+
+        alert("Topik berhasil dihapus.");
+
+        await loadTopics();
+        await renderSubtopicsAfterTopicChange();
+
+    }
+
+    // =====================================
+    // RESET FORM TOPIK
+    // =====================================
+
+    function resetTopicForm() {
+
+        $("topicForm").reset();
+        $("topicId").value = "";
+        $("topicOrder").value = 0;
+
+        $("topicFormTitle").textContent = "Tambah Topik Baru";
+        $("saveTopic").textContent = "Simpan Topik";
+        $("cancelTopic").hidden = true;
+
+    }
+
+    $("cancelTopic").addEventListener("click", resetTopicForm);
+
+    // =====================================
+    // MENYIMPAN SUBTOPIK
+    // =====================================
+
+    $("subtopicForm").addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const button = $("saveSubtopic");
+        const id = $("subtopicId").value;
+
+        const record = {
+            topic_id: $("subtopicTopic").value,
+            name: $("subtopicName").value.trim(),
+            slug: $("subtopicSlug").value.trim(),
+            description: $("subtopicDescription").value.trim() || null,
+            sort_order: Number($("subtopicOrder").value) || 0
+        };
+
+        button.disabled = true;
+        button.textContent = "Menyimpan...";
+        $("subtopicMessage").textContent = "";
+
+        try {
+
+            let query;
+
+            if (id) {
+
+                query = await supabase
+                    .from("subtopics")
+                    .update(record)
+                    .eq("id", id);
+
+            } else {
+
+                query = await supabase
+                    .from("subtopics")
+                    .insert([record]);
+
+            }
+
+            if (query.error) throw query.error;
+
+            $("subtopicMessage").textContent =
+                id
+                    ? "Subtopik berhasil diperbarui."
+                    : "Subtopik berhasil ditambahkan.";
+
+            $("subtopicMessage").style.color = "green";
+
+            resetSubtopicForm();
+            await loadSubtopics();
+
+        } catch (error) {
+
+            $("subtopicMessage").textContent =
+                "Gagal menyimpan subtopik: " + error.message;
+
+            $("subtopicMessage").style.color = "#b91c1c";
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Simpan Subtopik";
+
+        }
+
+    });
+
+    // =====================================
+    // EDIT SUBTOPIK
+    // =====================================
+
+    function editSubtopic(subtopic) {
+
+        $("subtopicId").value = subtopic.id;
+        $("subtopicTopic").value = subtopic.topic_id;
+        $("subtopicName").value = subtopic.name;
+        $("subtopicSlug").value = subtopic.slug;
+        $("subtopicDescription").value = subtopic.description || "";
+        $("subtopicOrder").value = subtopic.sort_order || 0;
+
+        $("subtopicFormTitle").textContent = "Edit Subtopik";
+        $("saveSubtopic").textContent = "Simpan Perubahan";
+        $("cancelSubtopic").hidden = false;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+    }
+
+    // =====================================
+    // HAPUS SUBTOPIK
+    // =====================================
+
+    async function deleteSubtopic(subtopic) {
+
+        const confirmation = confirm(
+            'Hapus subtopik "' + subtopic.name + '"?'
+        );
+
+        if (!confirmation) return;
+
+        const { error } = await supabase
+            .from("subtopics")
+            .delete()
+            .eq("id", subtopic.id);
+
+        if (error) {
+
+            alert(
+                "Gagal menghapus subtopik: " + error.message +
+                "\nJika subtopik sudah digunakan oleh materi, " +
+                "lepaskan hubungan materi tersebut terlebih dahulu."
+            );
+
+            return;
+
+        }
+
+        alert("Subtopik berhasil dihapus.");
+        await loadSubtopics();
+
+    }
+
+    // =====================================
+    // RESET FORM SUBTOPIK
+    // =====================================
+
+    function resetSubtopicForm() {
+
+        $("subtopicForm").reset();
+        $("subtopicId").value = "";
+        $("subtopicOrder").value = 0;
+
+        $("subtopicFormTitle").textContent = "Tambah Subtopik Baru";
+        $("saveSubtopic").textContent = "Simpan Subtopik";
+        $("cancelSubtopic").hidden = true;
+
+    }
+
+    $("cancelSubtopic").addEventListener("click", resetSubtopicForm);
+
+    // =====================================
+    // MEMPERBARUI DAFTAR SUBTOPIK
+    // =====================================
+
+    async function renderSubtopicsAfterTopicChange() {
+
+        await loadSubtopics();
+        renderTopicSelect();
+
+    }
+
+    // =====================================
+    // MULAI APLIKASI
+    // =====================================
+
+    const authorized = await checkAdmin();
+
+    if (!authorized) return;
+
+    try {
+
+        await loadDomains();
+        await loadTopics();
+        await loadSubtopics();
+
+    } catch (error) {
+
+        $("topicMessage").textContent =
+            "Gagal memuat kategori: " + error.message;
+
+        $("topicMessage").style.color = "#b91c1c";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```
