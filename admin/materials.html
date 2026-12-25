@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kelola Materi — Mathick</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #10243A;
+        }
+
+        header {
+            background: #10243A;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 20px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .panel h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8e0e8;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid #ff8a00;
+            border-color: transparent;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .checkbox-row input {
+            width: auto;
+            margin: 0;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 17px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: #10243A;
+            color: white;
+        }
+
+        .secondary {
+            background: #e2e8f0;
+            color: #10243A;
+        }
+
+        .danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .published {
+            color: #16803d;
+        }
+
+        .unpublished {
+            color: #b7791f;
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .actions button {
+            padding: 8px 11px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MATHICK | KELOLA MATERI</h1>
+    <a href="index.html">← Kembali ke Dashboard</a>
+</header>
+
+<main>
+
+    <section class="page-heading">
+        <h2>Materi Pembelajaran</h2>
+        <p>Tambah, edit, hapus, dan publikasikan materi matematika.</p>
+    </section>
+
+    <section class="panel">
+
+        <h3 id="formTitle">Tambah Materi Baru</h3>
+
+        <form id="materialForm">
+
+            <input type="hidden" id="materialId">
+
+            <label for="title">Judul Materi</label>
+            <input
+                type="text"
+                id="title"
+                maxlength="255"
+                placeholder="Contoh: Bilangan Rasional"
+                required
+            >
+
+            <label for="slug">Slug / Alamat Materi</label>
+            <input
+                type="text"
+                id="slug"
+                placeholder="bilangan-rasional"
+                required
+            >
+
+            <label for="summary">Ringkasan Materi</label>
+            <textarea
+                id="summary"
+                placeholder="Tuliskan ringkasan singkat materi..."
+            ></textarea>
+
+            <label for="content">Isi Materi</label>
+            <textarea
+                id="content"
+                style="min-height:220px"
+                placeholder="Tuliskan isi materi pembelajaran..."
+            ></textarea>
+
+            <label for="cover">Alamat Gambar Sampul</label>
+            <input
+                type="text"
+                id="cover"
+                placeholder="Alamat gambar atau URL gambar (opsional)"
+            >
+
+            <div class="checkbox-row">
+                <input type="checkbox" id="published" checked>
+                <label for="published" style="margin:0">
+                    Terbitkan materi sekarang
+                </label>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="primary" id="saveButton">
+                    Simpan Materi
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary"
+                    id="cancelButton"
+                    hidden
+                >
+                    Batal Edit
+                </button>
+            </div>
+
+            <p class="message" id="formMessage" role="status"></p>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <h3>Daftar Materi</h3>
+
+        <p id="listMessage" class="message">
+            Memuat data materi...
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Judul Materi</th>
+                        <th>Slug</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="materialList"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Mathick — Every Tick Counts in Math.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/supabase.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function() {
+
+    const supabase = window.mathickSupabase;
+
+    const form = document.getElementById("materialForm");
+    const materialList = document.getElementById("materialList");
+    const formMessage = document.getElementById("formMessage");
+    const listMessage = document.getElementById("listMessage");
+    const saveButton = document.getElementById("saveButton");
+    const cancelButton = document.getElementById("cancelButton");
+
+    // MEMERIKSA AKSES ADMIN
+    async function checkAdmin() {
+
+        if (!supabase) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const { data: isAdmin, error: adminError } =
+            await supabase.rpc("is_admin");
+
+        if (adminError || isAdmin !== true) {
+            await supabase.auth.signOut();
+            window.location.replace("login.html");
+            return false;
+        }
+
+        return true;
+    }
+
+    // MEMBUAT SLUG OTOMATIS
+    const titleInput = document.getElementById("title");
+    const slugInput = document.getElementById("slug");
+
+    titleInput.addEventListener("input", function() {
+
+        if (!document.getElementById("materialId").value) {
+
+            slugInput.value = titleInput.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "");
+        }
+    });
+
+    // MEMUAT DAFTAR MATERI
+    async function loadMaterials() {
+
+        listMessage.textContent = "Memuat data materi...";
+        materialList.replaceChildren();
+
+        const { data, error } = await supabase
+            .from("materials")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            listMessage.textContent = "Gagal memuat materi: " + error.message;
+            return;
+        }
+
+        if (!data || data.length === 0) {
+            listMessage.textContent = "Belum ada materi. Silakan tambahkan materi baru.";
+            return;
+        }
+
+        listMessage.textContent = "Jumlah materi: " + data.length;
+
+        data.forEach(function(item, index) {
+
+            const row = document.createElement("tr");
+
+            const numberCell = document.createElement("td");
+            numberCell.textContent = index + 1;
+
+            const titleCell = document.createElement("td");
+            titleCell.textContent = item.title;
+
+            const slugCell = document.createElement("td");
+            slugCell.textContent = item.slug;
+
+            const statusCell = document.createElement("td");
+            statusCell.textContent = item.is_published ? "Terbit" : "Belum terbit";
+            statusCell.className = item.is_published
+                ? "status published"
+                : "status unpublished";
+
+            const actionCell = document.createElement("td");
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit";
+            editButton.className = "secondary";
+            editButton.addEventListener("click", function() {
+                editMaterial(item);
+            });
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Hapus";
+            deleteButton.className = "danger";
+            deleteButton.addEventListener("click", function() {
+                deleteMaterial(item);
+            });
+
+            actions.append(editButton, deleteButton);
+            actionCell.appendChild(actions);
+
+            row.append(
+                numberCell,
+                titleCell,
+                slugCell,
+                statusCell,
+                actionCell
+            );
+
+            materialList.appendChild(row);
+        });
+    }
+
+    // MENYIMPAN MATERI BARU ATAU PERUBAHAN
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Menyimpan...";
+        formMessage.textContent = "";
+
+        const id = document.getElementById("materialId").value;
+
+        const material = {
+            title: titleInput.value.trim(),
+            slug: slugInput.value.trim(),
+            summary: document.getElementById("summary").value.trim(),
+            content: document.getElementById("content").value,
+            cover_image_path: document.getElementById("cover").value.trim() || null,
+            is_published: document.getElementById("published").checked,
+            updated_at: new Date().toISOString()
+        };
+
+        try {
+
+            if (id) {
+
+                const { error } = await supabase
+                    .from("materials")
+                    .update(material)
+                    .eq("id", id);
+
+                if (error) throw error;
+
+                formMessage.textContent = "Materi berhasil diperbarui.";
+
+            } else {
+
+                const { error } = await supabase
+                    .from("materials")
+                    .insert([material]);
+
+                if (error) throw error;
+
+                formMessage.textContent = "Materi berhasil ditambahkan.";
+            }
+
+            formMessage.style.color = "green";
+
+            resetForm();
+            await loadMaterials();
+
+        } catch (error) {
+
+            formMessage.textContent = "Gagal menyimpan: " + error.message;
+            formMessage.style.color = "#b91c1c";
+
+        } finally {
+
+            saveButton.disabled = false;
+            saveButton.textContent = "Simpan Materi";
+        }
+    });
+
+    // MENGISI FORM UNTUK EDIT
+    function editMaterial(item) {
+
+        document.getElementById("materialId").value = item.id;
+        titleInput.value = item.title || "";
+        slugInput.value = item.slug || "";
+        document.getElementById("summary").value = item.summary || "";
+        document.getElementById("content").value = item.content || "";
+        document.getElementById("cover").value = item.cover_image_path || "";
+        document.getElementById("published").checked = item.is_published;
+
+        document.getElementById("formTitle").textContent = "Edit Materi";
+        saveButton.textContent = "Simpan Perubahan";
+        cancelButton.hidden = false;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // MENGHAPUS MATERI
+    async function deleteMaterial(item) {
+
+        const confirmation = confirm(
+            'Apakah Anda yakin ingin menghapus materi "' +
+            item.title + '"?'
+        );
+
+        if (!confirmation) return;
+
+        const { error } = await supabase
+            .from("materials")
+            .delete()
+            .eq("id", item.id);
+
+        if (error) {
+            alert("Gagal menghapus materi: " + error.message);
+            return;
+        }
+
+        alert("Materi berhasil dihapus.");
+        await loadMaterials();
+    }
+
+    // MEMBATALKAN EDIT
+    function resetForm() {
+
+        form.reset();
+
+        document.getElementById("materialId").value = "";
+        document.getElementById("formTitle").textContent = "Tambah Materi Baru";
+        saveButton.textContent = "Simpan Materi";
+        cancelButton.hidden = true;
+
+        document.getElementById("published").checked = true;
+    }
+
+    cancelButton.addEventListener("click", resetForm);
+
+    // MULAI APLIKASI
+    const authorized = await checkAdmin();
+
+    if (authorized) {
+        await loadMaterials();
+    }
+
+});
+</script>
+
+</body>
+</html>
