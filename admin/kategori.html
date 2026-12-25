@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -31,7 +31,9 @@
             gap: 15px;
         }
 
-        header h1 { font-size: 20px; }
+        header h1 {
+            font-size: 20px;
+        }
 
         header a {
             color: white;
@@ -45,7 +47,9 @@
             padding: 0 20px;
         }
 
-        .page-heading { margin-bottom: 25px; }
+        .page-heading {
+            margin-bottom: 25px;
+        }
 
         .page-heading h2 {
             font-size: 25px;
@@ -141,12 +145,14 @@
             line-height: 1.5;
         }
 
-        .table-wrap { overflow-x: auto; }
+        .table-wrap {
+            overflow-x: auto;
+        }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 600px;
+            min-width: 650px;
         }
 
         th, td {
@@ -157,14 +163,18 @@
             vertical-align: top;
         }
 
-        th { background: #f8fafc; }
+        th {
+            background: #f8fafc;
+        }
 
         .actions {
             display: flex;
             gap: 7px;
         }
 
-        .actions button { padding: 8px 11px; }
+        .actions button {
+            padding: 8px 11px;
+        }
 
         .small-note {
             color: #64748b;
@@ -186,7 +196,9 @@
                 flex-direction: column;
             }
 
-            .panel { padding: 18px; }
+            .panel {
+                padding: 18px;
+            }
         }
     </style>
 </head>
@@ -228,7 +240,7 @@
                 type="text"
                 id="topicName"
                 maxlength="200"
-                placeholder="Contoh: Bilangan Rasional"
+                placeholder="Contoh: Bilangan Bulat"
                 required
             >
 
@@ -237,7 +249,7 @@
                 type="text"
                 id="topicSlug"
                 maxlength="200"
-                placeholder="bilangan-rasional"
+                placeholder="bilangan-bulat"
                 required
             >
 
@@ -247,14 +259,20 @@
                 placeholder="Deskripsi singkat topik (opsional)"
             ></textarea>
 
-            <label for="topicOrder">Urutan Topik</label>
+            <label for="topicOrder">Nomor Urut Topik</label>
             <input
                 type="number"
                 id="topicOrder"
-                value="0"
-                min="0"
+                value="1"
+                min="1"
                 step="1"
+                required
             >
+
+            <p class="small-note">
+                Nomor urut dimulai dari 1 pada setiap bidang matematika.
+                Contoh: Bilangan Bulat = 1, Bilangan Rasional = 2.
+            </p>
 
             <div class="button-row">
                 <button type="submit" class="primary" id="saveTopic">
@@ -291,7 +309,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th>No.</th>
+                        <th>Urutan</th>
                         <th>Bidang</th>
                         <th>Topik</th>
                         <th>Slug</th>
@@ -324,7 +342,7 @@
                 type="text"
                 id="subtopicName"
                 maxlength="200"
-                placeholder="Contoh: Pengertian Bilangan Rasional"
+                placeholder="Contoh: Pengertian Bilangan Bulat"
                 required
             >
 
@@ -333,7 +351,7 @@
                 type="text"
                 id="subtopicSlug"
                 maxlength="200"
-                placeholder="pengertian-bilangan-rasional"
+                placeholder="pengertian-bilangan-bulat"
                 required
             >
 
@@ -343,14 +361,21 @@
                 placeholder="Deskripsi singkat subtopik (opsional)"
             ></textarea>
 
-            <label for="subtopicOrder">Urutan Subtopik</label>
+            <label for="subtopicOrder">Nomor Urut Subtopik</label>
             <input
                 type="number"
                 id="subtopicOrder"
-                value="0"
-                min="0"
+                value="1"
+                min="1"
                 step="1"
+                required
             >
+
+            <p class="small-note">
+                Nomor urut dimulai dari 1 pada setiap topik.
+                Contoh: Pengertian = 1, Membandingkan = 2,
+                Penjumlahan = 3.
+            </p>
 
             <div class="button-row">
                 <button type="submit" class="primary" id="saveSubtopic">
@@ -387,7 +412,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th>No.</th>
+                        <th>Urutan</th>
                         <th>Bidang</th>
                         <th>Topik</th>
                         <th>Subtopik</th>
@@ -414,7 +439,6 @@
 document.addEventListener("DOMContentLoaded", async function () {
 
     const supabase = window.mathickSupabase;
-
     const $ = id => document.getElementById(id);
 
     let domains = [];
@@ -453,7 +477,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =====================================
-    // MEMBUAT SLUG
+    // MEMBUAT SLUG OTOMATIS
     // =====================================
 
     function makeSlug(value) {
@@ -465,7 +489,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             .replace(/[\u0300-\u036f]/g, "")
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/^-|-$/g, "");
-
     }
 
     $("topicName").addEventListener("input", function () {
@@ -489,7 +512,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         const { data, error } = await supabase
             .from("domains")
             .select("*")
-            .order("sort_order");
+            .order("sort_order")
+            .order("name");
 
         if (error) throw error;
 
@@ -512,7 +536,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             select.appendChild(option);
 
         });
-
     }
 
     // =====================================
@@ -523,8 +546,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const { data, error } = await supabase
             .from("topics")
-            .select("*")
-            .order("sort_order");
+            .select("*");
 
         if (error) throw error;
 
@@ -532,7 +554,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         renderTopicList();
         renderTopicSelect();
-
     }
 
     // =====================================
@@ -543,15 +564,33 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const { data, error } = await supabase
             .from("subtopics")
-            .select("*")
-            .order("sort_order");
+            .select("*");
 
         if (error) throw error;
 
         subtopics = data || [];
 
         renderSubtopicList();
+    }
 
+    // =====================================
+    // MENGURUTKAN TOPIK
+    // =====================================
+
+    function compareTopics(a, b) {
+
+        const domainA = domains.find(d => d.id === a.domain_id);
+        const domainB = domains.find(d => d.id === b.domain_id);
+
+        const domainOrderA = domainA?.sort_order ?? 0;
+        const domainOrderB = domainB?.sort_order ?? 0;
+
+        return (
+            domainOrderA - domainOrderB ||
+            String(a.domain_id).localeCompare(String(b.domain_id)) ||
+            (a.sort_order ?? 0) - (b.sort_order ?? 0) ||
+            a.name.localeCompare(b.name, "id")
+        );
     }
 
     // =====================================
@@ -568,7 +607,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         placeholder.textContent = "Pilih topik";
         select.appendChild(placeholder);
 
-        topics.forEach(function (topic) {
+        const sortedTopics = [...topics].sort(compareTopics);
+
+        sortedTopics.forEach(function (topic) {
 
             const domain = domains.find(
                 item => item.id === topic.domain_id
@@ -576,15 +617,17 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             const option = document.createElement("option");
             option.value = topic.id;
+
             option.textContent =
-                (domain ? domain.name + " — " : "") + topic.name;
+                (domain ? domain.name + " — " : "") +
+                (topic.sort_order ?? 0) + ". " +
+                topic.name;
 
             option.selected = topic.id === selectedId;
 
             select.appendChild(option);
 
         });
-
     }
 
     // =====================================
@@ -604,9 +647,13 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
-        message.textContent = "Jumlah topik: " + topics.length;
+        const sortedTopics = [...topics].sort(compareTopics);
 
-        topics.forEach(function (topic, index) {
+        message.textContent =
+            "Jumlah topik: " + topics.length +
+            ". Urutan dimulai kembali pada setiap bidang.";
+
+        sortedTopics.forEach(function (topic) {
 
             const domain = domains.find(
                 item => item.id === topic.domain_id
@@ -615,7 +662,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             const row = document.createElement("tr");
 
             const values = [
-                index + 1,
+                topic.sort_order ?? 0,
                 domain ? domain.name : "Bidang tidak ditemukan",
                 topic.name,
                 topic.slug
@@ -654,7 +701,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             tbody.appendChild(row);
 
         });
-
     }
 
     // =====================================
@@ -674,9 +720,39 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
-        message.textContent = "Jumlah subtopik: " + subtopics.length;
+        const sortedSubtopics = [...subtopics].sort((a, b) => {
 
-        subtopics.forEach(function (subtopic, index) {
+            const topicA = topics.find(t => t.id === a.topic_id);
+            const topicB = topics.find(t => t.id === b.topic_id);
+
+            const domainA = domains.find(d => d.id === topicA?.domain_id);
+            const domainB = domains.find(d => d.id === topicB?.domain_id);
+
+            return (
+                (domainA?.sort_order ?? 0) -
+                (domainB?.sort_order ?? 0) ||
+
+                String(topicA?.domain_id ?? "").localeCompare(
+                    String(topicB?.domain_id ?? "")
+                ) ||
+
+                (topicA?.sort_order ?? 0) -
+                (topicB?.sort_order ?? 0) ||
+
+                String(a.topic_id).localeCompare(String(b.topic_id)) ||
+
+                (a.sort_order ?? 0) -
+                (b.sort_order ?? 0) ||
+
+                a.name.localeCompare(b.name, "id")
+            );
+        });
+
+        message.textContent =
+            "Jumlah subtopik: " + subtopics.length +
+            ". Urutan dimulai kembali pada setiap topik.";
+
+        sortedSubtopics.forEach(function (subtopic) {
 
             const topic = topics.find(
                 item => item.id === subtopic.topic_id
@@ -689,7 +765,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             const row = document.createElement("tr");
 
             const values = [
-                index + 1,
+                subtopic.sort_order ?? 0,
                 domain ? domain.name : "-",
                 topic ? topic.name : "Topik tidak ditemukan",
                 subtopic.name
@@ -728,7 +804,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             tbody.appendChild(row);
 
         });
-
     }
 
     // =====================================
@@ -741,13 +816,21 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const button = $("saveTopic");
         const id = $("topicId").value;
+        const order = Number($("topicOrder").value);
+
+        if (!Number.isInteger(order) || order < 1) {
+            $("topicMessage").textContent =
+                "Nomor urut topik harus berupa bilangan bulat mulai dari 1.";
+            $("topicMessage").style.color = "#b91c1c";
+            return;
+        }
 
         const record = {
             domain_id: $("topicDomain").value,
             name: $("topicName").value.trim(),
             slug: $("topicSlug").value.trim(),
             description: $("topicDescription").value.trim() || null,
-            sort_order: Number($("topicOrder").value) || 0
+            sort_order: order
         };
 
         button.disabled = true;
@@ -756,34 +839,22 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         try {
 
-            let query;
+            const result = id
+                ? await supabase.from("topics").update(record).eq("id", id)
+                : await supabase.from("topics").insert([record]);
 
-            if (id) {
+            if (result.error) throw result.error;
 
-                query = await supabase
-                    .from("topics")
-                    .update(record)
-                    .eq("id", id);
-
-            } else {
-
-                query = await supabase
-                    .from("topics")
-                    .insert([record]);
-
-            }
-
-            if (query.error) throw query.error;
-
-            $("topicMessage").textContent =
-                id ? "Topik berhasil diperbarui." : "Topik berhasil ditambahkan.";
+            $("topicMessage").textContent = id
+                ? "Topik berhasil diperbarui."
+                : "Topik berhasil ditambahkan.";
 
             $("topicMessage").style.color = "green";
 
             resetTopicForm();
 
             await loadTopics();
-            await renderSubtopicsAfterTopicChange();
+            await loadSubtopics();
 
         } catch (error) {
 
@@ -798,7 +869,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             button.textContent = "Simpan Topik";
 
         }
-
     });
 
     // =====================================
@@ -812,14 +882,13 @@ document.addEventListener("DOMContentLoaded", async function () {
         $("topicName").value = topic.name;
         $("topicSlug").value = topic.slug;
         $("topicDescription").value = topic.description || "";
-        $("topicOrder").value = topic.sort_order || 0;
+        $("topicOrder").value = topic.sort_order ?? 1;
 
         $("topicFormTitle").textContent = "Edit Topik";
         $("saveTopic").textContent = "Simpan Perubahan";
         $("cancelTopic").hidden = false;
 
         window.scrollTo({ top: 0, behavior: "smooth" });
-
     }
 
     // =====================================
@@ -833,14 +902,11 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
 
         if (hasSubtopics) {
-
             alert(
                 "Topik ini masih memiliki subtopik. " +
                 "Hapus subtopiknya terlebih dahulu."
             );
-
             return;
-
         }
 
         const confirmation = confirm(
@@ -855,17 +921,13 @@ document.addEventListener("DOMContentLoaded", async function () {
             .eq("id", topic.id);
 
         if (error) {
-
             alert("Gagal menghapus topik: " + error.message);
             return;
-
         }
 
         alert("Topik berhasil dihapus.");
 
         await loadTopics();
-        await renderSubtopicsAfterTopicChange();
-
     }
 
     // =====================================
@@ -876,12 +938,11 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         $("topicForm").reset();
         $("topicId").value = "";
-        $("topicOrder").value = 0;
+        $("topicOrder").value = 1;
 
         $("topicFormTitle").textContent = "Tambah Topik Baru";
         $("saveTopic").textContent = "Simpan Topik";
         $("cancelTopic").hidden = true;
-
     }
 
     $("cancelTopic").addEventListener("click", resetTopicForm);
@@ -896,13 +957,21 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const button = $("saveSubtopic");
         const id = $("subtopicId").value;
+        const order = Number($("subtopicOrder").value);
+
+        if (!Number.isInteger(order) || order < 1) {
+            $("subtopicMessage").textContent =
+                "Nomor urut subtopik harus berupa bilangan bulat mulai dari 1.";
+            $("subtopicMessage").style.color = "#b91c1c";
+            return;
+        }
 
         const record = {
             topic_id: $("subtopicTopic").value,
             name: $("subtopicName").value.trim(),
             slug: $("subtopicSlug").value.trim(),
             description: $("subtopicDescription").value.trim() || null,
-            sort_order: Number($("subtopicOrder").value) || 0
+            sort_order: order
         };
 
         button.disabled = true;
@@ -911,29 +980,15 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         try {
 
-            let query;
+            const result = id
+                ? await supabase.from("subtopics").update(record).eq("id", id)
+                : await supabase.from("subtopics").insert([record]);
 
-            if (id) {
+            if (result.error) throw result.error;
 
-                query = await supabase
-                    .from("subtopics")
-                    .update(record)
-                    .eq("id", id);
-
-            } else {
-
-                query = await supabase
-                    .from("subtopics")
-                    .insert([record]);
-
-            }
-
-            if (query.error) throw query.error;
-
-            $("subtopicMessage").textContent =
-                id
-                    ? "Subtopik berhasil diperbarui."
-                    : "Subtopik berhasil ditambahkan.";
+            $("subtopicMessage").textContent = id
+                ? "Subtopik berhasil diperbarui."
+                : "Subtopik berhasil ditambahkan.";
 
             $("subtopicMessage").style.color = "green";
 
@@ -953,7 +1008,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             button.textContent = "Simpan Subtopik";
 
         }
-
     });
 
     // =====================================
@@ -963,18 +1017,19 @@ document.addEventListener("DOMContentLoaded", async function () {
     function editSubtopic(subtopic) {
 
         $("subtopicId").value = subtopic.id;
-        $("subtopicTopic").value = subtopic.topic_id;
+
+        renderTopicSelect(subtopic.topic_id);
+
         $("subtopicName").value = subtopic.name;
         $("subtopicSlug").value = subtopic.slug;
         $("subtopicDescription").value = subtopic.description || "";
-        $("subtopicOrder").value = subtopic.sort_order || 0;
+        $("subtopicOrder").value = subtopic.sort_order ?? 1;
 
         $("subtopicFormTitle").textContent = "Edit Subtopik";
         $("saveSubtopic").textContent = "Simpan Perubahan";
         $("cancelSubtopic").hidden = false;
 
         window.scrollTo({ top: 0, behavior: "smooth" });
-
     }
 
     // =====================================
@@ -1003,12 +1058,11 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
             return;
-
         }
 
         alert("Subtopik berhasil dihapus.");
-        await loadSubtopics();
 
+        await loadSubtopics();
     }
 
     // =====================================
@@ -1019,29 +1073,19 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         $("subtopicForm").reset();
         $("subtopicId").value = "";
-        $("subtopicOrder").value = 0;
+        $("subtopicOrder").value = 1;
 
         $("subtopicFormTitle").textContent = "Tambah Subtopik Baru";
         $("saveSubtopic").textContent = "Simpan Subtopik";
         $("cancelSubtopic").hidden = true;
 
+        renderTopicSelect();
     }
 
     $("cancelSubtopic").addEventListener("click", resetSubtopicForm);
 
     // =====================================
-    // MEMPERBARUI DAFTAR SUBTOPIK
-    // =====================================
-
-    async function renderSubtopicsAfterTopicChange() {
-
-        await loadSubtopics();
-        renderTopicSelect();
-
-    }
-
-    // =====================================
-    // MULAI APLIKASI
+    // MEMULAI APLIKASI
     // =====================================
 
     const authorized = await checkAdmin();
@@ -1069,4 +1113,3 @@ document.addEventListener("DOMContentLoaded", async function () {
 
 </body>
 </html>
-```
