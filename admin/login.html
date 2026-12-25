@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login Admin — Mathick</title>
+
+    <meta name="theme-color" content="#10243A">
+    <link rel="icon" type="image/png" href="../favicon.png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: #f3f6fa;
+            font-family: Arial, sans-serif;
+            color: #10243A;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 32px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(16,36,58,0.09);
+        }
+
+        .logo {
+            display: block;
+            width: 175px;
+            margin: 0 auto 28px;
+        }
+
+        .logo img {
+            width: 100%;
+            display: block;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #68788a;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d8e0e8;
+            border-radius: 9px;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        input:focus {
+            outline: 2px solid #ff8a00;
+            border-color: transparent;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #10243A;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #193b5d;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            color: #68788a;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #10243A;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            text-align: center;
+            color: #9aa6b2;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-card">
+
+        <a href="../index.html" class="logo">
+            <img src="../assets/images/logo-mathick.png"
+                 alt="Logo Mathick">
+        </a>
+
+        <h1>Login Administrator</h1>
+
+        <p class="description">
+            Silakan masuk untuk mengelola
+            konten pembelajaran Mathick.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">Email Administrator</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Masukkan email"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Kata Sandi</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan kata sandi"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Masuk
+            </button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <a href="../index.html" class="back-link">
+            ← Kembali ke Beranda
+        </a>
+
+        <p class="copyright">
+            © 2026 Mathick. Every Tick Counts in Math.
+        </p>
+
+    </main>
+
+    <!-- PUSTAKA SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- KONEKSI SUPABASE MATHICK -->
+    <script src="../assets/js/supabase.js"></script>
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const loginButton = document.getElementById("loginButton");
+        const message = document.getElementById("message");
+
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Memeriksa...";
+            message.textContent = "";
+
+            try {
+                const supabase = window.mathickSupabase;
+
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+
+                if (error) throw error;
+
+                const { data: isAdmin, error: adminError } =
+                    await supabase.rpc("is_admin");
+
+                if (adminError) throw adminError;
+
+                if (isAdmin !== true) {
+                    await supabase.auth.signOut();
+                    throw new Error("Akun ini tidak memiliki akses administrator.");
+                }
+
+                message.style.color = "green";
+                message.textContent = "Login berhasil. Mengalihkan...";
+
+                window.location.href = "index.html";
+
+            } catch (error) {
+                message.style.color = "#d93025";
+                message.textContent = error.message;
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Masuk";
+            }
+        });
+    </script>
+
+</body>
+</html>
