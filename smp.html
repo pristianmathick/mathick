@@ -15,44 +15,43 @@
 
 <body>
 
-    <!-- BAGIAN ATAS YANG TETAP TERLIHAT SAAT SCROLL -->
-    <div class="page-top">
+    <!-- NAVIGATION BAR -->
+    <header class="site-header">
+        <div class="container header-content">
 
-        <!-- HEADER -->
-        <header class="site-header">
-            <div class="container header-content">
+            <!-- LOGO MATHICK -->
+            <a href="index.html" class="logo" aria-label="Mathick - Beranda">
+                <img
+                    src="assets/images/logo-mathick.png"
+                    alt="Mathick"
+                >
+            </a>
 
-                <a href="index.html" class="logo" aria-label="Mathick - Beranda">
-                    <img
-                        src="assets/images/logo-mathick.png"
-                        alt="Mathick"
-                    >
-                </a>
+            <!-- KEMBALI KE BERANDA -->
+            <a href="index.html" class="back-home">
+                ← Kembali ke Beranda
+            </a>
 
-                <a href="index.html" class="back-home">
-                    ← Kembali ke Beranda
-                </a>
+        </div>
+    </header>
 
-            </div>
-        </header>
 
-        <!-- HERO / IDENTITAS HALAMAN -->
-        <section class="level-hero">
-            <div class="container">
+    <!-- IDENTITAS HALAMAN JENJANG -->
+    <section class="level-hero">
+        <div class="container">
 
-                <p class="eyebrow">RUANG BELAJAR MATEMATIKA</p>
+            <p class="eyebrow">RUANG BELAJAR MATEMATIKA</p>
 
-                <h1>Matematika SMP</h1>
+            <h1>Matematika SMP</h1>
 
-                <p class="hero-description">
-                    Jelajahi berbagai bidang matematika dan pelajari
-                    setiap topik secara bertahap sesuai kebutuhan belajar.
-                </p>
+            <p class="hero-description">
+                Jelajahi berbagai bidang matematika dan pelajari
+                setiap topik secara bertahap sesuai kebutuhan belajar.
+            </p>
 
-            </div>
-        </section>
+        </div>
+    </section>
 
-    </div>
 
     <!-- KONTEN UTAMA -->
     <main>
@@ -82,6 +81,7 @@
 
             </section>
 
+
             <section id="topicSection" hidden>
 
                 <div class="section-heading">
@@ -99,6 +99,7 @@
         </div>
     </main>
 
+
     <!-- FOOTER -->
     <footer class="site-footer">
         <strong>Mathick</strong>
@@ -106,6 +107,7 @@
         <br>
         Portal Pembelajaran Matematika
     </footer>
+
 
     <!-- JAVASCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
