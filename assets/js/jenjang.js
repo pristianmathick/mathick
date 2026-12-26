@@ -62,13 +62,20 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // MEMBUAT KARTU YANG DAPAT DIKLIK
-    function createClickableCard(className, titleText, descriptionText, actionText, callback) {
+    function createClickableCard(
+        className,
+        titleText,
+        descriptionText,
+        actionText,
+        callback
+    ) {
         const article = createElement("article", className);
 
         article.tabIndex = 0;
         article.setAttribute("role", "button");
 
         const title = createElement("h3", "", titleText);
+
         const description = createElement(
             "p",
             "",
@@ -242,7 +249,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         });
     }
 
-    // MEMUAT TOPIK BERDASARKAN BIDANG
+    // MEMUAT TOPIK BERDASARKAN BIDANG DAN JENJANG
     async function loadTopics(domain) {
         selectedDomain = domain;
 
@@ -252,10 +259,50 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         showMessage(topicList, "Memuat topik pembelajaran...");
 
+        // 1. MENGAMBIL TOPIK YANG TERHUBUNG DENGAN JENJANG
+        const { data: topicRelations, error: relationError } = await supabase
+            .from("topic_levels")
+            .select("topic_id")
+            .eq("education_level_id", educationLevel.id);
+
+        if (relationError) {
+            console.error(relationError);
+
+            showMessage(
+                topicList,
+                "Data topik berdasarkan jenjang gagal dimuat. Silakan coba kembali.",
+                true
+            );
+
+            return;
+        }
+
+        // 2. MENGAMBIL ID TOPIK YANG TERHUBUNG
+        const topicIds = [
+            ...new Set(
+                (topicRelations || [])
+                    .map(item => item.topic_id)
+                    .filter(Boolean)
+            )
+        ];
+
+        // 3. MEMERIKSA KETERSEDIAAN TOPIK UNTUK JENJANG
+        if (topicIds.length === 0) {
+            showMessage(
+                topicList,
+                "Belum ada topik pembelajaran yang ditetapkan untuk jenjang " +
+                    educationLevel.name + "."
+            );
+
+            return;
+        }
+
+        // 4. MENGAMBIL TOPIK SESUAI BIDANG DAN JENJANG
         const { data, error } = await supabase
             .from("topics")
             .select("id, domain_id, name, slug, description, sort_order")
             .eq("domain_id", domain.id)
+            .in("id", topicIds)
             .order("sort_order", { ascending: true })
             .order("name", { ascending: true });
 
@@ -281,8 +328,13 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (topics.length === 0) {
             showMessage(
                 topicList,
-                "Belum ada topik untuk bidang matematika ini."
+                "Belum ada topik untuk bidang " +
+                    selectedDomain.name +
+                    " pada jenjang " +
+                    educationLevel.name +
+                    "."
             );
+
             return;
         }
 
@@ -460,6 +512,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 materialList,
                 "Belum ada materi pembelajaran pada subtopik ini."
             );
+
             return;
         }
 
@@ -496,6 +549,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 "Belum ada materi yang tersedia untuk jenjang " +
                     educationLevel.name + "."
             );
+
             return;
         }
 
@@ -533,6 +587,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 container,
                 "Belum ada materi yang dipublikasikan untuk subtopik ini."
             );
+
             return;
         }
 
@@ -603,7 +658,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         // Konten menggunakan textContent agar teks dari database
         // tidak diperlakukan sebagai kode HTML.
-        content.textContent = material.content || 
+        content.textContent = material.content ||
             "Konten materi ini belum tersedia.";
 
         wrapper.appendChild(content);
@@ -700,6 +755,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 "Koneksi ke Supabase belum tersedia. Periksa konfigurasi Mathick.",
                 true
             );
+
             return;
         }
 
