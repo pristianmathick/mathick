@@ -253,15 +253,14 @@
                 </p>
             </a>
 
-            <!-- 02. LKPD -->
-            <article class="dashboard-card disabled" aria-disabled="true">
+            <!-- 02. LEMBAR KERJA -->
+            <a href="lembar_kerja.html" class="dashboard-card">
                 <div class="number">02</div>
-                <h3>LKPD</h3>
+                <h3>Lembar Kerja</h3>
                 <p>
-                    Mengelola lembar kerja pembelajaran matematika.
+                    Mengelola lembar kerja untuk kegiatan belajar matematika.
                 </p>
-                <span class="coming-soon">Belum tersedia</span>
-            </article>
+            </a>
 
             <!-- 03. BANK SOAL -->
             <article class="dashboard-card disabled" aria-disabled="true">
@@ -372,10 +371,8 @@
         // =====================================
 
         function showStatus(message, isError = false) {
-
             statusMessage.textContent = message;
             statusMessage.classList.toggle("error", isError);
-
         }
 
         // =====================================
@@ -393,7 +390,6 @@
                 }
 
                 // Periksa sesi login
-
                 const {
                     data: sessionData,
                     error: sessionError
@@ -409,7 +405,6 @@
                 }
 
                 // Periksa hak akses administrator
-
                 const {
                     data: isAdmin,
                     error: adminError
@@ -429,7 +424,6 @@
                 }
 
                 // Jika berhasil diverifikasi
-
                 document.body.classList.add("authorized");
 
                 adminEmail.textContent =
@@ -457,7 +451,6 @@
                 );
 
                 // Jangan tampilkan dashboard jika pemeriksaan gagal
-
                 setTimeout(function () {
                     window.location.replace("login.html");
                 }, 2500);
