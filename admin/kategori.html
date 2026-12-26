@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -107,6 +108,67 @@
             border-color: transparent;
         }
 
+        .level-box {
+            border: 1px solid #d8e0e8;
+            border-radius: 9px;
+            padding: 15px;
+            margin-bottom: 18px;
+            background: #fbfdff;
+        }
+
+        .level-box > label {
+            margin-bottom: 12px;
+        }
+
+        .level-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .level-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #d8e0e8;
+            border-radius: 7px;
+            padding: 10px 14px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: normal;
+            margin: 0;
+        }
+
+        .level-option input {
+            width: auto;
+            margin: 0;
+            accent-color: #10243A;
+        }
+
+        .level-help {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        .level-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .level-tag {
+            display: inline-block;
+            padding: 5px 8px;
+            border-radius: 5px;
+            background: #eaf1fa;
+            color: #073477;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
         .button-row {
             display: flex;
             flex-wrap: wrap;
@@ -155,7 +217,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 650px;
+            min-width: 750px;
         }
 
         th, td {
@@ -258,10 +320,21 @@
     </section>
 
     <section class="export-bar button-row" aria-label="Ekspor dan cetak kategori">
-        <button type="button" class="secondary" id="exportTopicsCsv">Download Topik (CSV)</button>
-        <button type="button" class="secondary" id="exportSubtopicsCsv">Download Subtopik (CSV)</button>
-        <button type="button" class="secondary" id="exportAllJson">Download Backup (JSON)</button>
-        <button type="button" class="secondary" id="printCategories">Cetak / PDF</button>
+        <button type="button" class="secondary" id="exportTopicsCsv">
+            Download Topik (CSV)
+        </button>
+
+        <button type="button" class="secondary" id="exportSubtopicsCsv">
+            Download Subtopik (CSV)
+        </button>
+
+        <button type="button" class="secondary" id="exportAllJson">
+            Download Backup (JSON)
+        </button>
+
+        <button type="button" class="secondary" id="printCategories">
+            Cetak / PDF
+        </button>
     </section>
 
     <!-- FORM TOPIK -->
@@ -318,7 +391,23 @@
                 Contoh: Bilangan Bulat = 1, Bilangan Rasional = 2.
             </p>
 
+            <!-- PILIH JENJANG -->
+
+            <div class="level-box">
+                <label>Jenjang Pendidikan</label>
+
+                <div id="topicLevelOptions" class="level-options">
+                    <p class="small-note">Memuat pilihan jenjang...</p>
+                </div>
+
+                <p class="level-help">
+                    Pilih jenjang tempat topik ini akan ditampilkan.
+                    Satu topik dapat digunakan pada lebih dari satu jenjang.
+                </p>
+            </div>
+
             <div class="button-row">
+
                 <button type="submit" class="primary" id="saveTopic">
                     Simpan Topik
                 </button>
@@ -331,6 +420,7 @@
                 >
                     Batal Edit
                 </button>
+
             </div>
 
             <p id="topicMessage" class="message" role="status"></p>
@@ -350,18 +440,22 @@
         </p>
 
         <div class="table-wrap">
+
             <table>
                 <thead>
                     <tr>
                         <th>Urutan</th>
                         <th>Bidang</th>
                         <th>Topik</th>
+                        <th>Jenjang</th>
                         <th>Slug</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
+
                 <tbody id="topicList"></tbody>
             </table>
+
         </div>
 
     </section>
@@ -422,6 +516,7 @@
             </p>
 
             <div class="button-row">
+
                 <button type="submit" class="primary" id="saveSubtopic">
                     Simpan Subtopik
                 </button>
@@ -434,6 +529,7 @@
                 >
                     Batal Edit
                 </button>
+
             </div>
 
             <p id="subtopicMessage" class="message" role="status"></p>
@@ -453,6 +549,7 @@
         </p>
 
         <div class="table-wrap">
+
             <table>
                 <thead>
                     <tr>
@@ -463,8 +560,10 @@
                         <th>Aksi</th>
                     </tr>
                 </thead>
+
                 <tbody id="subtopicList"></tbody>
             </table>
+
         </div>
 
     </section>
@@ -486,8 +585,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     const $ = id => document.getElementById(id);
 
     let domains = [];
+    let educationLevels = [];
     let topics = [];
     let subtopics = [];
+    let topicLevelRelations = [];
 
     // =====================================
     // MEMERIKSA AKSES ADMIN
@@ -565,6 +666,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const currentDomainId = $("topicDomain").value;
         const select = $("topicDomain");
+
         select.replaceChildren();
 
         const placeholder = document.createElement("option");
@@ -577,11 +679,38 @@ document.addEventListener("DOMContentLoaded", async function () {
             const option = document.createElement("option");
             option.value = domain.id;
             option.textContent = domain.name;
-            option.selected = String(domain.id) === String(currentDomainId);
+            option.selected =
+                String(domain.id) === String(currentDomainId);
 
             select.appendChild(option);
 
         });
+    }
+
+    async function loadEducationLevels() {
+
+        const { data, error } = await supabase
+            .from("education_levels")
+            .select("id, name, slug, sort_order")
+            .order("sort_order", { ascending: true })
+            .order("name", { ascending: true });
+
+        if (error) throw error;
+
+        educationLevels = data || [];
+
+        renderEducationLevelOptions();
+    }
+
+    async function loadTopicLevelRelations() {
+
+        const { data, error } = await supabase
+            .from("topic_levels")
+            .select("topic_id, education_level_id");
+
+        if (error) throw error;
+
+        topicLevelRelations = data || [];
     }
 
     async function loadTopics() {
@@ -617,28 +746,152 @@ document.addEventListener("DOMContentLoaded", async function () {
         renderSubtopicList();
     }
 
+    async function refreshTopicData() {
+
+        await loadTopicLevelRelations();
+        await loadTopics();
+        await loadSubtopics();
+    }
+
+    // =====================================
+    // PILIHAN JENJANG
+    // =====================================
+
+    function renderEducationLevelOptions(selectedIds = []) {
+
+        const container = $("topicLevelOptions");
+        container.replaceChildren();
+
+        if (educationLevels.length === 0) {
+
+            const message = document.createElement("p");
+            message.className = "small-note";
+            message.textContent =
+                "Belum ada data jenjang pendidikan di Supabase.";
+
+            container.appendChild(message);
+            return;
+        }
+
+        educationLevels.forEach(function (level) {
+
+            const label = document.createElement("label");
+            label.className = "level-option";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.name = "topicEducationLevel";
+            checkbox.value = level.id;
+
+            checkbox.checked = selectedIds.some(
+                id => String(id) === String(level.id)
+            );
+
+            const text = document.createElement("span");
+            text.textContent = level.name;
+
+            label.append(checkbox, text);
+            container.appendChild(label);
+
+        });
+    }
+
+    function getSelectedEducationLevelIds() {
+
+        return Array.from(
+            document.querySelectorAll(
+                'input[name="topicEducationLevel"]:checked'
+            )
+        ).map(input => input.value);
+    }
+
+    function getTopicEducationLevels(topicId) {
+
+        const levelIds = topicLevelRelations
+            .filter(relation =>
+                String(relation.topic_id) === String(topicId)
+            )
+            .map(relation => String(relation.education_level_id));
+
+        return educationLevels.filter(level =>
+            levelIds.includes(String(level.id))
+        );
+    }
+
+    function renderLevelTags(topicId) {
+
+        const container = document.createElement("div");
+        container.className = "level-tags";
+
+        const levels = getTopicEducationLevels(topicId);
+
+        if (levels.length === 0) {
+
+            const empty = document.createElement("span");
+            empty.className = "small-note";
+            empty.textContent = "Belum ditentukan";
+
+            container.appendChild(empty);
+            return container;
+        }
+
+        levels.forEach(function (level) {
+
+            const tag = document.createElement("span");
+            tag.className = "level-tag";
+            tag.textContent = level.name;
+
+            container.appendChild(tag);
+
+        });
+
+        return container;
+    }
+
     // =====================================
     // FUNGSI PENGURUTAN DETERMINISTIK
     // =====================================
 
-    function compareByOrderAndName(orderA, orderB, nameA, nameB, fallbackIdA, fallbackIdB) {
+    function compareByOrderAndName(
+        orderA,
+        orderB,
+        nameA,
+        nameB,
+        fallbackIdA,
+        fallbackIdB
+    ) {
 
-        const diffOrder = (orderA ?? Number.MAX_SAFE_INTEGER) - (orderB ?? Number.MAX_SAFE_INTEGER);
+        const diffOrder =
+            (orderA ?? Number.MAX_SAFE_INTEGER) -
+            (orderB ?? Number.MAX_SAFE_INTEGER);
+
         if (diffOrder !== 0) return diffOrder;
 
-        const diffName = String(nameA ?? "").localeCompare(String(nameB ?? ""), "id", {
-            numeric: true,
-            sensitivity: "base"
-        });
+        const diffName = String(nameA ?? "").localeCompare(
+            String(nameB ?? ""),
+            "id",
+            {
+                numeric: true,
+                sensitivity: "base"
+            }
+        );
+
         if (diffName !== 0) return diffName;
 
-        return String(fallbackIdA ?? "").localeCompare(String(fallbackIdB ?? ""));
+        return String(fallbackIdA ?? "").localeCompare(
+            String(fallbackIdB ?? "")
+        );
     }
 
     function compareTopics(a, b) {
 
-        const domainA = domains.find(d => String(d.id) === String(a.domain_id));
-        const domainB = domains.find(d => String(d.id) === String(b.domain_id));
+        const domainA = domains.find(
+            d => String(d.id) === String(a.domain_id)
+        );
+
+        const domainB = domains.find(
+            d => String(d.id) === String(b.domain_id)
+        );
 
         const domainDiff = compareByOrderAndName(
             domainA?.sort_order,
@@ -648,6 +901,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             a.domain_id,
             b.domain_id
         );
+
         if (domainDiff !== 0) return domainDiff;
 
         return compareByOrderAndName(
@@ -662,11 +916,21 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     function compareSubtopics(a, b) {
 
-        const topicA = topics.find(t => String(t.id) === String(a.topic_id));
-        const topicB = topics.find(t => String(t.id) === String(b.topic_id));
+        const topicA = topics.find(
+            t => String(t.id) === String(a.topic_id)
+        );
 
-        const domainA = domains.find(d => String(d.id) === String(topicA?.domain_id));
-        const domainB = domains.find(d => String(d.id) === String(topicB?.domain_id));
+        const topicB = topics.find(
+            t => String(t.id) === String(b.topic_id)
+        );
+
+        const domainA = domains.find(
+            d => String(d.id) === String(topicA?.domain_id)
+        );
+
+        const domainB = domains.find(
+            d => String(d.id) === String(topicB?.domain_id)
+        );
 
         const domainDiff = compareByOrderAndName(
             domainA?.sort_order,
@@ -676,6 +940,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             topicA?.domain_id,
             topicB?.domain_id
         );
+
         if (domainDiff !== 0) return domainDiff;
 
         const topicDiff = compareByOrderAndName(
@@ -686,6 +951,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             a.topic_id,
             b.topic_id
         );
+
         if (topicDiff !== 0) return topicDiff;
 
         return compareByOrderAndName(
@@ -728,7 +994,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                 (topic.sort_order ?? 0) + ". " +
                 topic.name;
 
-            option.selected = String(topic.id) === String(selectedId);
+            option.selected =
+                String(topic.id) === String(selectedId);
 
             select.appendChild(option);
 
@@ -743,8 +1010,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         tbody.replaceChildren();
 
         if (topics.length === 0) {
+
             message.textContent =
                 "Belum ada topik. Silakan tambahkan topik baru.";
+
             return;
         }
 
@@ -765,8 +1034,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             const values = [
                 topic.sort_order ?? 0,
                 domain ? domain.name : "Bidang tidak ditemukan",
-                topic.name,
-                topic.slug
+                topic.name
             ];
 
             values.forEach(function (value) {
@@ -777,13 +1045,23 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             });
 
+            const levelCell = document.createElement("td");
+            levelCell.appendChild(renderLevelTags(topic.id));
+            row.appendChild(levelCell);
+
+            const slugCell = document.createElement("td");
+            slugCell.textContent = topic.slug;
+            row.appendChild(slugCell);
+
             const actionCell = document.createElement("td");
             const actions = document.createElement("div");
+
             actions.className = "actions";
 
             const edit = document.createElement("button");
             edit.textContent = "Edit";
             edit.className = "secondary";
+
             edit.addEventListener("click", function () {
                 editTopic(topic);
             });
@@ -791,6 +1069,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             const remove = document.createElement("button");
             remove.textContent = "Hapus";
             remove.className = "danger";
+
             remove.addEventListener("click", function () {
                 deleteTopic(topic);
             });
@@ -812,8 +1091,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         tbody.replaceChildren();
 
         if (subtopics.length === 0) {
+
             message.textContent =
                 "Belum ada subtopik. Silakan tambahkan subtopik baru.";
+
             return;
         }
 
@@ -830,7 +1111,9 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
             const domain = topic
-                ? domains.find(item => String(item.id) === String(topic.domain_id))
+                ? domains.find(
+                    item => String(item.id) === String(topic.domain_id)
+                )
                 : null;
 
             const row = document.createElement("tr");
@@ -852,11 +1135,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             const actionCell = document.createElement("td");
             const actions = document.createElement("div");
+
             actions.className = "actions";
 
             const edit = document.createElement("button");
             edit.textContent = "Edit";
             edit.className = "secondary";
+
             edit.addEventListener("click", function () {
                 editSubtopic(subtopic);
             });
@@ -864,6 +1149,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             const remove = document.createElement("button");
             remove.textContent = "Hapus";
             remove.className = "danger";
+
             remove.addEventListener("click", function () {
                 deleteSubtopic(subtopic);
             });
@@ -878,6 +1164,35 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =====================================
+    // MENYIMPAN HUBUNGAN TOPIK DAN JENJANG
+    // =====================================
+
+    async function saveTopicLevels(topicId, selectedLevelIds) {
+
+        const { error: deleteError } = await supabase
+            .from("topic_levels")
+            .delete()
+            .eq("topic_id", topicId);
+
+        if (deleteError) throw deleteError;
+
+        if (selectedLevelIds.length === 0) {
+            return;
+        }
+
+        const records = selectedLevelIds.map(levelId => ({
+            topic_id: topicId,
+            education_level_id: levelId
+        }));
+
+        const { error: insertError } = await supabase
+            .from("topic_levels")
+            .insert(records);
+
+        if (insertError) throw insertError;
+    }
+
+    // =====================================
     // CRUD TOPIK
     // =====================================
 
@@ -888,15 +1203,29 @@ document.addEventListener("DOMContentLoaded", async function () {
         const button = $("saveTopic");
         const id = $("topicId").value;
         const order = Number($("topicOrder").value);
+        const selectedLevelIds = getSelectedEducationLevelIds();
 
         if (!Number.isInteger(order) || order < 1) {
+
             $("topicMessage").textContent =
                 "Nomor urut topik harus berupa bilangan bulat mulai dari 1.";
+
             $("topicMessage").style.color = "#b91c1c";
             return;
         }
 
-        const normalizedSlug = makeSlug($("topicSlug").value) || makeSlug($("topicName").value);
+        if (selectedLevelIds.length === 0) {
+
+            $("topicMessage").textContent =
+                "Pilih minimal satu jenjang pendidikan untuk topik ini.";
+
+            $("topicMessage").style.color = "#b91c1c";
+            return;
+        }
+
+        const normalizedSlug =
+            makeSlug($("topicSlug").value) ||
+            makeSlug($("topicName").value);
 
         const record = {
             domain_id: $("topicDomain").value,
@@ -912,29 +1241,56 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         try {
 
-            const result = id
-                ? await supabase.from("topics").update(record).eq("id", id)
-                : await supabase.from("topics").insert([record]);
+            let topicId = id;
 
-            if (result.error) throw result.error;
+            if (id) {
+
+                const { error } = await supabase
+                    .from("topics")
+                    .update(record)
+                    .eq("id", id);
+
+                if (error) throw error;
+
+            } else {
+
+                const { data, error } = await supabase
+                    .from("topics")
+                    .insert([record])
+                    .select("id")
+                    .single();
+
+                if (error) throw error;
+
+                topicId = data.id;
+            }
+
+            await saveTopicLevels(topicId, selectedLevelIds);
 
             $("topicMessage").textContent = id
-                ? "Topik berhasil diperbarui."
-                : "Topik berhasil ditambahkan.";
+                ? "Topik dan jenjang berhasil diperbarui."
+                : "Topik dan jenjang berhasil ditambahkan.";
 
             $("topicMessage").style.color = "green";
 
             resetTopicForm();
 
-            await loadTopics();
-            await loadSubtopics();
+            await refreshTopicData();
 
         } catch (error) {
 
             $("topicMessage").textContent =
-                "Gagal menyimpan topik: " + error.message;
+                "Gagal menyimpan topik atau hubungan jenjang: " +
+                error.message +
+                ". Periksa kembali data topik melalui tombol Edit.";
 
             $("topicMessage").style.color = "#b91c1c";
+
+            try {
+                await refreshTopicData();
+            } catch (refreshError) {
+                console.error(refreshError);
+            }
 
         } finally {
 
@@ -944,7 +1300,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     });
 
-    function editTopic(topic) {
+    async function editTopic(topic) {
 
         $("topicId").value = topic.id;
         $("topicDomain").value = topic.domain_id;
@@ -953,9 +1309,19 @@ document.addEventListener("DOMContentLoaded", async function () {
         $("topicDescription").value = topic.description || "";
         $("topicOrder").value = topic.sort_order ?? 1;
 
+        const selectedLevelIds = topicLevelRelations
+            .filter(relation =>
+                String(relation.topic_id) === String(topic.id)
+            )
+            .map(relation => relation.education_level_id);
+
+        renderEducationLevelOptions(selectedLevelIds);
+
         $("topicFormTitle").textContent = "Edit Topik";
         $("saveTopic").textContent = "Simpan Perubahan";
         $("cancelTopic").hidden = false;
+
+        $("topicMessage").textContent = "";
 
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -967,10 +1333,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
 
         if (hasSubtopics) {
+
             alert(
                 "Topik ini masih memiliki subtopik. " +
                 "Hapus subtopiknya terlebih dahulu."
             );
+
             return;
         }
 
@@ -986,13 +1354,14 @@ document.addEventListener("DOMContentLoaded", async function () {
             .eq("id", topic.id);
 
         if (error) {
+
             alert("Gagal menghapus topik: " + error.message);
             return;
         }
 
         alert("Topik berhasil dihapus.");
 
-        await loadTopics();
+        await refreshTopicData();
     }
 
     function resetTopicForm() {
@@ -1001,6 +1370,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         $("topicId").value = "";
         $("topicDomain").value = "";
         $("topicOrder").value = 1;
+
+        renderEducationLevelOptions();
 
         $("topicFormTitle").textContent = "Tambah Topik Baru";
         $("saveTopic").textContent = "Simpan Topik";
@@ -1022,13 +1393,17 @@ document.addEventListener("DOMContentLoaded", async function () {
         const order = Number($("subtopicOrder").value);
 
         if (!Number.isInteger(order) || order < 1) {
+
             $("subtopicMessage").textContent =
                 "Nomor urut subtopik harus berupa bilangan bulat mulai dari 1.";
+
             $("subtopicMessage").style.color = "#b91c1c";
             return;
         }
 
-        const normalizedSlug = makeSlug($("subtopicSlug").value) || makeSlug($("subtopicName").value);
+        const normalizedSlug =
+            makeSlug($("subtopicSlug").value) ||
+            makeSlug($("subtopicName").value);
 
         const record = {
             topic_id: $("subtopicTopic").value,
@@ -1045,8 +1420,13 @@ document.addEventListener("DOMContentLoaded", async function () {
         try {
 
             const result = id
-                ? await supabase.from("subtopics").update(record).eq("id", id)
-                : await supabase.from("subtopics").insert([record]);
+                ? await supabase
+                    .from("subtopics")
+                    .update(record)
+                    .eq("id", id)
+                : await supabase
+                    .from("subtopics")
+                    .insert([record]);
 
             if (result.error) throw result.error;
 
@@ -1082,7 +1462,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         $("subtopicName").value = subtopic.name;
         $("subtopicSlug").value = subtopic.slug;
-        $("subtopicDescription").value = subtopic.description || "";
+        $("subtopicDescription").value =
+            subtopic.description || "";
+
         $("subtopicOrder").value = subtopic.sort_order ?? 1;
 
         $("subtopicFormTitle").textContent = "Edit Subtopik";
@@ -1141,19 +1523,25 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     function escapeCsv(value) {
+
         const str = String(value ?? "");
+
         return '"' + str.replace(/"/g, '""') + '"';
     }
 
     function triggerDownload(filename, content, mimeType) {
+
         const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
+
         const link = document.createElement("a");
         link.href = url;
         link.download = filename;
+
         document.body.appendChild(link);
         link.click();
         link.remove();
+
         URL.revokeObjectURL(url);
     }
 
@@ -1162,17 +1550,37 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     function downloadTopicsCsv() {
+
         const sorted = [...topics].sort(compareTopics);
-        const header = ["urutan", "bidang", "topik", "slug", "deskripsi"].map(escapeCsv).join(",");
+
+        const header = [
+            "urutan",
+            "bidang",
+            "topik",
+            "jenjang",
+            "slug",
+            "deskripsi"
+        ].map(escapeCsv).join(",");
+
         const rows = sorted.map(topic => {
-            const domain = domains.find(d => String(d.id) === String(topic.domain_id));
+
+            const domain = domains.find(
+                d => String(d.id) === String(topic.domain_id)
+            );
+
+            const levels = getTopicEducationLevels(topic.id)
+                .map(level => level.name)
+                .join("; ");
+
             return [
                 topic.sort_order ?? 0,
                 domain ? domain.name : "",
                 topic.name,
+                levels,
                 topic.slug,
                 topic.description ?? ""
             ].map(escapeCsv).join(",");
+
         });
 
         triggerDownload(
@@ -1183,19 +1591,47 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     function downloadSubtopicsCsv() {
+
         const sorted = [...subtopics].sort(compareSubtopics);
-        const header = ["urutan", "bidang", "topik", "subtopik", "slug", "deskripsi"].map(escapeCsv).join(",");
+
+        const header = [
+            "urutan",
+            "bidang",
+            "topik",
+            "jenjang",
+            "subtopik",
+            "slug",
+            "deskripsi"
+        ].map(escapeCsv).join(",");
+
         const rows = sorted.map(sub => {
-            const topic = topics.find(t => String(t.id) === String(sub.topic_id));
-            const domain = topic ? domains.find(d => String(d.id) === String(topic.domain_id)) : null;
+
+            const topic = topics.find(
+                t => String(t.id) === String(sub.topic_id)
+            );
+
+            const domain = topic
+                ? domains.find(
+                    d => String(d.id) === String(topic.domain_id)
+                )
+                : null;
+
+            const levels = topic
+                ? getTopicEducationLevels(topic.id)
+                    .map(level => level.name)
+                    .join("; ")
+                : "";
+
             return [
                 sub.sort_order ?? 0,
                 domain ? domain.name : "",
                 topic ? topic.name : "",
+                levels,
                 sub.name,
                 sub.slug,
                 sub.description ?? ""
             ].map(escapeCsv).join(",");
+
         });
 
         triggerDownload(
@@ -1206,10 +1642,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     function downloadAllJson() {
+
         const payload = {
             exported_at: new Date().toISOString(),
             domains,
+            education_levels: educationLevels,
             topics: [...topics].sort(compareTopics),
+            topic_levels: topicLevelRelations,
             subtopics: [...subtopics].sort(compareSubtopics)
         };
 
@@ -1220,10 +1659,25 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
     }
 
-    $("exportTopicsCsv").addEventListener("click", downloadTopicsCsv);
-    $("exportSubtopicsCsv").addEventListener("click", downloadSubtopicsCsv);
-    $("exportAllJson").addEventListener("click", downloadAllJson);
-    $("printCategories").addEventListener("click", () => window.print());
+    $("exportTopicsCsv").addEventListener(
+        "click",
+        downloadTopicsCsv
+    );
+
+    $("exportSubtopicsCsv").addEventListener(
+        "click",
+        downloadSubtopicsCsv
+    );
+
+    $("exportAllJson").addEventListener(
+        "click",
+        downloadAllJson
+    );
+
+    $("printCategories").addEventListener(
+        "click",
+        () => window.print()
+    );
 
     // =====================================
     // MEMULAI APLIKASI
@@ -1236,6 +1690,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     try {
 
         await loadDomains();
+        await loadEducationLevels();
+        await loadTopicLevelRelations();
         await loadTopics();
         await loadSubtopics();
 
@@ -1245,6 +1701,8 @@ document.addEventListener("DOMContentLoaded", async function () {
             "Gagal memuat kategori: " + error.message;
 
         $("topicMessage").style.color = "#b91c1c";
+
+        console.error("Kesalahan halaman kategori:", error);
 
     }
 
