@@ -1,0 +1,1334 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kelola Lembar Kerja — Mathick</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #10243A;
+        }
+
+        header {
+            background: #10243A;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 20px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .panel h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .section-note {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: -10px 0 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8e0e8;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            margin-bottom: 18px;
+            background: white;
+            color: #10243A;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #ff8a00;
+            border-color: transparent;
+        }
+
+        .category-group {
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 15px;
+            margin-bottom: 16px;
+        }
+
+        .category-group h4 {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .check-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 13px;
+            font-weight: normal;
+            line-height: 1.5;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .check-item input {
+            margin-top: 2px;
+            accent-color: #10243A;
+        }
+
+        .domain-block {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 13px;
+            margin-bottom: 12px;
+        }
+
+        .domain-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .topic-block {
+            margin: 10px 0 10px 12px;
+            padding-left: 12px;
+            border-left: 2px solid #e2e8f0;
+        }
+
+        .topic-title {
+            font-size: 13px;
+            font-weight: normal;
+            margin-bottom: 8px;
+        }
+
+        .subtopic-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 9px;
+            margin: 8px 0 8px 20px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .checkbox-row input {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-row label {
+            margin: 0;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 17px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: #10243A;
+            color: white;
+        }
+
+        .secondary {
+            background: #e2e8f0;
+            color: #10243A;
+        }
+
+        .danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .published {
+            color: #16803d;
+        }
+
+        .unpublished {
+            color: #b7791f;
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .actions button {
+            padding: 8px 11px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MATHICK | KELOLA LEMBAR KERJA</h1>
+    <a href="index.html">← Kembali ke Dashboard</a>
+</header>
+
+<main>
+
+    <section class="page-heading">
+        <h2>Lembar Kerja</h2>
+        <p>
+            Tambah, edit, hapus, dan publikasikan lembar kerja
+            matematika untuk murid.
+        </p>
+    </section>
+
+    <section class="panel">
+
+        <h3 id="formTitle">Tambah Lembar Kerja Baru</h3>
+
+        <form id="worksheetForm">
+
+            <input type="hidden" id="worksheetId">
+
+            <label for="title">Judul Lembar Kerja</label>
+            <input
+                type="text"
+                id="title"
+                maxlength="255"
+                placeholder="Contoh: Eksplorasi Bilangan Rasional"
+                required
+            >
+
+            <label for="slug">Slug / Alamat Lembar Kerja</label>
+            <input
+                type="text"
+                id="slug"
+                maxlength="255"
+                placeholder="eksplorasi-bilangan-rasional"
+                required
+            >
+
+            <label for="description">Deskripsi Lembar Kerja</label>
+            <textarea
+                id="description"
+                placeholder="Tuliskan gambaran kegiatan dalam lembar kerja..."
+            ></textarea>
+
+            <label for="instructions">Petunjuk Kegiatan</label>
+            <textarea
+                id="instructions"
+                placeholder="Tuliskan petunjuk pengerjaan untuk murid..."
+            ></textarea>
+
+            <label for="contentType">Jenis Lembar Kerja</label>
+            <select id="contentType" required>
+                <option value="pdf">Dokumen PDF</option>
+                <option value="interactive">Lembar Kerja Interaktif</option>
+            </select>
+
+            <label for="resourceUrl">
+                URL PDF / Halaman Interaktif
+            </label>
+            <input
+                type="url"
+                id="resourceUrl"
+                placeholder="https://..."
+            >
+
+            <label for="cover">
+                Alamat Gambar Sampul
+            </label>
+            <input
+                type="text"
+                id="cover"
+                placeholder="URL gambar sampul (opsional)"
+            >
+
+            <hr style="border:0;border-top:1px solid #e2e8f0;margin:10px 0 22px">
+
+            <h3 style="margin-bottom:8px">Kategori Lembar Kerja</h3>
+
+            <p class="section-note">
+                Pilih satu atau lebih jenjang pendidikan dan subtopik
+                matematika yang sesuai dengan lembar kerja.
+            </p>
+
+            <div class="category-group">
+                <h4>1. Jenjang Pendidikan</h4>
+                <div id="levelOptions" class="check-grid">
+                    Memuat jenjang pendidikan...
+                </div>
+            </div>
+
+            <div class="category-group">
+                <h4>2. Bidang, Topik, dan Subtopik Matematika</h4>
+                <p class="section-note">
+                    Centang subtopik yang berkaitan dengan lembar kerja.
+                    Pilihan mengikuti susunan kategori yang tersedia.
+                </p>
+                <div id="topicOptions">
+                    Memuat bidang matematika...
+                </div>
+            </div>
+
+            <hr style="border:0;border-top:1px solid #e2e8f0;margin:22px 0">
+
+            <div class="checkbox-row">
+                <input type="checkbox" id="published" checked>
+                <label for="published">
+                    Terbitkan Lembar Kerja sekarang
+                </label>
+            </div>
+
+            <div class="button-row">
+                <button
+                    type="submit"
+                    class="primary"
+                    id="saveButton"
+                >
+                    Simpan Lembar Kerja
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary"
+                    id="cancelButton"
+                    hidden
+                >
+                    Batal Edit
+                </button>
+            </div>
+
+            <p
+                class="message"
+                id="formMessage"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <h3>Daftar Lembar Kerja</h3>
+
+        <p id="listMessage" class="message" role="status">
+            Memuat data Lembar Kerja...
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Judul Lembar Kerja</th>
+                        <th>Jenis</th>
+                        <th>Slug</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="worksheetList"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Mathick — Every Tick Counts in Math.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/supabase.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const supabase = window.mathickSupabase;
+
+    const form = document.getElementById("worksheetForm");
+    const worksheetList = document.getElementById("worksheetList");
+    const formMessage = document.getElementById("formMessage");
+    const listMessage = document.getElementById("listMessage");
+    const saveButton = document.getElementById("saveButton");
+    const cancelButton = document.getElementById("cancelButton");
+
+    const titleInput = document.getElementById("title");
+    const slugInput = document.getElementById("slug");
+    const worksheetIdInput = document.getElementById("worksheetId");
+
+    const levelOptions = document.getElementById("levelOptions");
+
+    let educationLevels = [];
+    let domains = [];
+    let topics = [];
+    let subtopics = [];
+
+    let isSaving = false;
+
+    // =====================================
+    // PESAN
+    // =====================================
+
+    function showFormMessage(message, type = "error") {
+        formMessage.textContent = message;
+        formMessage.style.color = type === "success"
+            ? "#16803d"
+            : "#b91c1c";
+    }
+
+    function getErrorMessage(error) {
+        return error?.message || String(error);
+    }
+
+    function updateSaveButton() {
+        if (isSaving) return;
+
+        saveButton.textContent = worksheetIdInput.value
+            ? "Simpan Perubahan"
+            : "Simpan Lembar Kerja";
+    }
+
+    // =====================================
+    // MEMERIKSA AKSES ADMIN
+    // =====================================
+
+    async function checkAdmin() {
+
+        if (!supabase) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const {
+            data: sessionData,
+            error: sessionError
+        } = await supabase.auth.getSession();
+
+        if (sessionError || !sessionData?.session) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const {
+            data: isAdmin,
+            error: adminError
+        } = await supabase.rpc("is_admin");
+
+        if (adminError || isAdmin !== true) {
+            await supabase.auth.signOut();
+            window.location.replace("login.html");
+            return false;
+        }
+
+        return true;
+    }
+
+    // =====================================
+    // MEMBUAT SLUG OTOMATIS
+    // =====================================
+
+    titleInput.addEventListener("input", function () {
+
+        if (!worksheetIdInput.value) {
+
+            slugInput.value = titleInput.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "");
+
+        }
+
+    });
+
+    // =====================================
+    // MEMBUAT CHECKBOX
+    // =====================================
+
+    function createNamedCheckbox(
+        container,
+        name,
+        value,
+        text,
+        checked = false
+    ) {
+
+        const label = document.createElement("label");
+        label.className = "check-item";
+
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = name;
+        input.value = value;
+        input.checked = checked;
+
+        const span = document.createElement("span");
+        span.textContent = text;
+
+        label.append(input, span);
+        container.appendChild(label);
+
+        return input;
+    }
+
+    // =====================================
+    // MENGAMBIL CHECKBOX TERPILIH
+    // =====================================
+
+    function getCheckedValues(name) {
+
+        return Array.from(
+            document.querySelectorAll(
+                'input[name="' + name + '"]:checked'
+            )
+        ).map(input => input.value);
+
+    }
+
+    // =====================================
+    // MEMUAT DATA KATEGORI
+    // =====================================
+
+    async function loadCategories() {
+
+        const results = await Promise.all([
+
+            supabase.from("education_levels")
+                .select("*")
+                .order("sort_order", { ascending: true }),
+
+            supabase.from("domains")
+                .select("*")
+                .order("sort_order", { ascending: true }),
+
+            supabase.from("topics")
+                .select("*")
+                .order("sort_order", { ascending: true }),
+
+            supabase.from("subtopics")
+                .select("*")
+                .order("sort_order", { ascending: true })
+
+        ]);
+
+        const tableNames = [
+            "education_levels",
+            "domains",
+            "topics",
+            "subtopics"
+        ];
+
+        for (let i = 0; i < results.length; i++) {
+
+            if (results[i].error) {
+                throw new Error(
+                    "Gagal memuat " + tableNames[i] +
+                    ": " + results[i].error.message
+                );
+            }
+
+        }
+
+        educationLevels = results[0].data || [];
+        domains = results[1].data || [];
+        topics = results[2].data || [];
+        subtopics = results[3].data || [];
+
+        renderLevels();
+        renderTopics();
+
+    }
+
+    // =====================================
+    // MENAMPILKAN JENJANG
+    // =====================================
+
+    function renderLevels(selectedIds = []) {
+
+        levelOptions.replaceChildren();
+
+        if (educationLevels.length === 0) {
+            levelOptions.textContent =
+                "Belum ada data jenjang pendidikan.";
+            return;
+        }
+
+        educationLevels.forEach(function (level) {
+
+            createNamedCheckbox(
+                levelOptions,
+                "level",
+                level.id,
+                level.name,
+                selectedIds.includes(level.id)
+            );
+
+        });
+
+    }
+
+    // =====================================
+    // MENAMPILKAN BIDANG, TOPIK, SUBTOPIK
+    // =====================================
+
+    function renderTopics(selectedIds = []) {
+
+        const container = document.getElementById("topicOptions");
+        container.replaceChildren();
+
+        if (domains.length === 0) {
+            container.textContent = "Belum ada bidang matematika.";
+            return;
+        }
+
+        domains.forEach(function (domain) {
+
+            const domainBlock = document.createElement("div");
+            domainBlock.className = "domain-block";
+
+            const domainTitle = document.createElement("div");
+            domainTitle.className = "domain-title";
+            domainTitle.textContent = domain.name;
+
+            domainBlock.appendChild(domainTitle);
+
+            const domainTopics = topics.filter(
+                topic => topic.domain_id === domain.id
+            );
+
+            if (domainTopics.length === 0) {
+
+                const note = document.createElement("p");
+                note.textContent = "Belum ada topik pada bidang ini.";
+                note.style.fontSize = "12px";
+                note.style.color = "#94a3b8";
+
+                domainBlock.appendChild(note);
+
+            }
+
+            domainTopics.forEach(function (topic) {
+
+                const topicBlock = document.createElement("div");
+                topicBlock.className = "topic-block";
+
+                const topicTitle = document.createElement("div");
+                topicTitle.className = "topic-title";
+                topicTitle.textContent = topic.name;
+
+                topicBlock.appendChild(topicTitle);
+
+                const topicSubtopics = subtopics.filter(
+                    subtopic => subtopic.topic_id === topic.id
+                );
+
+                if (topicSubtopics.length === 0) {
+
+                    const note = document.createElement("p");
+                    note.textContent = "Belum ada subtopik.";
+                    note.style.fontSize = "12px";
+                    note.style.color = "#94a3b8";
+
+                    topicBlock.appendChild(note);
+
+                } else {
+
+                    const subtopicList = document.createElement("div");
+                    subtopicList.className = "subtopic-list";
+
+                    topicSubtopics.forEach(function (subtopic) {
+
+                        createNamedCheckbox(
+                            subtopicList,
+                            "subtopic",
+                            subtopic.id,
+                            subtopic.name,
+                            selectedIds.includes(subtopic.id)
+                        );
+
+                    });
+
+                    topicBlock.appendChild(subtopicList);
+
+                }
+
+                domainBlock.appendChild(topicBlock);
+
+            });
+
+            container.appendChild(domainBlock);
+
+        });
+
+    }
+
+    // =====================================
+    // VALIDASI KATEGORI
+    // =====================================
+
+    function validateCategories() {
+
+        const levels = getCheckedValues("level");
+        const selectedSubtopics = getCheckedValues("subtopic");
+
+        if (levels.length === 0) {
+            throw new Error(
+                "Silakan pilih minimal satu jenjang pendidikan."
+            );
+        }
+
+        if (selectedSubtopics.length === 0) {
+            throw new Error(
+                "Silakan pilih minimal satu subtopik matematika."
+            );
+        }
+
+    }
+
+    // =====================================
+    // MENYIMPAN RELASI KATEGORI
+    // =====================================
+
+    async function saveWorksheetCategories(worksheetId) {
+
+        const levels = getCheckedValues("level");
+        const selectedSubtopics = getCheckedValues("subtopic");
+
+        const relations = [
+
+            {
+                table: "worksheet_levels",
+                rows: levels.map(id => ({
+                    worksheet_id: worksheetId,
+                    education_level_id: id
+                }))
+            },
+
+            {
+                table: "worksheet_subtopics",
+                rows: selectedSubtopics.map(id => ({
+                    worksheet_id: worksheetId,
+                    subtopic_id: id
+                }))
+            }
+
+        ];
+
+        for (const relation of relations) {
+
+            const { error: deleteError } = await supabase
+                .from(relation.table)
+                .delete()
+                .eq("worksheet_id", worksheetId);
+
+            if (deleteError) {
+                throw new Error(
+                    "Gagal memperbarui " + relation.table +
+                    ": " + deleteError.message
+                );
+            }
+
+            if (relation.rows.length > 0) {
+
+                const { error: insertError } = await supabase
+                    .from(relation.table)
+                    .insert(relation.rows);
+
+                if (insertError) {
+                    throw new Error(
+                        "Gagal menyimpan " + relation.table +
+                        ": " + insertError.message
+                    );
+                }
+
+            }
+
+        }
+
+    }
+
+    // =====================================
+    // MEMUAT KATEGORI SAAT EDIT
+    // =====================================
+
+    async function loadWorksheetCategories(worksheetId) {
+
+        const results = await Promise.all([
+
+            supabase.from("worksheet_levels")
+                .select("education_level_id")
+                .eq("worksheet_id", worksheetId),
+
+            supabase.from("worksheet_subtopics")
+                .select("subtopic_id")
+                .eq("worksheet_id", worksheetId)
+
+        ]);
+
+        for (const result of results) {
+            if (result.error) throw result.error;
+        }
+
+        const selectedLevels = (results[0].data || []).map(
+            item => item.education_level_id
+        );
+
+        const selectedSubtopics = (results[1].data || []).map(
+            item => item.subtopic_id
+        );
+
+        renderLevels(selectedLevels);
+        renderTopics(selectedSubtopics);
+
+    }
+
+    // =====================================
+    // MEMUAT DAFTAR LEMBAR KERJA
+    // =====================================
+
+    async function loadWorksheets() {
+
+        listMessage.textContent = "Memuat data Lembar Kerja...";
+        worksheetList.replaceChildren();
+
+        const { data, error } = await supabase
+            .from("worksheets")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            listMessage.textContent =
+                "Gagal memuat Lembar Kerja: " + error.message;
+            return;
+        }
+
+        if (!data || data.length === 0) {
+            listMessage.textContent =
+                "Belum ada Lembar Kerja. Silakan tambahkan data baru.";
+            return;
+        }
+
+        listMessage.textContent =
+            "Jumlah Lembar Kerja: " + data.length;
+
+        data.forEach(function (item, index) {
+
+            const row = document.createElement("tr");
+
+            const numberCell = document.createElement("td");
+            numberCell.textContent = index + 1;
+
+            const titleCell = document.createElement("td");
+            titleCell.textContent = item.title || "-";
+
+            const typeCell = document.createElement("td");
+            typeCell.textContent =
+                item.content_type === "pdf"
+                    ? "PDF"
+                    : "Interaktif";
+
+            const slugCell = document.createElement("td");
+            slugCell.textContent = item.slug || "-";
+
+            const statusCell = document.createElement("td");
+            statusCell.textContent = item.is_published
+                ? "Terbit"
+                : "Belum terbit";
+
+            statusCell.className = item.is_published
+                ? "status published"
+                : "status unpublished";
+
+            const actionCell = document.createElement("td");
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.textContent = "Edit";
+            editButton.className = "secondary";
+
+            editButton.addEventListener("click", function () {
+                editWorksheet(item);
+            });
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.textContent = "Hapus";
+            deleteButton.className = "danger";
+
+            deleteButton.addEventListener("click", function () {
+                deleteWorksheet(item);
+            });
+
+            actions.append(editButton, deleteButton);
+            actionCell.appendChild(actions);
+
+            row.append(
+                numberCell,
+                titleCell,
+                typeCell,
+                slugCell,
+                statusCell,
+                actionCell
+            );
+
+            worksheetList.appendChild(row);
+
+        });
+
+    }
+
+    // =====================================
+    // MENYIMPAN LEMBAR KERJA
+    // =====================================
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (isSaving) return;
+
+        formMessage.textContent = "";
+
+        const id = worksheetIdInput.value;
+
+        try {
+
+            validateCategories();
+
+            if (!titleInput.value.trim()) {
+                throw new Error("Judul Lembar Kerja wajib diisi.");
+            }
+
+            if (!slugInput.value.trim()) {
+                throw new Error("Slug Lembar Kerja wajib diisi.");
+            }
+
+            const resourceUrl =
+                document.getElementById("resourceUrl").value.trim();
+
+            if (resourceUrl && !/^https?:\/\//i.test(resourceUrl)) {
+                throw new Error(
+                    "URL sumber harus diawali http:// atau https://."
+                );
+            }
+
+        } catch (error) {
+
+            showFormMessage(getErrorMessage(error));
+            return;
+
+        }
+
+        isSaving = true;
+        saveButton.disabled = true;
+        saveButton.textContent = "Menyimpan...";
+
+        const worksheet = {
+
+            title: titleInput.value.trim(),
+            slug: slugInput.value.trim(),
+
+            description:
+                document.getElementById("description").value.trim(),
+
+            instructions:
+                document.getElementById("instructions").value.trim(),
+
+            content_type:
+                document.getElementById("contentType").value,
+
+            resource_url:
+                document.getElementById("resourceUrl").value.trim() || null,
+
+            cover_image_path:
+                document.getElementById("cover").value.trim() || null,
+
+            is_published:
+                document.getElementById("published").checked,
+
+            updated_at: new Date().toISOString()
+
+        };
+
+        try {
+
+            let savedWorksheetId = id;
+
+            if (id) {
+
+                const { error } = await supabase
+                    .from("worksheets")
+                    .update(worksheet)
+                    .eq("id", id);
+
+                if (error) throw error;
+
+            } else {
+
+                const { data, error } = await supabase
+                    .from("worksheets")
+                    .insert([worksheet])
+                    .select("id")
+                    .single();
+
+                if (error) throw error;
+
+                savedWorksheetId = data.id;
+
+            }
+
+            await saveWorksheetCategories(savedWorksheetId);
+
+            showFormMessage(
+                "Lembar Kerja dan kategorinya berhasil disimpan.",
+                "success"
+            );
+
+            resetForm();
+            await loadWorksheets();
+
+        } catch (error) {
+
+            showFormMessage(
+                "Gagal menyimpan Lembar Kerja: " +
+                getErrorMessage(error)
+            );
+
+        } finally {
+
+            isSaving = false;
+            saveButton.disabled = false;
+            updateSaveButton();
+
+        }
+
+    });
+
+    // =====================================
+    // MENGISI FORM UNTUK EDIT
+    // =====================================
+
+    async function editWorksheet(item) {
+
+        try {
+
+            formMessage.textContent = "Memuat data Lembar Kerja...";
+
+            worksheetIdInput.value = item.id;
+
+            titleInput.value = item.title || "";
+            slugInput.value = item.slug || "";
+
+            document.getElementById("description").value =
+                item.description || "";
+
+            document.getElementById("instructions").value =
+                item.instructions || "";
+
+            document.getElementById("contentType").value =
+                item.content_type || "pdf";
+
+            document.getElementById("resourceUrl").value =
+                item.resource_url || "";
+
+            document.getElementById("cover").value =
+                item.cover_image_path || "";
+
+            document.getElementById("published").checked =
+                item.is_published === true;
+
+            await loadWorksheetCategories(item.id);
+
+            document.getElementById("formTitle").textContent =
+                "Edit Lembar Kerja";
+
+            updateSaveButton();
+            cancelButton.hidden = false;
+
+            formMessage.textContent = "";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        } catch (error) {
+
+            showFormMessage(
+                "Gagal memuat kategori: " + getErrorMessage(error)
+            );
+
+        }
+
+    }
+
+    // =====================================
+    // MENGHAPUS LEMBAR KERJA
+    // =====================================
+
+    async function deleteWorksheet(item) {
+
+        const confirmation = confirm(
+            'Apakah Anda yakin ingin menghapus Lembar Kerja "' +
+            item.title + '"?'
+        );
+
+        if (!confirmation) return;
+
+        try {
+
+            const relationTables = [
+                "worksheet_levels",
+                "worksheet_subtopics"
+            ];
+
+            for (const table of relationTables) {
+
+                const { error } = await supabase
+                    .from(table)
+                    .delete()
+                    .eq("worksheet_id", item.id);
+
+                if (error) {
+                    throw new Error(
+                        "Gagal menghapus hubungan pada " +
+                        table + ": " + error.message
+                    );
+                }
+
+            }
+
+            const { error: deleteError } = await supabase
+                .from("worksheets")
+                .delete()
+                .eq("id", item.id);
+
+            if (deleteError) throw deleteError;
+
+            alert("Lembar Kerja berhasil dihapus.");
+
+            if (worksheetIdInput.value === item.id) {
+                resetForm();
+            }
+
+            await loadWorksheets();
+
+        } catch (error) {
+
+            alert(
+                "Gagal menghapus Lembar Kerja: " +
+                getErrorMessage(error)
+            );
+
+        }
+
+    }
+
+    // =====================================
+    // RESET FORM
+    // =====================================
+
+    function resetForm() {
+
+        form.reset();
+
+        worksheetIdInput.value = "";
+
+        document.getElementById("formTitle").textContent =
+            "Tambah Lembar Kerja Baru";
+
+        saveButton.textContent = "Simpan Lembar Kerja";
+        cancelButton.hidden = true;
+
+        document.getElementById("published").checked = true;
+        document.getElementById("contentType").value = "pdf";
+
+        renderLevels();
+        renderTopics();
+
+        formMessage.textContent = "";
+
+    }
+
+    cancelButton.addEventListener("click", resetForm);
+
+    // =====================================
+    // MEMULAI APLIKASI
+    // =====================================
+
+    try {
+
+        const authorized = await checkAdmin();
+
+        if (!authorized) return;
+
+        await loadCategories();
+        await loadWorksheets();
+
+    } catch (error) {
+
+        showFormMessage(
+            "Terjadi kesalahan saat memuat halaman: " +
+            getErrorMessage(error)
+        );
+
+        listMessage.textContent =
+            "Data belum dapat dimuat. Periksa koneksi dan coba muat ulang halaman.";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
