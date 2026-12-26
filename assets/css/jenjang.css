@@ -65,36 +65,36 @@ a {
 
 
 /* =========================================
-   3. BAGIAN ATAS STICKY
-========================================= */
-
-.page-top {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: var(--white);
-    box-shadow: 0 4px 18px rgba(7, 52, 119, 0.07);
-}
-
-
-/* =========================================
-   4. HEADER DAN LOGO
+   3. NAVIGATION BAR
 ========================================= */
 
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
     background: var(--white);
+
     border-bottom: 1px solid var(--border);
+
+    box-shadow: 0 3px 15px rgba(7, 52, 119, 0.06);
 }
 
 .header-content {
     min-height: 76px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 20px;
 }
 
-/* Logo Mathick */
+
+/* =========================================
+   4. LOGO MATHICK
+========================================= */
 
 .logo {
     display: inline-flex;
@@ -104,23 +104,36 @@ a {
 
 .logo img {
     display: block;
+
     width: 190px;
     max-width: 100%;
     height: auto;
+
     object-fit: contain;
 }
 
-/* Tombol kembali ke beranda */
+
+/* =========================================
+   5. TOMBOL KEMBALI KE BERANDA
+========================================= */
 
 .back-home {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     color: var(--blue);
+
     border: 1px solid var(--blue);
-    padding: 9px 20px;
     border-radius: 8px;
+
+    padding: 9px 20px;
+
     font-size: 14px;
     font-weight: 700;
+
     white-space: nowrap;
+
     transition: 0.2s ease;
 }
 
@@ -131,7 +144,7 @@ a {
 
 
 /* =========================================
-   5. HERO / IDENTITAS HALAMAN JENJANG
+   6. HERO / IDENTITAS HALAMAN JENJANG
 ========================================= */
 
 .level-hero {
@@ -149,36 +162,45 @@ a {
         );
 
     padding: 27px 0 32px;
+
     text-align: center;
+
     border-bottom: 1px solid var(--border);
 }
 
 .eyebrow {
     color: var(--orange);
+
     font-size: 12px;
     font-weight: 700;
+
     letter-spacing: 2px;
+
     margin-bottom: 7px;
 }
 
 .level-hero h1 {
     color: var(--blue-dark);
+
     font-size: clamp(25px, 4vw, 34px);
     line-height: 1.3;
+
     margin-bottom: 8px;
 }
 
 .hero-description {
     color: var(--muted);
+
     max-width: 650px;
     margin: 0 auto;
+
     font-size: 14px;
     line-height: 1.7;
 }
 
 
 /* =========================================
-   6. KONTEN UTAMA
+   7. KONTEN UTAMA
 ========================================= */
 
 main {
@@ -193,9 +215,12 @@ main {
 .back-button {
     border: none;
     background: transparent;
+
     color: var(--blue);
+
     font-size: 14px;
     font-weight: 700;
+
     cursor: pointer;
     padding: 8px 0;
 }
@@ -206,7 +231,7 @@ main {
 
 
 /* =========================================
-   7. JUDUL BAGIAN
+   8. JUDUL BAGIAN
 ========================================= */
 
 .section-heading {
@@ -215,8 +240,10 @@ main {
 
 .section-heading h2 {
     color: var(--blue-dark);
+
     font-size: 25px;
     line-height: 1.4;
+
     margin-bottom: 6px;
 }
 
@@ -227,7 +254,7 @@ main {
 
 
 /* =========================================
-   8. GRID BIDANG DAN TOPIK
+   9. GRID BIDANG DAN TOPIK
 ========================================= */
 
 .domain-grid,
@@ -246,7 +273,7 @@ main {
 
 
 /* =========================================
-   9. KARTU BIDANG DAN TOPIK
+   10. KARTU BIDANG DAN TOPIK
 ========================================= */
 
 .domain-card,
@@ -255,13 +282,22 @@ main {
 .material-card {
     display: block;
     width: 100%;
+
     text-align: left;
+
     background: var(--white);
+
     border: 1px solid var(--border);
     border-radius: var(--radius);
+
     padding: 24px;
+
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
 }
 
 .domain-card:hover,
@@ -269,7 +305,9 @@ main {
 .subtopic-card:hover,
 .material-card:hover {
     border-color: var(--blue);
+
     transform: translateY(-3px);
+
     box-shadow: var(--shadow);
 }
 
@@ -278,8 +316,10 @@ main {
 .subtopic-card h3,
 .material-card h3 {
     color: var(--blue);
+
     font-size: 18px;
     line-height: 1.5;
+
     margin-bottom: 7px;
 }
 
@@ -293,24 +333,31 @@ main {
 
 .card-arrow {
     display: block;
+
     color: var(--orange);
+
     font-weight: 700;
     font-size: 13px;
+
     margin-top: 15px;
 }
 
 
 /* =========================================
-   10. STATUS DAN PESAN
+   11. STATUS DAN PESAN
 ========================================= */
 
 .status-message {
     background: var(--white);
+
     border: 1px solid var(--border);
     border-radius: 12px;
+
     padding: 20px;
+
     color: var(--muted);
     font-size: 14px;
+
     grid-column: 1 / -1;
 }
 
@@ -320,15 +367,19 @@ main {
 
 
 /* =========================================
-   11. MATERI PEMBELAJARAN
+   12. MATERI PEMBELAJARAN
 ========================================= */
 
 .material-cover {
     display: block;
+
     width: 100%;
     max-height: 280px;
+
     object-fit: cover;
+
     border-radius: 12px;
+
     margin-bottom: 16px;
 }
 
@@ -344,23 +395,30 @@ main {
 
 .material-content {
     color: var(--text);
+
     font-size: 16px;
     line-height: 1.9;
+
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+
     margin-top: 24px;
 }
 
 
 /* =========================================
-   12. FOOTER
+   13. FOOTER
 ========================================= */
 
 .site-footer {
     background: var(--blue-dark);
+
     color: var(--white);
+
     text-align: center;
+
     padding: 30px 15px;
+
     font-size: 13px;
 }
 
@@ -370,7 +428,7 @@ main {
 
 
 /* =========================================
-   13. AKSESIBILITAS
+   14. AKSESIBILITAS
 ========================================= */
 
 .domain-card:focus-visible,
@@ -385,7 +443,7 @@ main {
 
 
 /* =========================================
-   14. PENGATURAN ELEMEN TERSEMBUNYI
+   15. PENGATURAN ELEMEN TERSEMBUNYI
 ========================================= */
 
 [hidden] {
@@ -394,7 +452,7 @@ main {
 
 
 /* =========================================
-   15. RESPONSIVE TABLET
+   16. RESPONSIVE TABLET
 ========================================= */
 
 @media (max-width: 750px) {
@@ -407,7 +465,7 @@ main {
 
 
 /* =========================================
-   16. RESPONSIVE HP
+   17. RESPONSIVE HP
 ========================================= */
 
 @media (max-width: 520px) {
