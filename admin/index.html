@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,7 +8,10 @@
     <title>Dashboard Admin — Mathick</title>
 
     <meta name="theme-color" content="#10243A">
-    <link rel="icon" type="image/png" href="../favicon.png">
+    <meta name="description" content="Dashboard administrator Mathick untuk mengelola konten pembelajaran matematika.">
+
+    <link rel="icon" type="image/png" href="../favicon.png?v=2">
+    <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
 
     <style>
         * {
@@ -50,16 +53,28 @@
             padding: 10px 16px;
             border-radius: 7px;
             cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
         }
 
         .logout-button:hover {
             background: #ffffff20;
         }
 
+        .logout-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
         .container {
             max-width: 1150px;
             margin: 35px auto;
             padding: 0 20px;
+        }
+
+        /* Dashboard disembunyikan sebelum akses admin terverifikasi */
+        body:not(.authorized) .container {
+            visibility: hidden;
         }
 
         .welcome {
@@ -97,9 +112,10 @@
             text-decoration: none;
             color: #10243A;
             transition: 0.2s;
+            min-height: 145px;
         }
 
-        .dashboard-card:hover {
+        a.dashboard-card:hover {
             transform: translateY(-3px);
             border-color: #f59e0b;
             box-shadow: 0 8px 20px #10243A10;
@@ -123,6 +139,28 @@
             color: #64748b;
         }
 
+        /* Menu yang belum dibuat */
+        .dashboard-card.disabled {
+            background: #f8fafc;
+            border-style: dashed;
+            cursor: default;
+        }
+
+        .dashboard-card.disabled h3 {
+            color: #64748b;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 5px 9px;
+            border-radius: 5px;
+            background: #e2e8f0;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
         .status {
             margin-top: 28px;
             padding: 16px 18px;
@@ -130,6 +168,12 @@
             color: #176b3a;
             border-radius: 9px;
             font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .status.error {
+            background: #fee2e2;
+            color: #b91c1c;
         }
 
         footer {
@@ -154,6 +198,10 @@
             .dashboard-grid {
                 grid-template-columns: 1fr;
             }
+
+            .container {
+                margin-top: 25px;
+            }
         }
     </style>
 </head>
@@ -166,7 +214,12 @@
             <p>Every Tick Counts in Math.</p>
         </div>
 
-        <button class="logout-button" id="logoutButton">
+        <button
+            class="logout-button"
+            id="logoutButton"
+            type="button"
+            hidden
+        >
             Keluar
         </button>
     </header>
@@ -195,75 +248,104 @@
             <a href="materi_pembelajaran.html" class="dashboard-card">
                 <div class="number">01</div>
                 <h3>Materi Pembelajaran</h3>
-                <p>Mengelola materi dan konten pembelajaran matematika.</p>
+                <p>
+                    Mengelola materi dan konten pembelajaran matematika.
+                </p>
             </a>
 
             <!-- 02. LKPD -->
-            <a href="#" class="dashboard-card">
+            <article class="dashboard-card disabled" aria-disabled="true">
                 <div class="number">02</div>
                 <h3>LKPD</h3>
-                <p>Mengelola lembar kerja pembelajaran matematika.</p>
-            </a>
+                <p>
+                    Mengelola lembar kerja pembelajaran matematika.
+                </p>
+                <span class="coming-soon">Belum tersedia</span>
+            </article>
 
             <!-- 03. BANK SOAL -->
-            <a href="#" class="dashboard-card">
+            <article class="dashboard-card disabled" aria-disabled="true">
                 <div class="number">03</div>
                 <h3>Bank Soal</h3>
-                <p>Mengelola kumpulan soal matematika.</p>
-            </a>
+                <p>
+                    Mengelola kumpulan soal matematika.
+                </p>
+                <span class="coming-soon">Belum tersedia</span>
+            </article>
 
             <!-- 04. PEMBAHASAN -->
-            <a href="#" class="dashboard-card">
+            <article class="dashboard-card disabled" aria-disabled="true">
                 <div class="number">04</div>
                 <h3>Pembahasan</h3>
-                <p>Mengelola penjelasan dan pembahasan soal.</p>
-            </a>
+                <p>
+                    Mengelola penjelasan dan pembahasan soal.
+                </p>
+                <span class="coming-soon">Belum tersedia</span>
+            </article>
 
             <!-- 05. VIDEO PEMBELAJARAN -->
-            <a href="#" class="dashboard-card">
+            <article class="dashboard-card disabled" aria-disabled="true">
                 <div class="number">05</div>
                 <h3>Video Pembelajaran</h3>
-                <p>Mengelola video pendukung pembelajaran.</p>
-            </a>
+                <p>
+                    Mengelola video pendukung pembelajaran.
+                </p>
+                <span class="coming-soon">Belum tersedia</span>
+            </article>
 
             <!-- 06. KUIS INTERAKTIF -->
-            <a href="#" class="dashboard-card">
+            <article class="dashboard-card disabled" aria-disabled="true">
                 <div class="number">06</div>
                 <h3>Kuis Interaktif</h3>
-                <p>Mengelola kuis dan latihan interaktif.</p>
-            </a>
+                <p>
+                    Mengelola kuis dan latihan interaktif.
+                </p>
+                <span class="coming-soon">Belum tersedia</span>
+            </article>
 
             <!-- 07. PERMAINAN MATEMATIKA -->
-            <a href="#" class="dashboard-card">
+            <article class="dashboard-card disabled" aria-disabled="true">
                 <div class="number">07</div>
                 <h3>Permainan Matematika</h3>
-                <p>Mengelola permainan edukatif matematika.</p>
-            </a>
+                <p>
+                    Mengelola permainan edukatif matematika.
+                </p>
+                <span class="coming-soon">Belum tersedia</span>
+            </article>
 
             <!-- 08. GALERI -->
-            <a href="#" class="dashboard-card">
+            <article class="dashboard-card disabled" aria-disabled="true">
                 <div class="number">08</div>
                 <h3>Galeri</h3>
-                <p>Mengelola gambar dan dokumentasi pembelajaran.</p>
-            </a>
+                <p>
+                    Mengelola gambar dan dokumentasi pembelajaran.
+                </p>
+                <span class="coming-soon">Belum tersedia</span>
+            </article>
 
             <!-- 09. PENGATURAN WEBSITE -->
-            <a href="#" class="dashboard-card">
+            <article class="dashboard-card disabled" aria-disabled="true">
                 <div class="number">09</div>
                 <h3>Pengaturan Website</h3>
-                <p>Mengelola informasi dan pengaturan Mathick.</p>
-            </a>
+                <p>
+                    Mengelola informasi dan pengaturan Mathick.
+                </p>
+                <span class="coming-soon">Belum tersedia</span>
+            </article>
 
             <!-- 10. KELOLA KATEGORI -->
             <a href="kategori.html" class="dashboard-card">
                 <div class="number">10</div>
                 <h3>Kelola Kategori</h3>
-                <p>Mengelola bidang matematika, topik, dan subtopik pembelajaran.</p>
+                <p>
+                    Mengelola bidang matematika, topik,
+                    dan subtopik pembelajaran.
+                </p>
             </a>
 
         </section>
 
-        <div class="status" id="statusMessage">
+        <div class="status" id="statusMessage" role="status">
             Memeriksa keamanan akun...
         </div>
 
@@ -277,51 +359,156 @@
     <script src="../assets/js/supabase.js"></script>
 
     <script>
-        async function checkAdmin() {
-            const supabase = window.mathickSupabase;
+    document.addEventListener("DOMContentLoaded", function () {
 
-            if (!supabase) {
-                window.location.replace("login.html");
-                return;
-            }
+        const supabase = window.mathickSupabase;
 
-            const { data: sessionData, error: sessionError } =
-                await supabase.auth.getSession();
+        const adminEmail = document.getElementById("adminEmail");
+        const statusMessage = document.getElementById("statusMessage");
+        const logoutButton = document.getElementById("logoutButton");
 
-            if (sessionError || !sessionData.session) {
-                window.location.replace("login.html");
-                return;
-            }
+        // =====================================
+        // MENAMPILKAN PESAN STATUS
+        // =====================================
 
-            const { data: isAdmin, error: adminError } =
-                await supabase.rpc("is_admin");
+        function showStatus(message, isError = false) {
 
-            if (adminError || isAdmin !== true) {
-                await supabase.auth.signOut();
-                window.location.replace("login.html");
-                return;
-            }
+            statusMessage.textContent = message;
+            statusMessage.classList.toggle("error", isError);
 
-            document.getElementById("adminEmail").textContent =
-                "Administrator: " + sessionData.session.user.email;
-
-            document.getElementById("statusMessage").textContent =
-                "Akun terverifikasi. Anda memiliki akses administrator Mathick.";
         }
+
+        // =====================================
+        // MEMERIKSA AKSES ADMIN
+        // =====================================
+
+        async function checkAdmin() {
+
+            try {
+
+                if (!supabase) {
+                    throw new Error(
+                        "Koneksi Supabase tidak ditemukan. Periksa konfigurasi supabase.js."
+                    );
+                }
+
+                // Periksa sesi login
+
+                const {
+                    data: sessionData,
+                    error: sessionError
+                } = await supabase.auth.getSession();
+
+                if (sessionError) {
+                    throw sessionError;
+                }
+
+                if (!sessionData.session) {
+                    window.location.replace("login.html");
+                    return;
+                }
+
+                // Periksa hak akses administrator
+
+                const {
+                    data: isAdmin,
+                    error: adminError
+                } = await supabase.rpc("is_admin");
+
+                if (adminError) {
+                    throw adminError;
+                }
+
+                if (isAdmin !== true) {
+
+                    await supabase.auth.signOut();
+
+                    window.location.replace("login.html");
+                    return;
+
+                }
+
+                // Jika berhasil diverifikasi
+
+                document.body.classList.add("authorized");
+
+                adminEmail.textContent =
+                    "Administrator: " +
+                    (sessionData.session.user.email || "Akun administrator");
+
+                logoutButton.hidden = false;
+
+                showStatus(
+                    "Akun terverifikasi. Anda memiliki akses administrator Mathick."
+                );
+
+            } catch (error) {
+
+                console.error("Pemeriksaan admin gagal:", error);
+
+                adminEmail.textContent =
+                    "Akses administrator tidak dapat diverifikasi.";
+
+                showStatus(
+                    "Terjadi kesalahan saat memeriksa akun: " +
+                    (error.message || "Kesalahan tidak diketahui") +
+                    ". Silakan masuk kembali.",
+                    true
+                );
+
+                // Jangan tampilkan dashboard jika pemeriksaan gagal
+
+                setTimeout(function () {
+                    window.location.replace("login.html");
+                }, 2500);
+
+            }
+
+        }
+
+        // =====================================
+        // LOGOUT ADMIN
+        // =====================================
+
+        logoutButton.addEventListener("click", async function () {
+
+            logoutButton.disabled = true;
+            logoutButton.textContent = "Keluar...";
+
+            try {
+
+                const { error } = await supabase.auth.signOut();
+
+                if (error) {
+                    throw error;
+                }
+
+                window.location.replace("login.html");
+
+            } catch (error) {
+
+                console.error("Logout gagal:", error);
+
+                showStatus(
+                    "Gagal keluar: " + error.message,
+                    true
+                );
+
+                logoutButton.disabled = false;
+                logoutButton.textContent = "Keluar";
+
+            }
+
+        });
+
+        // =====================================
+        // MULAI PEMERIKSAAN
+        // =====================================
 
         checkAdmin();
 
-        document.getElementById("logoutButton")
-            .addEventListener("click", async function() {
-
-                const supabase = window.mathickSupabase;
-
-                await supabase.auth.signOut();
-
-                window.location.replace("login.html");
-            });
+    });
     </script>
 
 </body>
 </html>
-```
