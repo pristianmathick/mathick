@@ -15,24 +15,46 @@
 
 <body>
 
-    <header>
-        <div class="container header-content">
-            <a href="index.html" class="brand">MATHICK</a>
-            <a href="index.html" class="back-home">← Kembali ke Beranda</a>
-        </div>
-    </header>
+    <!-- BAGIAN ATAS YANG TETAP TERLIHAT SAAT SCROLL -->
+    <div class="page-top">
 
-    <section class="hero">
-        <div class="container">
-            <p class="eyebrow">RUANG BELAJAR MATEMATIKA</p>
-            <h1>Matematika SMP</h1>
-            <p>
-                Jelajahi berbagai bidang matematika dan pelajari
-                setiap topik secara bertahap sesuai kebutuhan belajar.
-            </p>
-        </div>
-    </section>
+        <!-- HEADER -->
+        <header class="site-header">
+            <div class="container header-content">
 
+                <a href="index.html" class="logo" aria-label="Mathick - Beranda">
+                    <img
+                        src="assets/images/logo-mathick.png"
+                        alt="Mathick"
+                    >
+                </a>
+
+                <a href="index.html" class="back-home">
+                    ← Kembali ke Beranda
+                </a>
+
+            </div>
+        </header>
+
+        <!-- HERO / IDENTITAS HALAMAN -->
+        <section class="level-hero">
+            <div class="container">
+
+                <p class="eyebrow">RUANG BELAJAR MATEMATIKA</p>
+
+                <h1>Matematika SMP</h1>
+
+                <p class="hero-description">
+                    Jelajahi berbagai bidang matematika dan pelajari
+                    setiap topik secara bertahap sesuai kebutuhan belajar.
+                </p>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- KONTEN UTAMA -->
     <main>
         <div class="container">
 
@@ -43,8 +65,10 @@
             </div>
 
             <section id="domainSection">
+
                 <div class="section-heading">
                     <h2>Bidang Matematika</h2>
+
                     <p>
                         Pilih bidang matematika untuk melihat topik pembelajaran.
                     </p>
@@ -55,27 +79,35 @@
                         Memuat bidang matematika...
                     </div>
                 </div>
+
             </section>
 
             <section id="topicSection" hidden>
+
                 <div class="section-heading">
                     <p class="eyebrow">BIDANG MATEMATIKA</p>
+
                     <h2 id="selectedDomainName"></h2>
+
                     <p>Pilih topik yang ingin dipelajari.</p>
                 </div>
 
                 <div id="topicList" class="topic-list"></div>
+
             </section>
 
         </div>
     </main>
 
-    <footer>
-        <strong>Mathick</strong> — Every Tick Counts in Math
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <strong>Mathick</strong>
+        <span> — Every Tick Counts in Math</span>
         <br>
         Portal Pembelajaran Matematika
     </footer>
 
+    <!-- JAVASCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/js/supabase.js"></script>
     <script src="assets/js/jenjang.js"></script>
