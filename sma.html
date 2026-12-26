@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matematika SMA — Mathick</title>
+
+    <meta name="description" content="Jelajahi bidang dan topik pembelajaran matematika SMA di Mathick.">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="assets/css/jenjang.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="brand">MATHICK</a>
+            <a href="index.html" class="back-home">← Kembali ke Beranda</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <p class="eyebrow">RUANG BELAJAR MATEMATIKA</p>
+            <h1>Matematika SMA</h1>
+            <p>
+                Jelajahi berbagai bidang matematika dan pelajari
+                setiap topik secara bertahap sesuai kebutuhan belajar.
+            </p>
+        </div>
+    </section>
+
+    <main>
+        <div class="container">
+
+            <div class="navigation" id="navigation" hidden>
+                <button type="button" class="back-button" id="backButton">
+                    ← Kembali ke Bidang Matematika
+                </button>
+            </div>
+
+            <section id="domainSection">
+                <div class="section-heading">
+                    <h2>Bidang Matematika</h2>
+                    <p>
+                        Pilih bidang matematika untuk melihat topik pembelajaran.
+                    </p>
+                </div>
+
+                <div id="domainList" class="domain-grid">
+                    <div class="status-message">
+                        Memuat bidang matematika...
+                    </div>
+                </div>
+            </section>
+
+            <section id="topicSection" hidden>
+                <div class="section-heading">
+                    <p class="eyebrow">BIDANG MATEMATIKA</p>
+                    <h2 id="selectedDomainName"></h2>
+                    <p>Pilih topik yang ingin dipelajari.</p>
+                </div>
+
+                <div id="topicList" class="topic-list"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <strong>Mathick</strong> — Every Tick Counts in Math
+        <br>
+        Portal Pembelajaran Matematika
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase.js"></script>
+    <script src="assets/js/jenjang.js"></script>
+
+</body>
+</html>
