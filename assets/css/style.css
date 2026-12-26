@@ -133,19 +133,19 @@ a {
             #FFF5EC 100%
         );
 
-    padding: 90px 0 105px;
+    padding: 75px 0 90px;
     text-align: center;
 }
 
 /* Logo Mathick di halaman pembuka */
 .hero-brand {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
 }
 
 .hero-brand img {
     display: block;
-    width: 230px;
-    max-width: 75%;
+    width: 150px;
+    max-width: 60%;
     height: auto;
     margin: 0 auto;
     object-fit: contain;
@@ -154,16 +154,16 @@ a {
 /* Slogan Mathick */
 .hero-tagline {
     color: var(--blue);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-bottom: 25px;
+    letter-spacing: 1.2px;
+    margin-bottom: 22px;
 }
 
 /* Deskripsi halaman pembuka */
 .hero-description {
     max-width: 650px;
-    margin: 0 auto 32px;
+    margin: 0 auto 30px;
     color: var(--muted);
     font-size: 17px;
     line-height: 1.8;
@@ -408,11 +408,12 @@ a {
 
     /* Halaman pembuka di HP */
     .hero {
-        padding: 65px 0 75px;
+        padding: 55px 0 70px;
     }
 
     .hero-brand img {
-        width: 190px;
+        width: 125px;
+        max-width: 60%;
     }
 
     .hero-tagline {
