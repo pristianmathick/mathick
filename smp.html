@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matematika SMP — Mathick</title>
+
+    <meta name="description" content="Jelajahi bidang dan topik pembelajaran matematika SMP di Mathick.">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+        :root {
+            --blue: #073477;
+            --blue-dark: #05285C;
+            --orange: #C95A00;
+            --background: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #26364A;
+            --muted: #68778B;
+            --border: #E3E9F1;
+            --shadow: 0 8px 24px rgba(7,52,119,.08);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            color: var(--blue);
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .back-home {
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hero {
+            background:
+                linear-gradient(135deg, #EAF1FA, #FFFFFF);
+            padding: 65px 0;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            color: var(--blue-dark);
+            font-size: clamp(30px, 5vw, 42px);
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 16px;
+        }
+
+        main {
+            padding: 45px 0 70px;
+            min-height: 400px;
+        }
+
+        .navigation {
+            margin-bottom: 25px;
+        }
+
+        .back-button {
+            border: none;
+            background: transparent;
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            color: var(--blue-dark);
+            font-size: 25px;
+            margin-bottom: 6px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .domain-grid,
+        .topic-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .domain-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .domain-card,
+        .topic-card {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 23px;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .domain-card:hover,
+        .topic-card:hover {
+            border-color: var(--blue);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .domain-card h3,
+        .topic-card h3 {
+            color: var(--blue);
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .domain-card p,
+        .topic-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .card-arrow {
+            display: block;
+            color: var(--orange);
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .topic-list {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .status-message {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .status-message.error {
+            color: #B91C1C;
+        }
+
+        footer {
+            background: var(--blue-dark);
+            color: rgba(255,255,255,.8);
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: var(--white);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 750px) {
+            .domain-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .header-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero {
+                padding: 45px 0;
+            }
+
+            .domain-grid,
+            .topic-list {
+                grid-template-columns: 1fr;
+            }
+
+            .domain-card,
+            .topic-card {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+
+            <a href="index.html" class="brand">
+                MATHICK
+            </a>
+
+            <a href="index.html" class="back-home">
+                ← Kembali ke Beranda
+            </a>
+
+        </div>
+    </header>
+
+
+    <section class="hero">
+        <div class="container">
+
+            <p class="eyebrow">RUANG BELAJAR MATEMATIKA</p>
+
+            <h1>Matematika SMP</h1>
+
+            <p>
+                Jelajahi berbagai bidang matematika dan pelajari
+                setiap topik secara bertahap sesuai kebutuhan belajar.
+            </p>
+
+        </div>
+    </section>
+
+
+    <main>
+        <div class="container">
+
+            <div class="navigation" id="navigation" hidden>
+                <button type="button" class="back-button" id="backButton">
+                    ← Kembali ke Bidang Matematika
+                </button>
+            </div>
+
+            <section id="domainSection">
+
+                <div class="section-heading">
+                    <h2>Bidang Matematika</h2>
+                    <p>
+                        Pilih bidang matematika untuk melihat topik pembelajaran.
+                    </p>
+                </div>
+
+                <div id="domainList" class="domain-grid">
+                    <div class="status-message">
+                        Memuat bidang matematika...
+                    </div>
+                </div>
+
+            </section>
+
+
+            <section id="topicSection" hidden>
+
+                <div class="section-heading">
+                    <p class="eyebrow">BIDANG MATEMATIKA</p>
+                    <h2 id="selectedDomainName"></h2>
+                    <p>
+                        Pilih topik yang ingin dipelajari.
+                    </p>
+                </div>
+
+                <div id="topicList" class="topic-list"></div>
+
+            </section>
+
+        </div>
+    </main>
+
+
+    <footer>
+        <strong>Mathick</strong> — Every Tick Counts in Math
+        <br>
+        Portal Pembelajaran Matematika
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+
+            const supabase = window.mathickSupabase;
+
+            const $ = id => document.getElementById(id);
+
+            const domainSection = $("domainSection");
+            const topicSection = $("topicSection");
+            const domainList = $("domainList");
+            const topicList = $("topicList");
+            const navigation = $("navigation");
+
+            let domains = [];
+
+            function showMessage(container, message, isError = false) {
+                const element = document.createElement("div");
+
+                element.className = isError
+                    ? "status-message error"
+                    : "status-message";
+
+                element.textContent = message;
+
+                container.replaceChildren(element);
+            }
+
+
+            // MEMUAT BIDANG MATEMATIKA
+            async function loadDomains() {
+
+                if (!supabase) {
+                    showMessage(
+                        domainList,
+                        "Koneksi ke Supabase belum tersedia. Periksa konfigurasi koneksi Mathick.",
+                        true
+                    );
+                    return;
+                }
+
+                showMessage(domainList, "Memuat bidang matematika...");
+
+                const { data, error } = await supabase
+                    .from("domains")
+                    .select("id, name, slug, description, sort_order")
+                    .order("sort_order", { ascending: true })
+                    .order("name", { ascending: true });
+
+                if (error) {
+                    console.error(error);
+
+                    showMessage(
+                        domainList,
+                        "Bidang matematika gagal dimuat. Silakan coba beberapa saat lagi.",
+                        true
+                    );
+                    return;
+                }
+
+                domains = data || [];
+
+                renderDomains();
+            }
+
+
+            // MENAMPILKAN BIDANG MATEMATIKA
+            function renderDomains() {
+
+                domainList.replaceChildren();
+
+                if (domains.length === 0) {
+                    showMessage(
+                        domainList,
+                        "Belum ada bidang matematika yang tersedia."
+                    );
+                    return;
+                }
+
+                domains.forEach(function (domain) {
+
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "domain-card";
+
+                    const title = document.createElement("h3");
+                    title.textContent = domain.name;
+
+                    const description = document.createElement("p");
+                    description.textContent =
+                        domain.description || "Jelajahi topik dalam bidang ini.";
+
+                    const arrow = document.createElement("span");
+                    arrow.className = "card-arrow";
+                    arrow.textContent = "Lihat Topik →";
+
+                    button.append(title, description, arrow);
+
+                    button.addEventListener("click", function () {
+                        loadTopics(domain);
+                    });
+
+                    domainList.appendChild(button);
+
+                });
+            }
+
+
+            // MEMUAT TOPIK BERDASARKAN BIDANG
+            async function loadTopics(domain) {
+
+                domainSection.hidden = true;
+                topicSection.hidden = false;
+                navigation.hidden = false;
+
+                $("selectedDomainName").textContent = domain.name;
+
+                showMessage(topicList, "Memuat topik pembelajaran...");
+
+                const { data, error } = await supabase
+                    .from("topics")
+                    .select("id, domain_id, name, slug, description, sort_order")
+                    .eq("domain_id", domain.id)
+                    .order("sort_order", { ascending: true })
+                    .order("name", { ascending: true });
+
+                if (error) {
+                    console.error(error);
+
+                    showMessage(
+                        topicList,
+                        "Topik gagal dimuat. Silakan coba kembali.",
+                        true
+                    );
+                    return;
+                }
+
+                renderTopics(data || []);
+            }
+
+
+            // MENAMPILKAN TOPIK
+            function renderTopics(topics) {
+
+                topicList.replaceChildren();
+
+                if (topics.length === 0) {
+                    showMessage(
+                        topicList,
+                        "Belum ada topik untuk bidang matematika ini."
+                    );
+                    return;
+                }
+
+                topics.forEach(function (topic) {
+
+                    const article = document.createElement("article");
+                    article.className = "topic-card";
+
+                    const title = document.createElement("h3");
+                    title.textContent = topic.name;
+
+                    const description = document.createElement("p");
+                    description.textContent =
+                        topic.description || "Pelajari topik ini secara bertahap.";
+
+                    article.append(title, description);
+
+                    topicList.appendChild(article);
+
+                });
+            }
+
+
+            // KEMBALI KE DAFTAR BIDANG
+            $("backButton").addEventListener("click", function () {
+
+                topicSection.hidden = true;
+                domainSection.hidden = false;
+                navigation.hidden = true;
+
+            });
+
+
+            // MULAI APLIKASI
+            await loadDomains();
+
+        });
+    </script>
+
+</body>
+</html>
