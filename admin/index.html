@@ -48,34 +48,54 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 18px;
             text-decoration: none;
             color: white;
             min-width: 0;
         }
 
-        .brand img {
-            width: 46px;
-            height: 46px;
-            object-fit: contain;
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
             flex-shrink: 0;
         }
 
-        .brand-text h1 {
-            font-size: 19px;
-            letter-spacing: 0.5px;
+        .brand-logo img {
+            display: block;
+            width: 200px;
+            height: auto;
+            object-fit: contain;
         }
 
-        .brand-text p {
-            font-size: 11px;
+        .brand-logo p {
+            width: 100%;
+            margin-top: 3px;
             color: #cbd5e1;
-            margin-top: 5px;
+            font-size: 12px;
+            letter-spacing: 0.2px;
+            text-align: center;
+        }
+
+        .brand-divider {
+            color: #ffffff80;
+            font-size: 35px;
+            font-weight: 300;
+            line-height: 1;
+        }
+
+        .brand-admin {
+            font-size: 19px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            color: white;
         }
 
         .header-actions {
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-shrink: 0;
         }
 
         .logout-button {
@@ -109,7 +129,6 @@
             padding: 0 20px;
         }
 
-        /* Dashboard disembunyikan sebelum akses admin terverifikasi */
         body:not(.authorized) .container {
             visibility: hidden;
         }
@@ -176,7 +195,8 @@
             color: #64748b;
         }
 
-        /* Menu yang belum dibuat */
+        /* MENU YANG BELUM DIBUAT */
+
         .dashboard-card.disabled {
             background: #f8fafc;
             border-style: dashed;
@@ -236,34 +256,67 @@
             .dashboard-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
+            .header {
+                padding: 12px 20px;
+            }
+
+            .brand-logo img {
+                width: 165px;
+            }
+
+            .brand-logo p {
+                font-size: 10px;
+            }
+
+            .brand {
+                gap: 12px;
+            }
+
+            .brand-divider {
+                font-size: 29px;
+            }
+
+            .brand-admin {
+                font-size: 16px;
+            }
         }
 
         @media (max-width: 480px) {
             .header {
-                padding: 10px 16px;
-                gap: 10px;
+                padding: 10px 14px;
+                gap: 8px;
             }
 
             .brand {
                 gap: 8px;
             }
 
-            .brand img {
-                width: 38px;
-                height: 38px;
+            .brand-logo img {
+                width: 125px;
             }
 
-            .brand-text h1 {
-                font-size: 16px;
+            .brand-logo p {
+                font-size: 8px;
+                margin-top: 2px;
             }
 
-            .brand-text p {
-                font-size: 9px;
+            .brand-divider {
+                font-size: 23px;
+            }
+
+            .brand-admin {
+                font-size: 12px;
+                letter-spacing: 1px;
             }
 
             .logout-button {
-                padding: 8px 11px;
-                font-size: 12px;
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .header-actions {
+                gap: 5px;
             }
 
             .dashboard-grid {
@@ -272,6 +325,25 @@
 
             .container {
                 margin-top: 25px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .brand-logo img {
+                width: 105px;
+            }
+
+            .brand-logo p {
+                font-size: 7px;
+            }
+
+            .brand-admin {
+                font-size: 10px;
+            }
+
+            .logout-button {
+                padding: 7px 8px;
+                font-size: 10px;
             }
         }
     </style>
@@ -286,15 +358,20 @@
     <header class="header">
 
         <a href="index.html" class="brand">
-            <img
-                src="../assets/images/logo-mathick.png"
-                alt="Logo Mathick"
-            >
 
-            <div class="brand-text">
-                <h1>MATHICK | ADMIN</h1>
-                <p>Every Tick Counts in Math.</p>
+            <div class="brand-logo">
+                <img
+                    src="../assets/images/logo-mathick.png"
+                    alt="Logo Mathick"
+                >
+
+                <p>Every Tick Counts in Math</p>
             </div>
+
+            <span class="brand-divider">|</span>
+
+            <span class="brand-admin">ADMIN</span>
+
         </a>
 
         <div class="header-actions">
@@ -460,149 +537,145 @@
     ===================================== -->
 
     <script>
+        document.addEventListener("DOMContentLoaded", function () {
 
-    document.addEventListener("DOMContentLoaded", function () {
+            const supabase = window.mathickSupabase;
 
-        const supabase = window.mathickSupabase;
+            const adminEmail = document.getElementById("adminEmail");
+            const statusMessage = document.getElementById("statusMessage");
+            const logoutButton = document.getElementById("logoutButton");
 
-        const adminEmail = document.getElementById("adminEmail");
-        const statusMessage = document.getElementById("statusMessage");
-        const logoutButton = document.getElementById("logoutButton");
+            // MENAMPILKAN PESAN STATUS
 
-        // MENAMPILKAN PESAN STATUS
+            function showStatus(message, isError = false) {
+                statusMessage.textContent = message;
+                statusMessage.classList.toggle("error", isError);
+            }
 
-        function showStatus(message, isError = false) {
+            // MEMERIKSA AKSES ADMIN
 
-            statusMessage.textContent = message;
-            statusMessage.classList.toggle("error", isError);
+            async function checkAdmin() {
 
-        }
+                try {
 
-        // MEMERIKSA AKSES ADMIN
+                    if (!supabase) {
+                        throw new Error(
+                            "Koneksi Supabase tidak ditemukan. Periksa konfigurasi supabase.js."
+                        );
+                    }
 
-        async function checkAdmin() {
+                    // Periksa sesi login
 
-            try {
+                    const {
+                        data: sessionData,
+                        error: sessionError
+                    } = await supabase.auth.getSession();
 
-                if (!supabase) {
-                    throw new Error(
-                        "Koneksi Supabase tidak ditemukan. Periksa konfigurasi supabase.js."
+                    if (sessionError) {
+                        throw sessionError;
+                    }
+
+                    if (!sessionData.session) {
+                        window.location.replace("login.html");
+                        return;
+                    }
+
+                    // Periksa hak akses administrator
+
+                    const {
+                        data: isAdmin,
+                        error: adminError
+                    } = await supabase.rpc("is_admin");
+
+                    if (adminError) {
+                        throw adminError;
+                    }
+
+                    if (isAdmin !== true) {
+
+                        await supabase.auth.signOut();
+
+                        window.location.replace("login.html");
+                        return;
+
+                    }
+
+                    // Jika berhasil diverifikasi
+
+                    document.body.classList.add("authorized");
+
+                    adminEmail.textContent =
+                        "Administrator: " +
+                        (sessionData.session.user.email || "Akun administrator");
+
+                    logoutButton.hidden = false;
+
+                    showStatus(
+                        "Akun terverifikasi. Anda memiliki akses administrator Mathick."
                     );
-                }
 
-                // Periksa sesi login
+                } catch (error) {
 
-                const {
-                    data: sessionData,
-                    error: sessionError
-                } = await supabase.auth.getSession();
+                    console.error("Pemeriksaan admin gagal:", error);
 
-                if (sessionError) {
-                    throw sessionError;
-                }
+                    adminEmail.textContent =
+                        "Akses administrator tidak dapat diverifikasi.";
 
-                if (!sessionData.session) {
-                    window.location.replace("login.html");
-                    return;
-                }
+                    showStatus(
+                        "Terjadi kesalahan saat memeriksa akun: " +
+                        (error.message || "Kesalahan tidak diketahui") +
+                        ". Silakan masuk kembali.",
+                        true
+                    );
 
-                // Periksa hak akses administrator
+                    // Jangan tampilkan dashboard jika pemeriksaan gagal
 
-                const {
-                    data: isAdmin,
-                    error: adminError
-                } = await supabase.rpc("is_admin");
-
-                if (adminError) {
-                    throw adminError;
-                }
-
-                if (isAdmin !== true) {
-
-                    await supabase.auth.signOut();
-
-                    window.location.replace("login.html");
-                    return;
+                    setTimeout(function () {
+                        window.location.replace("login.html");
+                    }, 2500);
 
                 }
-
-                // Jika berhasil diverifikasi
-
-                document.body.classList.add("authorized");
-
-                adminEmail.textContent =
-                    "Administrator: " +
-                    (sessionData.session.user.email || "Akun administrator");
-
-                logoutButton.hidden = false;
-
-                showStatus(
-                    "Akun terverifikasi. Anda memiliki akses administrator Mathick."
-                );
-
-            } catch (error) {
-
-                console.error("Pemeriksaan admin gagal:", error);
-
-                adminEmail.textContent =
-                    "Akses administrator tidak dapat diverifikasi.";
-
-                showStatus(
-                    "Terjadi kesalahan saat memeriksa akun: " +
-                    (error.message || "Kesalahan tidak diketahui") +
-                    ". Silakan masuk kembali.",
-                    true
-                );
-
-                // Jangan tampilkan dashboard jika pemeriksaan gagal
-
-                setTimeout(function () {
-                    window.location.replace("login.html");
-                }, 2500);
 
             }
 
-        }
+            // LOGOUT ADMIN
 
-        // LOGOUT ADMIN
+            logoutButton.addEventListener("click", async function () {
 
-        logoutButton.addEventListener("click", async function () {
+                logoutButton.disabled = true;
+                logoutButton.textContent = "Keluar...";
 
-            logoutButton.disabled = true;
-            logoutButton.textContent = "Keluar...";
+                try {
 
-            try {
+                    const { error } = await supabase.auth.signOut();
 
-                const { error } = await supabase.auth.signOut();
+                    if (error) {
+                        throw error;
+                    }
 
-                if (error) {
-                    throw error;
+                    window.location.replace("login.html");
+
+                } catch (error) {
+
+                    console.error("Logout gagal:", error);
+
+                    showStatus(
+                        "Gagal keluar: " + error.message,
+                        true
+                    );
+
+                    logoutButton.disabled = false;
+                    logoutButton.textContent = "Keluar";
+
                 }
 
-                window.location.replace("login.html");
+            });
 
-            } catch (error) {
+            // MULAI PEMERIKSAAN
 
-                console.error("Logout gagal:", error);
-
-                showStatus(
-                    "Gagal keluar: " + error.message,
-                    true
-                );
-
-                logoutButton.disabled = false;
-                logoutButton.textContent = "Keluar";
-
-            }
+            checkAdmin();
 
         });
-
-        // MULAI PEMERIKSAAN
-
-        checkAdmin();
-
-    });
-
     </script>
 
 </body>
