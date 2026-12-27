@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,7 +7,6 @@
 
     <title>Kelola Materi — Mathick</title>
 
-    <!-- Favicon Mathick -->
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png?v=2">
     <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
 
@@ -222,16 +222,6 @@
         .check-item input {
             margin-top: 2px;
             accent-color: #10243A;
-        }
-
-        .grade-level {
-            margin-bottom: 15px;
-        }
-
-        .grade-level strong {
-            display: block;
-            font-size: 13px;
-            margin-bottom: 9px;
         }
 
         .domain-block {
@@ -529,7 +519,7 @@
                 type="text"
                 id="title"
                 maxlength="255"
-                placeholder="Contoh: Bilangan Rasional"
+                placeholder="Contoh: Mengenal Bentuk Aljabar"
                 required
             >
 
@@ -538,7 +528,7 @@
                 type="text"
                 id="slug"
                 maxlength="255"
-                placeholder="bilangan-rasional"
+                placeholder="mengenal-bentuk-aljabar"
                 required
             >
 
@@ -567,33 +557,26 @@
             <h3 style="margin-bottom:8px">Kategori Materi</h3>
 
             <p class="section-note">
-                Pilih jenjang, kelas, dan subtopik yang sesuai dengan materi.
+                Pilih jenjang pendidikan dan subtopik yang sesuai dengan materi.
                 Materi dapat memiliki lebih dari satu pilihan.
             </p>
 
             <div class="category-group">
                 <h4>1. Jenjang Pendidikan</h4>
+
                 <div id="levelOptions" class="check-grid">
                     Memuat jenjang pendidikan...
                 </div>
             </div>
 
             <div class="category-group">
-                <h4>2. Kelas</h4>
-                <p class="section-note">
-                    Pilihan kelas akan mengikuti jenjang pendidikan yang dipilih.
-                </p>
-                <div id="gradeOptions">
-                    Pilih jenjang pendidikan terlebih dahulu.
-                </div>
-            </div>
+                <h4>2. Bidang, Topik, dan Subtopik Matematika</h4>
 
-            <div class="category-group">
-                <h4>3. Bidang, Topik, dan Subtopik Matematika</h4>
                 <p class="section-note">
                     Centang subtopik yang berkaitan dengan materi.
                     Bidang dan topik mengikuti susunan kategori yang tersedia.
                 </p>
+
                 <div id="topicOptions">
                     Memuat bidang matematika...
                 </div>
@@ -603,12 +586,14 @@
 
             <div class="checkbox-row">
                 <input type="checkbox" id="published" checked>
+
                 <label for="published" style="margin:0">
                     Terbitkan materi sekarang
                 </label>
             </div>
 
             <div class="button-row">
+
                 <button type="submit" class="primary" id="saveButton">
                     Simpan Materi
                 </button>
@@ -621,6 +606,7 @@
                 >
                     Batal Edit
                 </button>
+
             </div>
 
             <p class="message" id="formMessage" role="status" aria-live="polite"></p>
@@ -638,6 +624,7 @@
         </p>
 
         <div class="table-wrap">
+
             <table>
                 <thead>
                     <tr>
@@ -651,6 +638,7 @@
 
                 <tbody id="materialList"></tbody>
             </table>
+
         </div>
 
     </section>
@@ -684,7 +672,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     const levelOptions = document.getElementById("levelOptions");
 
     let educationLevels = [];
-    let grades = [];
     let domains = [];
     let topics = [];
     let subtopics = [];
@@ -696,23 +683,29 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     function showFormMessage(message, type = "error") {
+
         formMessage.textContent = message;
 
         formMessage.style.color = type === "success"
             ? "#16803d"
             : "#b91c1c";
+
     }
 
     function getErrorMessage(error) {
+
         return error?.message || String(error);
+
     }
 
     function updateSaveButton() {
+
         if (isSaving) return;
 
         saveButton.textContent = materialIdInput.value
             ? "Simpan Perubahan"
             : "Simpan Materi";
+
     }
 
     // =====================================
@@ -742,14 +735,19 @@ document.addEventListener("DOMContentLoaded", async function () {
         } = await supabase.rpc("is_admin");
 
         if (adminError || isAdmin !== true) {
+
             await supabase.auth.signOut();
+
             window.location.replace("login.html");
+
             return false;
+
         }
 
         logoutButton.hidden = false;
 
         return true;
+
     }
 
     // =====================================
@@ -797,9 +795,11 @@ document.addEventListener("DOMContentLoaded", async function () {
         span.textContent = text;
 
         label.append(input, span);
+
         container.appendChild(label);
 
         return input;
+
     }
 
     // =====================================
@@ -828,10 +828,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                 .select("*")
                 .order("sort_order", { ascending: true }),
 
-            supabase.from("grades")
-                .select("*")
-                .order("sort_order", { ascending: true }),
-
             supabase.from("domains")
                 .select("*")
                 .order("sort_order", { ascending: true }),
@@ -848,7 +844,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const tableNames = [
             "education_levels",
-            "grades",
             "domains",
             "topics",
             "subtopics"
@@ -857,27 +852,28 @@ document.addEventListener("DOMContentLoaded", async function () {
         for (let i = 0; i < results.length; i++) {
 
             if (results[i].error) {
+
                 throw new Error(
                     "Gagal memuat " + tableNames[i] + ": " +
                     results[i].error.message
                 );
+
             }
 
         }
 
         educationLevels = results[0].data || [];
-        grades = results[1].data || [];
-        domains = results[2].data || [];
-        topics = results[3].data || [];
-        subtopics = results[4].data || [];
+        domains = results[1].data || [];
+        topics = results[2].data || [];
+        subtopics = results[3].data || [];
 
         renderLevels();
-        renderGrades();
         renderTopics();
+
     }
 
     // =====================================
-    // MENAMPILKAN JENJANG
+    // MENAMPILKAN JENJANG PENDIDIKAN
     // =====================================
 
     function renderLevels(selectedIds = []) {
@@ -885,9 +881,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         levelOptions.replaceChildren();
 
         if (educationLevels.length === 0) {
+
             levelOptions.textContent =
                 "Belum ada data jenjang pendidikan.";
+
             return;
+
         }
 
         educationLevels.forEach(function (level) {
@@ -905,122 +904,21 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =====================================
-    // PERUBAHAN PILIHAN JENJANG
-    // =====================================
-
-    function handleLevelChange() {
-
-        const selectedLevels = getCheckedValues("level");
-        const currentGrades = getCheckedValues("grade");
-
-        const allowedGrades = grades
-            .filter(grade =>
-                selectedLevels.includes(grade.education_level_id)
-            )
-            .map(grade => grade.id);
-
-        const retainedGrades = currentGrades.filter(
-            id => allowedGrades.includes(id)
-        );
-
-        renderGrades(retainedGrades);
-    }
-
-    /*
-       Listener dipasang satu kali pada wadah jenjang.
-       Tidak menggunakan { once: true }, sehingga perubahan
-       jenjang berikutnya tetap dapat diproses.
-    */
-    levelOptions.addEventListener("change", function (event) {
-
-        if (event.target.matches('input[name="level"]')) {
-            handleLevelChange();
-        }
-
-    });
-
-    // =====================================
-    // MENAMPILKAN KELAS
-    // =====================================
-
-    function renderGrades(selectedIds = []) {
-
-        const container = document.getElementById("gradeOptions");
-        container.replaceChildren();
-
-        const selectedLevels = getCheckedValues("level");
-
-        if (selectedLevels.length === 0) {
-            container.textContent =
-                "Pilih jenjang pendidikan terlebih dahulu.";
-            return;
-        }
-
-        selectedLevels.forEach(function (levelId) {
-
-            const level = educationLevels.find(
-                item => item.id === levelId
-            );
-
-            if (!level) return;
-
-            const group = document.createElement("div");
-            group.className = "grade-level";
-
-            const heading = document.createElement("strong");
-            heading.textContent = level.name;
-
-            const options = document.createElement("div");
-            options.className = "check-grid";
-
-            const levelGrades = grades.filter(
-                grade => grade.education_level_id === levelId
-            );
-
-            if (levelGrades.length === 0) {
-
-                const note = document.createElement("p");
-                note.textContent = "Tidak ada pilihan kelas.";
-                note.style.fontSize = "13px";
-                note.style.color = "#64748b";
-
-                options.appendChild(note);
-
-            } else {
-
-                levelGrades.forEach(function (grade) {
-
-                    createNamedCheckbox(
-                        options,
-                        "grade",
-                        grade.id,
-                        grade.name,
-                        selectedIds.includes(grade.id)
-                    );
-
-                });
-
-            }
-
-            group.append(heading, options);
-            container.appendChild(group);
-
-        });
-
-    }
-
-    // =====================================
     // MENAMPILKAN BIDANG, TOPIK, SUBTOPIK
     // =====================================
 
     function renderTopics(selectedIds = []) {
 
         const container = document.getElementById("topicOptions");
+
         container.replaceChildren();
 
         if (domains.length === 0) {
+
             container.textContent = "Belum ada bidang matematika.";
+
             return;
+
         }
 
         domains.forEach(function (domain) {
@@ -1041,6 +939,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             if (domainTopics.length === 0) {
 
                 const note = document.createElement("p");
+
                 note.textContent = "Belum ada topik pada bidang ini.";
                 note.style.fontSize = "12px";
                 note.style.color = "#94a3b8";
@@ -1067,6 +966,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 if (topicSubtopics.length === 0) {
 
                     const note = document.createElement("p");
+
                     note.textContent = "Belum ada subtopik.";
                     note.style.fontSize = "12px";
                     note.style.color = "#94a3b8";
@@ -1111,37 +1011,34 @@ document.addEventListener("DOMContentLoaded", async function () {
     async function saveMaterialCategories(materialId) {
 
         const levels = getCheckedValues("level");
-        const selectedGrades = getCheckedValues("grade");
         const selectedSubtopics = getCheckedValues("subtopic");
 
         const relations = [
+
             {
                 table: "material_levels",
+
                 rows: levels.map(id => ({
                     material_id: materialId,
                     education_level_id: id
                 }))
             },
-            {
-                table: "material_grades",
-                rows: selectedGrades.map(id => ({
-                    material_id: materialId,
-                    grade_id: id
-                }))
-            },
+
             {
                 table: "material_subtopics",
+
                 rows: selectedSubtopics.map(id => ({
                     material_id: materialId,
                     subtopic_id: id
                 }))
             }
+
         ];
 
         /*
-           Perbarui hubungan kategori satu per satu.
-           Jika terjadi kesalahan, proses dihentikan dan pesan
-           kesalahan ditampilkan kepada admin.
+           Hubungan kategori diperbarui satu per satu.
+           Jika terjadi kesalahan, proses dihentikan dan
+           pesan kesalahan ditampilkan kepada admin.
         */
 
         for (const relation of relations) {
@@ -1152,10 +1049,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                 .eq("material_id", materialId);
 
             if (deleteError) {
+
                 throw new Error(
                     "Gagal menghapus hubungan lama pada " +
                     relation.table + ": " + deleteError.message
                 );
+
             }
 
             if (relation.rows.length > 0) {
@@ -1165,10 +1064,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                     .insert(relation.rows);
 
                 if (insertError) {
+
                     throw new Error(
                         "Gagal menyimpan " + relation.table +
                         ": " + insertError.message
                     );
+
                 }
 
             }
@@ -1189,34 +1090,29 @@ document.addEventListener("DOMContentLoaded", async function () {
                 .select("education_level_id")
                 .eq("material_id", materialId),
 
-            supabase.from("material_grades")
-                .select("grade_id")
-                .eq("material_id", materialId),
-
             supabase.from("material_subtopics")
                 .select("subtopic_id")
-                .eq("material_id", materialId)        ]);
+                .eq("material_id", materialId)
+
+        ]);
 
         for (const result of results) {
+
             if (result.error) {
                 throw result.error;
             }
+
         }
 
         const selectedLevels = (results[0].data || []).map(
             item => item.education_level_id
         );
 
-        const selectedGrades = (results[1].data || []).map(
-            item => item.grade_id
-        );
-
-        const selectedSubtopics = (results[2].data || []).map(
+        const selectedSubtopics = (results[1].data || []).map(
             item => item.subtopic_id
         );
 
         renderLevels(selectedLevels);
-        renderGrades(selectedGrades);
         renderTopics(selectedSubtopics);
 
     }
@@ -1228,6 +1124,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     async function loadMaterials() {
 
         listMessage.textContent = "Memuat data materi...";
+
         materialList.replaceChildren();
 
         const { data, error } = await supabase
@@ -1236,15 +1133,21 @@ document.addEventListener("DOMContentLoaded", async function () {
             .order("created_at", { ascending: false });
 
         if (error) {
+
             listMessage.textContent =
                 "Gagal memuat materi: " + error.message;
+
             return;
+
         }
 
         if (!data || data.length === 0) {
+
             listMessage.textContent =
                 "Belum ada materi. Silakan tambahkan materi baru.";
+
             return;
+
         }
 
         listMessage.textContent = "Jumlah materi: " + data.length;
@@ -1263,6 +1166,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             slugCell.textContent = item.slug || "-";
 
             const statusCell = document.createElement("td");
+
             statusCell.textContent = item.is_published
                 ? "Terbit"
                 : "Belum terbit";
@@ -1272,10 +1176,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                 : "status unpublished";
 
             const actionCell = document.createElement("td");
+
             const actions = document.createElement("div");
             actions.className = "actions";
 
             const editButton = document.createElement("button");
+
             editButton.type = "button";
             editButton.textContent = "Edit";
             editButton.className = "secondary";
@@ -1285,6 +1191,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             });
 
             const deleteButton = document.createElement("button");
+
             deleteButton.type = "button";
             deleteButton.textContent = "Hapus";
             deleteButton.className = "danger";
@@ -1294,6 +1201,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             });
 
             actions.append(editButton, deleteButton);
+
             actionCell.appendChild(actions);
 
             row.append(
@@ -1311,42 +1219,32 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =====================================
-    // VALIDASI DATA SEBELUM DISIMPAN
+    // VALIDASI KATEGORI SEBELUM DISIMPAN
     // =====================================
 
     function validateMaterialCategories() {
 
         const selectedLevels = getCheckedValues("level");
-        const selectedGrades = getCheckedValues("grade");
         const selectedSubtopics = getCheckedValues("subtopic");
 
         if (selectedLevels.length === 0) {
+
             throw new Error(
                 "Silakan pilih minimal satu jenjang pendidikan."
             );
+
         }
 
         if (selectedSubtopics.length === 0) {
+
             throw new Error(
                 "Silakan pilih minimal satu subtopik matematika."
             );
-        }
 
-        const allowedGrades = grades
-            .filter(grade =>
-                selectedLevels.includes(grade.education_level_id)
-            )
-            .map(grade => grade.id);
-
-        if (selectedGrades.some(
-            gradeId => !allowedGrades.includes(gradeId)
-        )) {
-            throw new Error(
-                "Ada pilihan kelas yang tidak sesuai dengan jenjang."
-            );
         }
 
         return true;
+
     }
 
     // =====================================
@@ -1364,6 +1262,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         const id = materialIdInput.value;
 
         try {
+
             validateMaterialCategories();
 
             if (!titleInput.value.trim()) {
@@ -1377,24 +1276,34 @@ document.addEventListener("DOMContentLoaded", async function () {
         } catch (error) {
 
             showFormMessage(getErrorMessage(error));
+
             return;
 
         }
 
         isSaving = true;
+
         saveButton.disabled = true;
         saveButton.textContent = "Menyimpan...";
 
         const material = {
+
             title: titleInput.value.trim(),
+
             slug: slugInput.value.trim(),
+
             summary: document.getElementById("summary").value.trim(),
+
             content: document.getElementById("content").value,
+
             cover_image_path:
                 document.getElementById("cover").value.trim() || null,
+
             is_published:
                 document.getElementById("published").checked,
+
             updated_at: new Date().toISOString()
+
         };
 
         try {
@@ -1432,6 +1341,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
             resetForm();
+
             await loadMaterials();
 
         } catch (error) {
@@ -1443,7 +1353,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         } finally {
 
             isSaving = false;
+
             saveButton.disabled = false;
+
             updateSaveButton();
 
         }
@@ -1461,7 +1373,9 @@ document.addEventListener("DOMContentLoaded", async function () {
             formMessage.textContent = "Memuat data materi...";
 
             materialIdInput.value = item.id;
+
             titleInput.value = item.title || "";
+
             slugInput.value = item.slug || "";
 
             document.getElementById("summary").value =
@@ -1482,6 +1396,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 "Edit Materi";
 
             updateSaveButton();
+
             cancelButton.hidden = false;
 
             formMessage.textContent = "";
@@ -1519,13 +1434,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             /*
                Hapus hubungan kategori terlebih dahulu.
-               Langkah ini menghindari kendala foreign key
-               apabila tabel relasi tidak menggunakan ON DELETE CASCADE.
+               Relasi yang digunakan saat ini:
+               - material_levels
+               - material_subtopics
             */
 
             const relationTables = [
                 "material_levels",
-                "material_grades",
                 "material_subtopics"
             ];
 
@@ -1537,10 +1452,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                     .eq("material_id", item.id);
 
                 if (error) {
+
                     throw new Error(
                         "Gagal menghapus hubungan pada " +
                         table + ": " + error.message
                     );
+
                 }
 
             }
@@ -1585,25 +1502,29 @@ document.addEventListener("DOMContentLoaded", async function () {
             "Tambah Materi Baru";
 
         saveButton.textContent = "Simpan Materi";
+
         cancelButton.hidden = true;
 
         document.getElementById("published").checked = true;
 
         renderLevels();
-        renderGrades();
+
         renderTopics();
 
         formMessage.textContent = "";
 
     }
 
-    cancelButton.addEventListener("click", resetForm);    // =====================================
+    cancelButton.addEventListener("click", resetForm);
+
+    // =====================================
     // LOGOUT ADMIN
     // =====================================
 
     logoutButton.addEventListener("click", async function () {
 
         logoutButton.disabled = true;
+
         logoutButton.textContent = "Keluar...";
 
         try {
@@ -1621,6 +1542,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             alert("Gagal keluar: " + getErrorMessage(error));
 
             logoutButton.disabled = false;
+
             logoutButton.textContent = "Keluar";
 
         }
@@ -1638,6 +1560,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (!authorized) return;
 
         await loadCategories();
+
         await loadMaterials();
 
     } catch (error) {
