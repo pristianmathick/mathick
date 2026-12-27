@@ -1,29 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Kelola Materi — Mathick</title>
 
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png?v=2">
-    <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: Arial, sans-serif;
             background: #f3f6fa;
             color: #10243A;
         }
-
-        /* NAVBAR */
 
         .header {
             position: sticky;
@@ -68,7 +59,7 @@
             margin-top: 3px;
             color: #cbd5e1;
             font-size: 12px;
-            letter-spacing: 0.2px;
+            letter-spacing: .2px;
             text-align: center;
         }
 
@@ -82,7 +73,6 @@
         .brand-page-title {
             font-size: 19px;
             font-weight: bold;
-            letter-spacing: 0.3px;
             color: white;
         }
 
@@ -104,20 +94,10 @@
             cursor: pointer;
             font-size: 13px;
             font-weight: bold;
-            transition: 0.2s;
             white-space: nowrap;
         }
 
-        .header-button:hover {
-            background: #ffffff20;
-        }
-
-        .logout-button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        /* HALAMAN */
+        .header-button:hover { background: #ffffff20; }
 
         main {
             max-width: 1150px;
@@ -125,19 +105,12 @@
             padding: 0 20px;
         }
 
-        .page-heading {
-            margin-bottom: 25px;
-        }
+        .page-heading { margin-bottom: 25px; }
+        .page-heading h2 { font-size: 25px; margin-bottom: 8px; }
+        .page-heading p, .section-note,
+        .form-section-description { color: #64748b; }
 
-        .page-heading h2 {
-            font-size: 25px;
-            margin-bottom: 8px;
-        }
-
-        .page-heading p {
-            color: #64748b;
-            font-size: 14px;
-        }
+        .page-heading p { font-size: 14px; }
 
         .panel {
             background: white;
@@ -147,19 +120,7 @@
             border: 1px solid #e2e8f0;
         }
 
-        .panel h3 {
-            margin-bottom: 20px;
-            font-size: 18px;
-        }
-
-        .section-note {
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.6;
-            margin: -10px 0 18px;
-        }
-
-        /* FORM */
+        .panel h3 { margin-bottom: 20px; font-size: 18px; }
 
         label {
             display: block;
@@ -168,9 +129,7 @@
             margin-bottom: 8px;
         }
 
-        input[type="text"],
-        textarea,
-        select {
+        input[type="text"], textarea, select {
             width: 100%;
             padding: 12px;
             border: 1px solid #d8e0e8;
@@ -182,15 +141,9 @@
             color: #10243A;
         }
 
-        textarea {
-            min-height: 120px;
-            resize: vertical;
-            line-height: 1.6;
-        }
+        textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
 
-        input:focus,
-        textarea:focus,
-        select:focus {
+        input:focus, textarea:focus, select:focus {
             outline: 2px solid #ff8a00;
             border-color: transparent;
         }
@@ -198,16 +151,11 @@
         select:disabled {
             background: #f1f5f9;
             color: #94a3b8;
-            cursor: not-allowed;
         }
 
-        .form-section-title {
-            font-size: 17px;
-            margin-bottom: 8px;
-        }
+        .form-section-title { font-size: 17px; margin-bottom: 8px; }
 
         .form-section-description {
-            color: #64748b;
             font-size: 13px;
             line-height: 1.6;
             margin-bottom: 20px;
@@ -220,10 +168,7 @@
             margin-bottom: 16px;
         }
 
-        .category-group h4 {
-            font-size: 14px;
-            margin-bottom: 12px;
-        }
+        .category-group h4 { font-size: 14px; margin-bottom: 12px; }
 
         .step-number {
             display: inline-flex;
@@ -236,6 +181,12 @@
             border-radius: 50%;
             font-size: 12px;
             margin-right: 7px;
+        }
+
+        .section-note {
+            font-size: 13px;
+            line-height: 1.6;
+            margin: -5px 0 15px;
         }
 
         .subtopic-options {
@@ -258,20 +209,9 @@
             border-radius: 7px;
         }
 
-        .check-item:hover {
-            background: #f8fafc;
-        }
-
-        .check-item input {
-            margin-top: 2px;
-            accent-color: #10243A;
-        }
-
-        .empty-note {
-            color: #94a3b8;
-            font-size: 13px;
-            line-height: 1.6;
-        }
+        .check-item:hover { background: #f8fafc; }
+        .check-item input { margin-top: 2px; accent-color: #10243A; }
+        .empty-note { color: #94a3b8; font-size: 13px; line-height: 1.6; }
 
         .selected-info {
             background: #f1f5f9;
@@ -279,7 +219,6 @@
             padding: 12px;
             margin-top: 12px;
             font-size: 13px;
-            line-height: 1.6;
             color: #475569;
         }
 
@@ -287,24 +226,14 @@
             display: flex;
             align-items: center;
             gap: 9px;
-            margin-bottom: 20px;
+            margin: 20px 0;
             font-size: 14px;
         }
 
-        .checkbox-row input {
-            width: auto;
-            margin: 0;
-        }
+        .checkbox-row input { width: auto; margin: 0; }
+        .checkbox-row label { margin: 0; }
 
-        .checkbox-row label {
-            margin: 0;
-        }
-
-        .button-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+        .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
         button {
             border: none;
@@ -315,37 +244,38 @@
             cursor: pointer;
         }
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+        button:disabled { opacity: .6; cursor: not-allowed; }
+        .primary { background: #10243A; color: white; }
+        .secondary { background: #e2e8f0; color: #10243A; }
+        .danger { background: #fee2e2; color: #b91c1c; }
 
-        .primary {
-            background: #10243A;
-            color: white;
-        }
+        .message { margin-top: 15px; font-size: 13px; line-height: 1.5; }
 
-        .secondary {
-            background: #e2e8f0;
-            color: #10243A;
-        }
-
-        .danger {
-            background: #fee2e2;
-            color: #b91c1c;
-        }
-
-        .message {
-            margin-top: 15px;
+        .editor-help {
+            color: #64748b;
             font-size: 13px;
-            line-height: 1.5;
+            line-height: 1.6;
+            margin: -8px 0 12px;
         }
 
-        /* TABEL */
-
-        .table-wrap {
-            overflow-x: auto;
+        .editor-formula-help {
+            background: #f1f5f9;
+            border-left: 4px solid #10243A;
+            border-radius: 5px;
+            padding: 12px;
+            margin: 12px 0 18px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #475569;
         }
+
+        .tox-tinymce {
+            border: 1px solid #d8e0e8 !important;
+            border-radius: 8px !important;
+            margin-bottom: 18px;
+        }
+
+        .table-wrap { overflow-x: auto; }
 
         table {
             width: 100%;
@@ -360,30 +290,12 @@
             font-size: 13px;
         }
 
-        th {
-            background: #f8fafc;
-        }
-
-        .status {
-            font-weight: bold;
-        }
-
-        .published {
-            color: #16803d;
-        }
-
-        .unpublished {
-            color: #b7791f;
-        }
-
-        .actions {
-            display: flex;
-            gap: 7px;
-        }
-
-        .actions button {
-            padding: 8px 11px;
-        }
+        th { background: #f8fafc; }
+        .status { font-weight: bold; }
+        .published { color: #16803d; }
+        .unpublished { color: #b7791f; }
+        .actions { display: flex; gap: 7px; }
+        .actions button { padding: 8px 11px; }
 
         footer {
             text-align: center;
@@ -392,252 +304,123 @@
             font-size: 12px;
         }
 
-        [hidden] {
-            display: none !important;
-        }
-
-        /* RESPONSIVE */
+        [hidden] { display: none !important; }
 
         @media (max-width: 750px) {
-            .header {
-                padding: 12px 20px;
-            }
-
-            .brand-logo img {
-                width: 165px;
-            }
-
-            .brand-logo p {
-                font-size: 10px;
-            }
-
-            .brand {
-                gap: 12px;
-            }
-
-            .brand-divider {
-                font-size: 29px;
-            }
-
-            .brand-page-title {
-                font-size: 16px;
-            }
-
-            .header-button {
-                padding: 9px 12px;
-                font-size: 12px;
-            }
+            .header { padding: 12px 20px; }
+            .brand-logo img { width: 165px; }
+            .brand-logo p { font-size: 10px; }
+            .brand { gap: 12px; }
+            .brand-divider { font-size: 29px; }
+            .brand-page-title { font-size: 16px; }
+            .header-button { padding: 9px 12px; font-size: 12px; }
         }
 
         @media (max-width: 600px) {
-            .header {
-                padding: 10px 14px;
-                gap: 8px;
-            }
-
-            .brand {
-                gap: 8px;
-            }
-
-            .brand-logo img {
-                width: 125px;
-            }
-
-            .brand-logo p {
-                font-size: 8px;
-                margin-top: 2px;
-            }
-
-            .brand-divider {
-                font-size: 23px;
-            }
-
-            .brand-page-title {
-                font-size: 12px;
-                line-height: 1.3;
-            }
-
-            .header-actions {
-                gap: 5px;
-            }
-
-            .header-button {
-                padding: 8px 9px;
-                font-size: 10px;
-            }
-
-            .panel {
-                padding: 18px;
-            }
-
-            main {
-                margin-top: 25px;
-            }
+            .header { padding: 10px 14px; gap: 8px; }
+            .brand { gap: 8px; }
+            .brand-logo img { width: 125px; }
+            .brand-logo p { font-size: 8px; }
+            .brand-divider { font-size: 23px; }
+            .brand-page-title { font-size: 12px; line-height: 1.3; }
+            .header-actions { gap: 5px; }
+            .header-button { padding: 8px 9px; font-size: 10px; }
+            .panel { padding: 18px; }
+            main { margin-top: 25px; }
         }
 
         @media (max-width: 380px) {
-            .brand-logo img {
-                width: 105px;
-            }
-
-            .brand-logo p {
-                font-size: 7px;
-            }
-
-            .brand-page-title {
-                font-size: 10px;
-            }
-
-            .header-button {
-                padding: 7px 7px;
-                font-size: 9px;
-            }
+            .brand-logo img { width: 105px; }
+            .brand-logo p { font-size: 7px; }
+            .brand-page-title { font-size: 10px; }
+            .header-button { padding: 7px; font-size: 9px; }
         }
     </style>
+
+    <!-- TinyMCE: editor visual -->
+    <script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js"></script>
 </head>
 
 <body>
 
 <header class="header">
-
     <a href="index.html" class="brand">
-
         <div class="brand-logo">
             <img src="../assets/images/logo-mathick.png" alt="Logo Mathick">
             <p>Every Tick Counts in Math</p>
         </div>
-
         <span class="brand-divider">|</span>
-
         <span class="brand-page-title">Kelola Materi Pembelajaran</span>
-
     </a>
 
     <div class="header-actions">
-
-        <a href="index.html" class="header-button">
-            Kembali ke Dashboard
-        </a>
-
-        <button
-            type="button"
-            class="header-button logout-button"
-            id="logoutButton"
-            hidden
-        >
-            Keluar
-        </button>
-
+        <a href="index.html" class="header-button">Kembali ke Dashboard</a>
+        <button type="button" class="header-button" id="logoutButton" hidden>Keluar</button>
     </div>
-
 </header>
 
 <main>
-
     <section class="page-heading">
         <h2>Materi Pembelajaran</h2>
         <p>Tambah, edit, hapus, dan publikasikan materi matematika.</p>
     </section>
 
-    <!-- FORM MATERI -->
-
     <section class="panel">
-
         <h3 id="formTitle">Tambah Materi Baru</h3>
 
         <form id="materialForm">
-
             <input type="hidden" id="materialId">
 
-            <!-- KATEGORI -->
-
             <h4 class="form-section-title">A. Kategori Materi</h4>
-
             <p class="form-section-description">
                 Tentukan kategori materi secara berurutan.
                 Pilihan berikut mengambil data dari menu Kelola Kategori.
             </p>
 
             <div class="category-group">
-
-                <h4>
-                    <span class="step-number">1</span>
-                    Jenjang Pendidikan
-                </h4>
-
+                <h4><span class="step-number">1</span>Jenjang Pendidikan</h4>
                 <label for="levelSelect">Pilih Jenjang</label>
-
                 <select id="levelSelect" required>
                     <option value="">Memuat jenjang pendidikan...</option>
                 </select>
-
             </div>
 
             <div class="category-group">
-
-                <h4>
-                    <span class="step-number">2</span>
-                    Bidang Matematika
-                </h4>
-
+                <h4><span class="step-number">2</span>Bidang Matematika</h4>
                 <label for="domainSelect">Pilih Bidang</label>
-
                 <select id="domainSelect" disabled required>
                     <option value="">Pilih jenjang terlebih dahulu</option>
                 </select>
-
             </div>
 
             <div class="category-group">
-
-                <h4>
-                    <span class="step-number">3</span>
-                    Topik Pembelajaran
-                </h4>
-
+                <h4><span class="step-number">3</span>Topik Pembelajaran</h4>
                 <label for="topicSelect">Pilih Topik</label>
-
                 <select id="topicSelect" disabled required>
                     <option value="">Pilih bidang terlebih dahulu</option>
                 </select>
-
             </div>
 
             <div class="category-group">
-
-                <h4>
-                    <span class="step-number">4</span>
-                    Subtopik Pembelajaran
-                </h4>
-
+                <h4><span class="step-number">4</span>Subtopik Pembelajaran</h4>
                 <p class="section-note">
-                    Pilih satu atau beberapa subtopik yang tercakup
-                    dalam materi yang akan dibuat.
+                    Pilih satu atau beberapa subtopik yang tercakup dalam materi.
                 </p>
-
                 <div id="subtopicOptions">
-                    <p class="empty-note">
-                        Pilih topik terlebih dahulu.
-                    </p>
+                    <p class="empty-note">Pilih topik terlebih dahulu.</p>
                 </div>
-
                 <div id="selectedInfo" class="selected-info" hidden></div>
-
             </div>
 
             <hr style="border:0;border-top:1px solid #e2e8f0;margin:25px 0">
 
-            <!-- KONTEN MATERI -->
-
             <h4 class="form-section-title">B. Konten Materi</h4>
-
             <p class="form-section-description">
-                Setelah menentukan kategori, isi konten pembelajaran
-                yang akan ditampilkan kepada murid.
+                Isi materi menggunakan editor visual. Pengaturan paragraf,
+                tabel, gambar, dan rumus matematika tersedia pada bilah alat.
             </p>
 
             <label for="title">Judul Materi</label>
-
             <input
                 type="text"
                 id="title"
@@ -647,7 +430,6 @@
             >
 
             <label for="slug">Slug / Alamat Materi</label>
-
             <input
                 type="text"
                 id="slug"
@@ -657,22 +439,26 @@
             >
 
             <label for="summary">Ringkasan Materi</label>
-
-            <textarea
-                id="summary"
-                placeholder="Tuliskan ringkasan singkat materi..."
-            ></textarea>
+            <textarea id="summary" placeholder="Tuliskan ringkasan singkat materi..."></textarea>
 
             <label for="content">Isi Materi</label>
+            <p class="editor-help">
+                Gunakan tombol pada bilah alat untuk mengatur teks, membuat tabel,
+                memasukkan gambar, dan menambahkan rumus.
+            </p>
 
-            <textarea
-                id="content"
-                style="min-height:220px"
-                placeholder="Tuliskan isi materi pembelajaran..."
-            ></textarea>
+            <textarea id="content"></textarea>
+
+            <div class="editor-formula-help">
+                <strong>Petunjuk rumus matematika:</strong><br>
+                Klik tombol <strong>Rumus</strong> untuk memasukkan rumus LaTeX.
+                Contoh penulisan: <code>\frac{a}{b}</code>,
+                <code>x^2</code>, <code>\sqrt{x}</code>, atau
+                <code>\angle ABC</code>. Rumus akan ditampilkan dengan format
+                matematika pada halaman murid.
+            </div>
 
             <label for="cover">Alamat Gambar Sampul</label>
-
             <input
                 type="text"
                 id="cover"
@@ -682,57 +468,25 @@
             <hr style="border:0;border-top:1px solid #e2e8f0;margin:10px 0 22px">
 
             <div class="checkbox-row">
-
                 <input type="checkbox" id="published" checked>
-
-                <label for="published">
-                    Terbitkan materi sekarang
-                </label>
-
+                <label for="published">Terbitkan materi sekarang</label>
             </div>
 
             <div class="button-row">
-
-                <button type="submit" class="primary" id="saveButton">
-                    Simpan Materi
-                </button>
-
-                <button
-                    type="button"
-                    class="secondary"
-                    id="cancelButton"
-                    hidden
-                >
-                    Batal Edit
-                </button>
-
+                <button type="submit" class="primary" id="saveButton">Simpan Materi</button>
+                <button type="button" class="secondary" id="cancelButton" hidden>Batal Edit</button>
             </div>
 
-            <p
-                class="message"
-                id="formMessage"
-                role="status"
-                aria-live="polite"
-            ></p>
-
+            <p class="message" id="formMessage" role="status" aria-live="polite"></p>
         </form>
-
     </section>
 
-    <!-- DAFTAR MATERI -->
-
     <section class="panel">
-
         <h3>Daftar Materi</h3>
-
-        <p id="listMessage" class="message" role="status">
-            Memuat data materi...
-        </p>
+        <p id="listMessage" class="message" role="status">Memuat data materi...</p>
 
         <div class="table-wrap">
-
             <table>
-
                 <thead>
                     <tr>
                         <th>No.</th>
@@ -742,27 +496,19 @@
                         <th>Aksi</th>
                     </tr>
                 </thead>
-
                 <tbody id="materialList"></tbody>
-
             </table>
-
         </div>
-
     </section>
-
 </main>
 
-<footer>
-    © 2026 Mathick — Every Tick Counts in Math.
-</footer>
+<footer>© 2026 Mathick — Every Tick Counts in Math.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/js/supabase.js"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", async function () {
-
     const supabase = window.mathickSupabase;
 
     const form = document.getElementById("materialForm");
@@ -790,37 +536,159 @@ document.addEventListener("DOMContentLoaded", async function () {
     let topics = [];
     let subtopics = [];
     let topicLevels = [];
-
     let isSaving = false;
+
+    // =====================================
+    // EDITOR VISUAL TINYMCE
+    // =====================================
+
+    function initializeEditor() {
+        if (!window.tinymce) {
+            throw new Error(
+                "Editor visual gagal dimuat. Periksa koneksi internet, lalu muat ulang halaman."
+            );
+        }
+
+        return tinymce.init({
+            selector: "#content",
+            height: 520,
+            menubar: "file edit view insert format tools table",
+            branding: false,
+            promotion: false,
+            license_key: "gpl",
+            base_url: "https://cdn.jsdelivr.net/npm/tinymce@7",
+            suffix: ".min",
+
+            plugins: [
+                "advlist", "autolink", "lists", "link", "image",
+                "charmap", "preview", "anchor", "searchreplace",
+                "visualblocks", "code", "fullscreen", "insertdatetime",
+                "media", "table", "wordcount"
+            ],
+
+            toolbar: [
+                "undo redo | blocks fontsize | bold italic underline strikethrough",
+                "forecolor backcolor | alignleft aligncenter alignright alignjustify",
+                "bullist numlist outdent indent | blockquote",
+                "table image link | mathickinline mathickdisplay",
+                "removeformat code fullscreen"
+            ].join(" | "),
+
+            block_formats:
+                "Paragraf=p; Judul 1=h1; Judul 2=h2; Judul 3=h3; Judul 4=h4",
+
+            font_size_formats:
+                "10pt 11pt 12pt 14pt 16pt 18pt 20pt 24pt 28pt 36pt",
+
+            image_caption: true,
+            image_title: true,
+            image_description: true,
+            image_dimensions: true,
+            object_resizing: true,
+            table_default_attributes: { border: "1" },
+            table_default_styles: { width: "100%", borderCollapse: "collapse" },
+
+            content_style: `
+                body {
+                    font-family: Arial, sans-serif;
+                    font-size: 14px;
+                    line-height: 1.8;
+                    color: #26364A;
+                    padding: 12px;
+                }
+                img { max-width: 100%; height: auto; }
+                table { border-collapse: collapse; width: 100%; }
+                table td, table th {
+                    border: 1px solid #cbd5e1;
+                    padding: 8px;
+                }
+                blockquote {
+                    border-left: 4px solid #64748b;
+                    margin-left: 0;
+                    padding-left: 15px;
+                    color: #475569;
+                }
+            `,
+
+            setup: function (editor) {
+                editor.ui.registry.addButton("mathickinline", {
+                    text: "Rumus",
+                    tooltip: "Masukkan rumus matematika",
+                    onAction: function () {
+                        const latex = window.prompt(
+                            "Masukkan rumus dalam format LaTeX.\nContoh: \\frac{a}{b} atau x^2",
+                            ""
+                        );
+
+                        if (latex === null || !latex.trim()) return;
+
+                        editor.insertContent(
+                            '<span class="mathick-inline">\\(' +
+                            escapeHtml(latex.trim()) +
+                            '\\)</span>&nbsp;'
+                        );
+                    }
+                });
+
+                editor.ui.registry.addButton("mathickdisplay", {
+                    text: "Rumus Blok",
+                    tooltip: "Masukkan rumus pada baris tersendiri",
+                    onAction: function () {
+                        const latex = window.prompt(
+                            "Masukkan rumus LaTeX untuk ditampilkan pada baris tersendiri.\nContoh: \\frac{x+1}{2}=5",
+                            ""
+                        );
+
+                        if (latex === null || !latex.trim()) return;
+
+                        editor.insertContent(
+                            '<p class="mathick-display">\\[' +
+                            escapeHtml(latex.trim()) +
+                            '\\]</p>'
+                        );
+                    }
+                });
+            }
+        });
+    }
+
+    function escapeHtml(value) {
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function getEditorContent() {
+        const editor = tinymce.get("content");
+        return editor ? editor.getContent() : "";
+    }
+
+    function setEditorContent(value) {
+        const editor = tinymce.get("content");
+        if (editor) editor.setContent(value || "");
+    }
 
     // =====================================
     // PESAN
     // =====================================
 
     function showFormMessage(message, type = "error") {
-
         formMessage.textContent = message;
-
-        formMessage.style.color = type === "success"
-            ? "#16803d"
-            : "#b91c1c";
-
+        formMessage.style.color = type === "success" ? "#16803d" : "#b91c1c";
     }
 
     function getErrorMessage(error) {
-
         return error?.message || String(error);
-
     }
 
     function updateSaveButton() {
-
         if (isSaving) return;
-
         saveButton.textContent = materialIdInput.value
             ? "Simpan Perubahan"
             : "Simpan Materi";
-
     }
 
     // =====================================
@@ -828,43 +696,30 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     async function checkAdmin() {
-
         if (!supabase) {
             window.location.replace("login.html");
             return false;
         }
 
-        const {
-            data: sessionData,
-            error: sessionError
-        } = await supabase.auth.getSession();
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
 
         if (sessionError || !sessionData?.session) {
-
             window.location.replace("login.html");
             return false;
-
         }
 
-        const {
-            data: isAdmin,
-            error: adminError
-        } = await supabase.rpc("is_admin");
+        const { data: isAdmin, error: adminError } =
+            await supabase.rpc("is_admin");
 
         if (adminError || isAdmin !== true) {
-
             await supabase.auth.signOut();
-
             window.location.replace("login.html");
-
             return false;
-
         }
 
         logoutButton.hidden = false;
-
         return true;
-
     }
 
     // =====================================
@@ -872,9 +727,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     titleInput.addEventListener("input", function () {
-
         if (!materialIdInput.value) {
-
             slugInput.value = titleInput.value
                 .toLowerCase()
                 .trim()
@@ -882,9 +735,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 .replace(/[\u0300-\u036f]/g, "")
                 .replace(/[^a-z0-9]+/g, "-")
                 .replace(/^-|-$/g, "");
-
         }
-
     });
 
     // =====================================
@@ -892,30 +743,22 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     function fillSelect(select, placeholder, items, selectedId = "") {
-
         select.replaceChildren();
 
         const defaultOption = document.createElement("option");
-
         defaultOption.value = "";
         defaultOption.textContent = placeholder;
-
         select.appendChild(defaultOption);
 
         items.forEach(function (item) {
-
             const option = document.createElement("option");
-
             option.value = item.id;
             option.textContent = item.name;
             option.selected = item.id === selectedId;
-
             select.appendChild(option);
-
         });
 
         select.disabled = items.length === 0;
-
     }
 
     // =====================================
@@ -923,49 +766,30 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     async function loadCategories() {
-
         const results = await Promise.all([
-
             supabase.from("education_levels")
-                .select("*")
-                .order("sort_order", { ascending: true }),
-
+                .select("*").order("sort_order", { ascending: true }),
             supabase.from("domains")
-                .select("*")
-                .order("sort_order", { ascending: true }),
-
+                .select("*").order("sort_order", { ascending: true }),
             supabase.from("topics")
-                .select("*")
-                .order("sort_order", { ascending: true }),
-
+                .select("*").order("sort_order", { ascending: true }),
             supabase.from("subtopics")
-                .select("*")
-                .order("sort_order", { ascending: true }),
-
+                .select("*").order("sort_order", { ascending: true }),
             supabase.from("topic_levels")
                 .select("topic_id, education_level_id")
-
         ]);
 
         const tableNames = [
-            "education_levels",
-            "domains",
-            "topics",
-            "subtopics",
-            "topic_levels"
+            "education_levels", "domains", "topics", "subtopics", "topic_levels"
         ];
 
         for (let i = 0; i < results.length; i++) {
-
             if (results[i].error) {
-
                 throw new Error(
                     "Gagal memuat " + tableNames[i] + ": " +
                     results[i].error.message
                 );
-
             }
-
         }
 
         educationLevels = results[0].data || [];
@@ -974,16 +798,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         subtopics = results[3].data || [];
         topicLevels = results[4].data || [];
 
-        fillSelect(
-            levelSelect,
-            "Pilih jenjang pendidikan",
-            educationLevels
-        );
-
+        fillSelect(levelSelect, "Pilih jenjang pendidikan", educationLevels);
         resetDomainSelect();
         resetTopicSelect();
         resetSubtopics();
-
     }
 
     // =====================================
@@ -991,39 +809,23 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     function resetDomainSelect() {
-
-        fillSelect(
-            domainSelect,
-            "Pilih jenjang terlebih dahulu",
-            []
-        );
-
+        fillSelect(domainSelect, "Pilih jenjang terlebih dahulu", []);
     }
 
     function resetTopicSelect() {
-
-        fillSelect(
-            topicSelect,
-            "Pilih bidang terlebih dahulu",
-            []
-        );
-
+        fillSelect(topicSelect, "Pilih bidang terlebih dahulu", []);
     }
 
     function resetSubtopics() {
-
         subtopicOptions.replaceChildren();
 
         const note = document.createElement("p");
-
         note.className = "empty-note";
         note.textContent = "Pilih topik terlebih dahulu.";
-
         subtopicOptions.appendChild(note);
 
         selectedInfo.hidden = true;
         selectedInfo.textContent = "";
-
     }
 
     // =====================================
@@ -1031,15 +833,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     function getTopicsByLevel(levelId) {
-
         const assignedTopicIds = topicLevels
             .filter(item => item.education_level_id === levelId)
             .map(item => item.topic_id);
 
-        return topics.filter(topic =>
-            assignedTopicIds.includes(topic.id)
-        );
-
+        return topics.filter(topic => assignedTopicIds.includes(topic.id));
     }
 
     // =====================================
@@ -1047,7 +845,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     levelSelect.addEventListener("change", function () {
-
         const levelId = levelSelect.value;
 
         resetDomainSelect();
@@ -1057,11 +854,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (!levelId) return;
 
         const availableTopics = getTopicsByLevel(levelId);
-
         const availableDomainIds = [
-            ...new Set(
-                availableTopics.map(topic => topic.domain_id)
-            )
+            ...new Set(availableTopics.map(topic => topic.domain_id))
         ];
 
         const availableDomains = domains.filter(domain =>
@@ -1077,13 +871,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
 
         if (availableDomains.length === 0) {
-
             subtopicOptions.textContent =
                 "Belum ada topik yang dihubungkan dengan jenjang ini. " +
                 "Silakan periksa pengaturan pada Kelola Kategori.";
-
         }
-
     });
 
     // =====================================
@@ -1091,7 +882,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     domainSelect.addEventListener("change", function () {
-
         const levelId = levelSelect.value;
         const domainId = domainSelect.value;
 
@@ -1110,7 +900,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                 : "Belum ada topik pada bidang ini",
             availableTopics
         );
-
     });
 
     // =====================================
@@ -1118,9 +907,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     topicSelect.addEventListener("change", function () {
-
         renderSubtopics();
-
     });
 
     // =====================================
@@ -1128,24 +915,17 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     function renderSubtopics(selectedIds = []) {
-
         subtopicOptions.replaceChildren();
 
         const topicId = topicSelect.value;
-
         selectedInfo.hidden = true;
 
         if (!topicId) {
-
             const note = document.createElement("p");
-
             note.className = "empty-note";
             note.textContent = "Pilih topik terlebih dahulu.";
-
             subtopicOptions.appendChild(note);
-
             return;
-
         }
 
         const availableSubtopics = subtopics.filter(
@@ -1153,53 +933,38 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
 
         if (availableSubtopics.length === 0) {
-
             const note = document.createElement("p");
-
             note.className = "empty-note";
             note.textContent =
                 "Belum ada subtopik untuk topik ini. " +
                 "Silakan tambahkan melalui menu Kelola Kategori.";
-
             subtopicOptions.appendChild(note);
-
             return;
-
         }
 
         const grid = document.createElement("div");
-
         grid.className = "subtopic-options";
 
         availableSubtopics.forEach(function (subtopic) {
-
             const label = document.createElement("label");
-
             label.className = "check-item";
 
             const checkbox = document.createElement("input");
-
             checkbox.type = "checkbox";
             checkbox.name = "subtopic";
             checkbox.value = subtopic.id;
             checkbox.checked = selectedIds.includes(subtopic.id);
-
-            const text = document.createElement("span");
-
-            text.textContent = subtopic.name;
-
             checkbox.addEventListener("change", updateSelectedInfo);
 
+            const text = document.createElement("span");
+            text.textContent = subtopic.name;
+
             label.append(checkbox, text);
-
             grid.appendChild(label);
-
         });
 
         subtopicOptions.appendChild(grid);
-
         updateSelectedInfo();
-
     }
 
     // =====================================
@@ -1207,37 +972,24 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     function updateSelectedInfo() {
-
         const selected = getCheckedValues("subtopic");
 
         if (selected.length === 0) {
-
             selectedInfo.hidden = true;
             selectedInfo.textContent = "";
-
             return;
-
         }
 
         selectedInfo.hidden = false;
-
-        selectedInfo.textContent =
-            selected.length + " subtopik dipilih.";
-
+        selectedInfo.textContent = selected.length + " subtopik dipilih.";
     }
 
-    // =====================================
-    // MENGAMBIL CHECKBOX YANG DIPILIH
-    // =====================================
-
     function getCheckedValues(name) {
-
         return Array.from(
             document.querySelectorAll(
                 'input[name="' + name + '"]:checked'
             )
         ).map(input => input.value);
-
     }
 
     // =====================================
@@ -1245,12 +997,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     async function saveMaterialCategories(materialId) {
-
         const levelId = levelSelect.value;
         const selectedSubtopics = getCheckedValues("subtopic");
 
         const relations = [
-
             {
                 table: "material_levels",
                 rows: [{
@@ -1258,7 +1008,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                     education_level_id: levelId
                 }]
             },
-
             {
                 table: "material_subtopics",
                 rows: selectedSubtopics.map(id => ({
@@ -1266,23 +1015,19 @@ document.addEventListener("DOMContentLoaded", async function () {
                     subtopic_id: id
                 }))
             }
-
         ];
 
         for (const relation of relations) {
-
             const { error: deleteError } = await supabase
                 .from(relation.table)
                 .delete()
                 .eq("material_id", materialId);
 
             if (deleteError) {
-
                 throw new Error(
                     "Gagal memperbarui hubungan pada " +
                     relation.table + ": " + deleteError.message
                 );
-
             }
 
             const { error: insertError } = await supabase
@@ -1290,16 +1035,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                 .insert(relation.rows);
 
             if (insertError) {
-
                 throw new Error(
                     "Gagal menyimpan " + relation.table +
                     ": " + insertError.message
                 );
-
             }
-
         }
-
     }
 
     // =====================================
@@ -1307,25 +1048,17 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     async function loadMaterialCategories(materialId) {
-
         const results = await Promise.all([
-
             supabase.from("material_levels")
                 .select("education_level_id")
                 .eq("material_id", materialId),
-
             supabase.from("material_subtopics")
                 .select("subtopic_id")
                 .eq("material_id", materialId)
-
         ]);
 
         for (const result of results) {
-
-            if (result.error) {
-                throw result.error;
-            }
-
+            if (result.error) throw result.error;
         }
 
         const selectedLevelIds = (results[0].data || [])
@@ -1341,9 +1074,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
 
         const topicId = firstSubtopic?.topic_id || "";
-
         const topic = topics.find(item => item.id === topicId);
-
         const domainId = topic?.domain_id || "";
 
         levelSelect.value = levelId;
@@ -1355,7 +1086,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (!levelId) return;
 
         const availableTopics = getTopicsByLevel(levelId);
-
         const availableDomainIds = [
             ...new Set(availableTopics.map(item => item.domain_id))
         ];
@@ -1385,7 +1115,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
 
         if (topicId) {
-
             const validSelectedSubtopics = selectedSubtopicIds.filter(id =>
                 subtopics.some(item =>
                     item.id === id && item.topic_id === topicId
@@ -1393,9 +1122,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
             renderSubtopics(validSelectedSubtopics);
-
         }
-
     }
 
     // =====================================
@@ -1403,42 +1130,17 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     function validateMaterialCategories() {
-
         const levelId = levelSelect.value;
         const domainId = domainSelect.value;
         const topicId = topicSelect.value;
         const selectedSubtopics = getCheckedValues("subtopic");
 
-        if (!levelId) {
-
-            throw new Error(
-                "Silakan pilih jenjang pendidikan."
-            );
-
-        }
-
-        if (!domainId) {
-
-            throw new Error(
-                "Silakan pilih bidang matematika."
-            );
-
-        }
-
-        if (!topicId) {
-
-            throw new Error(
-                "Silakan pilih topik pembelajaran."
-            );
-
-        }
+        if (!levelId) throw new Error("Silakan pilih jenjang pendidikan.");
+        if (!domainId) throw new Error("Silakan pilih bidang matematika.");
+        if (!topicId) throw new Error("Silakan pilih topik pembelajaran.");
 
         if (selectedSubtopics.length === 0) {
-
-            throw new Error(
-                "Silakan pilih minimal satu subtopik."
-            );
-
+            throw new Error("Silakan pilih minimal satu subtopik.");
         }
 
         const validSubtopics = selectedSubtopics.every(id =>
@@ -1448,11 +1150,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
 
         if (!validSubtopics) {
-
-            throw new Error(
-                "Subtopik yang dipilih tidak sesuai dengan topik."
-            );
-
+            throw new Error("Subtopik yang dipilih tidak sesuai dengan topik.");
         }
 
         const topicAssigned = topicLevels.some(item =>
@@ -1461,15 +1159,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
 
         if (!topicAssigned) {
-
             throw new Error(
                 "Topik ini belum dihubungkan dengan jenjang yang dipilih."
             );
-
         }
 
         return true;
-
     }
 
     // =====================================
@@ -1477,9 +1172,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     async function loadMaterials() {
-
         listMessage.textContent = "Memuat data materi...";
-
         materialList.replaceChildren();
 
         const { data, error } = await supabase
@@ -1488,27 +1181,19 @@ document.addEventListener("DOMContentLoaded", async function () {
             .order("created_at", { ascending: false });
 
         if (error) {
-
-            listMessage.textContent =
-                "Gagal memuat materi: " + error.message;
-
+            listMessage.textContent = "Gagal memuat materi: " + error.message;
             return;
-
         }
 
         if (!data || data.length === 0) {
-
             listMessage.textContent =
                 "Belum ada materi. Silakan tambahkan materi baru.";
-
             return;
-
         }
 
         listMessage.textContent = "Jumlah materi: " + data.length;
 
         data.forEach(function (item, index) {
-
             const row = document.createElement("tr");
 
             const numberCell = document.createElement("td");
@@ -1521,7 +1206,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             slugCell.textContent = item.slug || "-";
 
             const statusCell = document.createElement("td");
-
             statusCell.textContent = item.is_published
                 ? "Terbit"
                 : "Belum terbit";
@@ -1531,46 +1215,34 @@ document.addEventListener("DOMContentLoaded", async function () {
                 : "status unpublished";
 
             const actionCell = document.createElement("td");
-
             const actions = document.createElement("div");
             actions.className = "actions";
 
             const editButton = document.createElement("button");
-
             editButton.type = "button";
             editButton.textContent = "Edit";
             editButton.className = "secondary";
-
             editButton.addEventListener("click", function () {
                 editMaterial(item);
             });
 
             const deleteButton = document.createElement("button");
-
             deleteButton.type = "button";
             deleteButton.textContent = "Hapus";
             deleteButton.className = "danger";
-
             deleteButton.addEventListener("click", function () {
                 deleteMaterial(item);
             });
 
             actions.append(editButton, deleteButton);
-
             actionCell.appendChild(actions);
 
             row.append(
-                numberCell,
-                titleCell,
-                slugCell,
-                statusCell,
-                actionCell
+                numberCell, titleCell, slugCell, statusCell, actionCell
             );
 
             materialList.appendChild(row);
-
         });
-
     }
 
     // =====================================
@@ -1578,7 +1250,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     form.addEventListener("submit", async function (event) {
-
         event.preventDefault();
 
         if (isSaving) return;
@@ -1588,7 +1259,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         const id = materialIdInput.value;
 
         try {
-
             validateMaterialCategories();
 
             if (!titleInput.value.trim()) {
@@ -1599,54 +1269,41 @@ document.addEventListener("DOMContentLoaded", async function () {
                 throw new Error("Slug materi wajib diisi.");
             }
 
+            if (!getEditorContent().trim()) {
+                throw new Error("Isi materi wajib diisi.");
+            }
         } catch (error) {
-
             showFormMessage(getErrorMessage(error));
-
             return;
-
         }
 
         isSaving = true;
-
         saveButton.disabled = true;
         saveButton.textContent = "Menyimpan...";
 
         const material = {
-
             title: titleInput.value.trim(),
-
             slug: slugInput.value.trim(),
-
             summary: document.getElementById("summary").value.trim(),
-
-            content: document.getElementById("content").value,
-
+            content: getEditorContent(),
             cover_image_path:
                 document.getElementById("cover").value.trim() || null,
-
             is_published:
                 document.getElementById("published").checked,
-
             updated_at: new Date().toISOString()
-
         };
 
         try {
-
             let savedMaterialId = id;
 
             if (id) {
-
                 const { error } = await supabase
                     .from("materials")
                     .update(material)
                     .eq("id", id);
 
                 if (error) throw error;
-
             } else {
-
                 const { data, error } = await supabase
                     .from("materials")
                     .insert([material])
@@ -1654,9 +1311,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                     .single();
 
                 if (error) throw error;
-
                 savedMaterialId = data.id;
-
             }
 
             await saveMaterialCategories(savedMaterialId);
@@ -1667,25 +1322,17 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
             resetForm();
-
             await loadMaterials();
 
         } catch (error) {
-
             showFormMessage(
                 "Gagal menyimpan materi: " + getErrorMessage(error)
             );
-
         } finally {
-
             isSaving = false;
-
             saveButton.disabled = false;
-
             updateSaveButton();
-
         }
-
     });
 
     // =====================================
@@ -1693,54 +1340,35 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     async function editMaterial(item) {
-
         try {
-
             formMessage.textContent = "Memuat data materi...";
 
             materialIdInput.value = item.id;
-
             titleInput.value = item.title || "";
-
             slugInput.value = item.slug || "";
 
-            document.getElementById("summary").value =
-                item.summary || "";
-
-            document.getElementById("content").value =
-                item.content || "";
-
+            document.getElementById("summary").value = item.summary || "";
             document.getElementById("cover").value =
                 item.cover_image_path || "";
-
             document.getElementById("published").checked =
                 item.is_published === true;
 
+            setEditorContent(item.content || "");
+
             await loadMaterialCategories(item.id);
 
-            document.getElementById("formTitle").textContent =
-                "Edit Materi";
-
+            document.getElementById("formTitle").textContent = "Edit Materi";
             updateSaveButton();
-
             cancelButton.hidden = false;
-
             formMessage.textContent = "";
 
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
 
         } catch (error) {
-
             showFormMessage(
-                "Gagal memuat kategori materi: " +
-                getErrorMessage(error)
+                "Gagal memuat kategori materi: " + getErrorMessage(error)
             );
-
         }
-
     }
 
     // =====================================
@@ -1748,7 +1376,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     async function deleteMaterial(item) {
-
         const confirmation = confirm(
             'Apakah Anda yakin ingin menghapus materi "' +
             item.title + '"?'
@@ -1757,28 +1384,23 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (!confirmation) return;
 
         try {
-
             const relationTables = [
                 "material_levels",
                 "material_subtopics"
             ];
 
             for (const table of relationTables) {
-
                 const { error } = await supabase
                     .from(table)
                     .delete()
                     .eq("material_id", item.id);
 
                 if (error) {
-
                     throw new Error(
                         "Gagal menghapus hubungan pada " +
                         table + ": " + error.message
                     );
-
                 }
-
             }
 
             const { error: deleteError } = await supabase
@@ -1790,21 +1412,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             alert("Materi berhasil dihapus.");
 
-            if (materialIdInput.value === item.id) {
-                resetForm();
-            }
+            if (materialIdInput.value === item.id) resetForm();
 
             await loadMaterials();
 
         } catch (error) {
-
-            alert(
-                "Gagal menghapus materi: " +
-                getErrorMessage(error)
-            );
-
+            alert("Gagal menghapus materi: " + getErrorMessage(error));
         }
-
     }
 
     // =====================================
@@ -1812,7 +1426,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     function resetForm() {
-
         form.reset();
 
         materialIdInput.value = "";
@@ -1821,19 +1434,20 @@ document.addEventListener("DOMContentLoaded", async function () {
             "Tambah Materi Baru";
 
         saveButton.textContent = "Simpan Materi";
-
         cancelButton.hidden = true;
 
         document.getElementById("published").checked = true;
 
-        levelSelect.value = "";
+        if (tinymce.get("content")) {
+            tinymce.get("content").setContent("");
+        }
 
+        levelSelect.value = "";
         resetDomainSelect();
         resetTopicSelect();
         resetSubtopics();
 
         formMessage.textContent = "";
-
     }
 
     cancelButton.addEventListener("click", resetForm);
@@ -1843,29 +1457,22 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     logoutButton.addEventListener("click", async function () {
-
         logoutButton.disabled = true;
         logoutButton.textContent = "Keluar...";
 
         try {
-
             const { error } = await supabase.auth.signOut();
-
             if (error) throw error;
 
             window.location.replace("login.html");
 
         } catch (error) {
-
             console.error("Logout gagal:", error);
-
             alert("Gagal keluar: " + getErrorMessage(error));
 
             logoutButton.disabled = false;
             logoutButton.textContent = "Keluar";
-
         }
-
     });
 
     // =====================================
@@ -1873,29 +1480,24 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     try {
-
         const authorized = await checkAdmin();
-
         if (!authorized) return;
 
+        await initializeEditor();
         await loadCategories();
-
         await loadMaterials();
 
     } catch (error) {
-
         showFormMessage(
             "Terjadi kesalahan saat memuat halaman: " +
             getErrorMessage(error)
         );
 
         listMessage.textContent =
-            "Data belum dapat dimuat. Silakan periksa koneksi dan coba muat ulang halaman.";
+            "Data belum dapat dimuat. Periksa koneksi dan muat ulang halaman.";
 
         console.error("Kesalahan halaman materi:", error);
-
     }
-
 });
 </script>
 
