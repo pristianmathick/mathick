@@ -24,8 +24,14 @@ document.addEventListener("DOMContentLoaded", async function () {
     // MEMUAT PUSTAKA EKSTERNAL
     // =====================================
 
-    function loadScript(src) {
+    function loadScript(src, globalCheck) {
         return new Promise(function (resolve, reject) {
+            // Jika pustaka sudah tersedia, tidak perlu dimuat ulang.
+            if (typeof globalCheck === "function" && globalCheck()) {
+                resolve();
+                return;
+            }
+
             const existing = Array.from(document.scripts)
                 .find(script => script.src === src);
 
@@ -35,60 +41,180 @@ document.addEventListener("DOMContentLoaded", async function () {
                     return;
                 }
 
-                existing.addEventListener("load", resolve, { once: true });
-                existing.addEventListener("error", reject, { once: true });
+                // Jika script sudah selesai dimuat tetapi penanda
+                // data-loaded belum tersedia, periksa kembali global.
+                if (typeof globalCheck === "function" && globalCheck()) {
+                    existing.dataset.loaded = "true";
+                    resolve();
+                    return;
+                }
+
+                existing.addEventListener("load", function () {
+                    existing.dataset.loaded = "true";
+                    resolve();
+                }, { once: true });
+
+                existing.addEventListener("error", function () {
+                    reject(
+                        new Error("Pustaka gagal dimuat: " + src)
+                    );
+                }, { once: true });
+
                 return;
             }
 
             const script = document.createElement("script");
+
             script.src = src;
             script.async = true;
+            script.dataset.loading = "true";
 
             script.onload = function () {
                 script.dataset.loaded = "true";
+                script.dataset.loading = "false";
                 resolve();
             };
 
             script.onerror = function () {
-                reject(new Error("Pustaka gagal dimuat: " + src));
+                script.dataset.loading = "false";
+
+                reject(
+                    new Error("Pustaka gagal dimuat: " + src)
+                );
             };
 
             document.head.appendChild(script);
         });
     }
 
+    // =====================================
+    // KONFIGURASI DAN PEMUATAN MATHJAX
+    // =====================================
+
     async function loadContentLibraries() {
+        // 1. Memuat DOMPurify untuk keamanan konten HTML.
         await loadScript(
-            "https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"
-        );
-
-        window.MathJax = window.MathJax || {
-            tex: {
-                inlineMath: [
-                    ["\\(", "\\)"]
-                ],
-                displayMath: [
-                    ["\\[", "\\]"]
-                ],
-                processEscapes: true
-            },
-            options: {
-                skipHtmlTags: [
-                    "script", "noscript", "style",
-                    "textarea", "pre", "code"
-                ]
-            },
-            startup: {
-                typeset: false
-            }
-        };
-
-        await loadScript(
-            "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
+            "https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js",
+            () => Boolean(window.DOMPurify)
         );
 
         if (!window.DOMPurify) {
-            throw new Error("Pustaka pengaman konten tidak tersedia.");
+            throw new Error(
+                "Pustaka pengaman konten tidak tersedia."
+            );
+        }
+
+        // 2. Menyiapkan konfigurasi MathJax SEBELUM pustaka dimuat.
+        // MathJax menggunakan konfigurasi ini saat pertama kali dijalankan.
+        if (!window.MathJax || !window.MathJax.startup ||
+            !window.MathJax.startup.document) {
+
+            const previousConfig = window.MathJax || {};
+
+            window.MathJax = {
+                ...previousConfig,
+
+                tex: {
+                    ...(previousConfig.tex || {}),
+
+                    // Rumus di dalam paragraf.
+                    inlineMath: [
+                        ["\\(", "\\)"]
+                    ],
+
+                    // Rumus pada baris tersendiri.
+                    displayMath: [
+                        ["\\[", "\\]"]
+                    ],
+
+                    processEscapes: true
+                },
+
+                options: {
+                    ...(previousConfig.options || {}),
+
+                    skipHtmlTags: [
+                        "script",
+                        "noscript",
+                        "style",
+                        "textarea",
+                        "pre",
+                        "code"
+                    ]
+                },
+
+                startup: {
+                    ...(previousConfig.startup || {}),
+                    typeset: false
+                }
+            };
+        }
+
+        // 3. Memuat MathJax.
+        await loadScript(
+            "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js",
+            () => Boolean(
+                window.MathJax &&
+                window.MathJax.startup &&
+                window.MathJax.startup.document
+            )
+        );
+
+        // 4. Memastikan MathJax benar-benar selesai melakukan startup.
+        if (
+            !window.MathJax ||
+            !window.MathJax.startup ||
+            !window.MathJax.typesetPromise
+        ) {
+            throw new Error(
+                "MathJax tidak berhasil diinisialisasi."
+            );
+        }
+
+        try {
+            await window.MathJax.startup.promise;
+        } catch (error) {
+            console.error("MathJax startup gagal:", error);
+
+            throw new Error(
+                "MathJax gagal disiapkan untuk menampilkan rumus."
+            );
+        }
+
+        console.log("DOMPurify dan MathJax berhasil dimuat.");
+    }
+
+    // =====================================
+    // MEMPROSES RUMUS MATEMATIKA
+    // =====================================
+
+    async function renderMath(content) {
+        if (!content) return;
+
+        if (
+            !window.MathJax ||
+            typeof window.MathJax.typesetPromise !== "function"
+        ) {
+            console.error("MathJax belum siap digunakan.");
+            return;
+        }
+
+        try {
+            // Membersihkan catatan pemrosesan sebelumnya
+            // jika elemen pernah diproses oleh MathJax.
+            if (typeof window.MathJax.typesetClear === "function") {
+                window.MathJax.typesetClear([content]);
+            }
+
+            // Menunggu MathJax memproses seluruh rumus
+            // di dalam elemen materi.
+            await window.MathJax.typesetPromise([content]);
+
+        } catch (error) {
+            console.error(
+                "Rumus matematika gagal dirender:",
+                error
+            );
         }
     }
 
@@ -214,7 +340,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         const heading = createElement("div", "section-heading");
 
         if (eyebrow) {
-            heading.appendChild(createElement("p", "eyebrow", eyebrow));
+            heading.appendChild(
+                createElement("p", "eyebrow", eyebrow)
+            );
         }
 
         heading.appendChild(createElement("h2", "", title));
@@ -278,7 +406,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         if (error) {
             console.error(error);
-            throw new Error("Data jenjang gagal dimuat dari Supabase.");
+            throw new Error(
+                "Data jenjang gagal dimuat dari Supabase."
+            );
         }
 
         if (!data) {
@@ -765,12 +895,14 @@ document.addEventListener("DOMContentLoaded", async function () {
         const content = createElement("div", "material-content");
 
         if (material.content) {
-            // HTML dari editor admin disaring terlebih dahulu
-            // sebelum dimasukkan ke halaman murid.
+            // HTML dari editor Halaman Admin disaring terlebih dahulu
+            // sebelum ditampilkan pada Halaman Utama.
             content.innerHTML = window.DOMPurify.sanitize(
                 material.content,
                 {
-                    USE_PROFILES: { html: true },
+                    USE_PROFILES: {
+                        html: true
+                    },
                     ADD_ATTR: [
                         "target",
                         "rel",
@@ -785,18 +917,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         wrapper.appendChild(content);
         materialDetailSection.appendChild(wrapper);
 
-        // Render rumus LaTeX setelah konten masuk ke halaman.
-        if (window.MathJax && window.MathJax.typesetPromise) {
-            try {
-                if (window.MathJax.typesetClear) {
-                    window.MathJax.typesetClear([content]);
-                }
-
-                await window.MathJax.typesetPromise([content]);
-            } catch (error) {
-                console.error("Rumus matematika gagal dirender:", error);
-            }
-        }
+        // Memastikan MathJax selesai memproses rumus
+        // setelah konten materi masuk ke Halaman Utama.
+        await renderMath(content);
     }
 
     // =====================================
@@ -1004,9 +1127,14 @@ document.addEventListener("DOMContentLoaded", async function () {
             addMaterialStyles();
             createAdditionalSections();
 
-            showMessage(domainList, "Memeriksa jenjang pembelajaran...");
+            showMessage(
+                domainList,
+                "Memeriksa jenjang pembelajaran..."
+            );
 
+            // Pustaka harus siap sebelum materi ditampilkan.
             await loadContentLibraries();
+
             await loadEducationLevel();
             await loadDomains();
 
