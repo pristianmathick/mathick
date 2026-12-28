@@ -1,4 +1,4 @@
-```css
+
 /* =========================================
    MATHICK - MAIN STYLESHEET
    Every Tick Counts in Math
@@ -309,27 +309,26 @@ a {
     flex-direction: column;
     align-items: flex-start;
 
+    min-width: 0;
     min-height: 190px;
     padding: 25px 24px;
 
-    background: var(--white);
-    border: 1.5px solid var(--feature-color);
+    background-color: var(--white);
+    border: 2px solid var(--feature-color);
     border-radius: var(--radius);
 
     box-shadow: 0 5px 18px rgba(7, 52, 119, 0.05);
 
+    text-decoration: none;
+    color: inherit;
+
     transition:
         transform 0.25s ease,
         box-shadow 0.25s ease,
-        background 0.25s ease;
+        background-color 0.25s ease;
 }
 
-/* Pola warna:
-   Kiri  = Biru
-   Tengah = Oranye
-   Kanan = Hijau
-   Pola diulang pada baris berikutnya.
-*/
+/* Warna bingkai setiap kartu */
 
 .feature-card:nth-child(3n + 1) {
     --feature-color: var(--blue);
@@ -352,7 +351,6 @@ a {
     display: block;
     width: 30px;
     height: 30px;
-
     margin-bottom: 17px;
 
     color: var(--feature-color);
@@ -368,7 +366,6 @@ a {
     font-size: 17px;
     font-weight: 700;
     line-height: 1.5;
-
     margin-bottom: 8px;
 }
 
@@ -380,10 +377,11 @@ a {
     line-height: 1.7;
 }
 
-/* Efek saat diarahkan */
+/* Efek hover */
 
 .feature-card:hover {
-    background: var(--feature-light);
+    background-color: var(--feature-light);
+    border: 2px solid var(--feature-color);
     transform: translateY(-5px);
     box-shadow: var(--shadow);
 }
@@ -392,7 +390,7 @@ a {
     transform: scale(1.08);
 }
 
-/* Efek fokus untuk navigasi keyboard */
+/* Fokus keyboard */
 
 .feature-card:focus-visible {
     outline: 3px solid var(--feature-color);
@@ -605,4 +603,3 @@ a {
     }
 
 }
-```
