@@ -1,48 +1,226 @@
 
 /* =========================================
-   12. PENYESUAIAN HALAMAN UTAMA MATHICK
-   Memperbaiki ukuran dan tata letak elemen
+   MATHICK - MAIN STYLESHEET
+   Every Tick Counts in Math
 ========================================= */
 
 
 /* =========================================
-   HERO - LOGO DAN SLOGAN
+   1. WARNA DAN PENGATURAN DASAR
 ========================================= */
 
-.hero-logo {
+:root {
+    --blue: #073477;
+    --blue-dark: #05285C;
+    --blue-light: #EAF1FA;
+
+    --orange: #C95A00;
+    --orange-light: #FFF0E4;
+
+    --green: #08752B;
+    --green-light: #E8F5EC;
+
+    --white: #FFFFFF;
+    --background: #F4F7FB;
+
+    --text: #26364A;
+    --muted: #68778B;
+    --border: #E3E9F1;
+
+    --shadow: 0 6px 20px rgba(7, 52, 119, 0.07);
+    --radius: 14px;
+}
+
+
+/* =========================================
+   2. RESET DAN PENGATURAN UMUM
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   3. HEADER DAN NAVIGASI
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-header .container {
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo img {
     display: block;
-    width: 440px;
-    max-width: 80%;
+    width: 155px;
     height: auto;
-    margin: 0 auto 20px;
     object-fit: contain;
 }
 
-.hero h1 {
-    color: var(--blue);
-    font-size: clamp(25px, 3vw, 36px);
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: 1px;
-    margin-bottom: 18px;
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.hero > .container > p,
-.hero .container > p {
-    max-width: 650px;
-    margin: 0 auto 28px;
+.main-nav a {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: var(--orange);
+}
+
+.admin-link {
+    flex-shrink: 0;
+
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    padding: 8px 17px;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.admin-link:hover {
+    color: var(--white);
+    background: var(--blue);
+}
+
+
+/* =========================================
+   4. HERO / HALAMAN PEMBUKA
+========================================= */
+
+.hero {
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(8, 117, 43, 0.07),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #F4F7FB 0%,
+            #FFFFFF 65%,
+            #FFF5EC 100%
+        );
+
+    padding: 65px 0 75px;
+    text-align: center;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Logo utama */
+
+.hero-logo {
+    display: block;
+
+    width: 420px;
+    max-width: 75%;
+    height: auto;
+
+    margin: 0 auto 18px;
+    object-fit: contain;
+}
+
+/* Slogan */
+
+.hero h1 {
+    color: var(--blue);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.4;
+
+    margin-bottom: 16px;
+}
+
+/* Deskripsi */
+
+.hero-content p {
+    max-width: 620px;
+    margin: 0 auto 26px;
+
     color: var(--muted);
     font-size: 16px;
     line-height: 1.8;
 }
 
+/* Tombol */
+
 .hero .btn-primary {
     display: inline-block;
+
     background: var(--blue);
     color: var(--white);
-    padding: 12px 28px;
-    border-radius: 9px;
+
+    padding: 11px 27px;
+    border-radius: 8px;
+
+    font-size: 14px;
     font-weight: 700;
+
     transition: 0.2s ease;
 }
 
@@ -53,18 +231,26 @@
 
 
 /* =========================================
-   JUDUL SETIAP BAGIAN
+   5. BAGIAN UMUM
 ========================================= */
 
+.section {
+    padding: 70px 0;
+}
+
+.section-light {
+    background: var(--background);
+}
+
 .section-heading {
-    text-align: center;
     max-width: 720px;
-    margin: 0 auto 38px;
+    margin: 0 auto 36px;
+    text-align: center;
 }
 
 .section-heading h2 {
     color: var(--blue-dark);
-    font-size: clamp(25px, 3vw, 34px);
+    font-size: clamp(25px, 3vw, 33px);
     line-height: 1.3;
     margin-bottom: 12px;
 }
@@ -77,71 +263,24 @@
 
 
 /* =========================================
-   KARTU JENJANG PENDIDIKAN
+   6. KARTU JENJANG PENDIDIKAN
+   Tanpa ikon
 ========================================= */
 
 .level-grid {
+    display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
 }
 
 .level-card {
-    padding: 25px 17px;
-    min-width: 0;
-}
-
-.level-card h3 {
-    font-size: 19px;
-    line-height: 1.4;
-    margin-bottom: 8px;
-}
-
-.level-card p {
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-
-/* =========================================
-   IKON KARTU JENJANG
-========================================= */
-
-.level-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    margin: 0 auto 15px;
-    color: var(--blue);
-}
-
-.level-icon svg {
-    width: 30px;
-    height: 30px;
-    stroke-width: 1.8;
-}
-
-
-/* =========================================
-   BIDANG MATEMATIKA
-========================================= */
-
-.domain-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 28px;
-}
-
-.domain-card {
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    gap: 12px;
 
-    min-height: 135px;
+    min-width: 0;
+    min-height: 145px;
+
     padding: 22px 16px;
 
     background: var(--white);
@@ -154,95 +293,381 @@
     transition: 0.25s ease;
 }
 
+.level-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+}
+
+.level-card h3 {
+    color: var(--blue);
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.level-card:nth-child(2) h3 {
+    color: var(--orange);
+}
+
+.level-card:nth-child(3) h3 {
+    color: var(--green);
+}
+
+.level-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   7. JELAJAHI MATHICK
+========================================= */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    --feature-color: var(--blue);
+    --feature-light: var(--blue-light);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    min-height: 180px;
+
+    padding: 23px 22px;
+
+    background: var(--white);
+    border: 1.5px solid var(--feature-color);
+    border-radius: var(--radius);
+
+    box-shadow: 0 4px 15px rgba(7, 52, 119, 0.04);
+
+    color: inherit;
+    text-decoration: none;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+/* Warna kartu */
+
+.feature-card:nth-child(3n + 1) {
+    --feature-color: var(--blue);
+    --feature-light: var(--blue-light);
+}
+
+.feature-card:nth-child(3n + 2) {
+    --feature-color: var(--orange);
+    --feature-light: var(--orange-light);
+}
+
+.feature-card:nth-child(3n) {
+    --feature-color: var(--green);
+    --feature-light: var(--green-light);
+}
+
+/* Ikon */
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    margin-bottom: 14px;
+    color: var(--feature-color);
+}
+
+.feature-icon svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+    stroke-width: 1.8;
+}
+
+/* Judul */
+
+.feature-card h3 {
+    color: var(--feature-color);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+/* Deskripsi */
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Hover */
+
+.feature-card:hover {
+    background: var(--feature-light);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.feature-card:focus-visible {
+    outline: 3px solid var(--feature-color);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   8. BIDANG MATEMATIKA
+========================================= */
+
+.domain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.domain-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    min-width: 0;
+    min-height: 135px;
+
+    padding: 20px 15px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    text-align: center;
+    box-shadow: var(--shadow);
+
+    transition: 0.25s ease;
+}
+
+/* Efek hover */
+
 .domain-card:hover {
     transform: translateY(-4px);
     border-color: var(--blue);
     background: var(--blue-light);
 }
 
-.domain-card i,
+/* Ikon */
+
 .domain-card svg {
     display: block;
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
+
     color: var(--blue);
-    stroke-width: 1.7;
+    stroke-width: 1.8;
 }
 
-.domain-card:nth-child(3n + 2) i,
+/* Warna ikon */
+
 .domain-card:nth-child(3n + 2) svg {
     color: var(--orange);
 }
 
-.domain-card:nth-child(3n) i,
 .domain-card:nth-child(3n) svg {
     color: var(--green);
 }
 
+/* Judul bidang */
+
 .domain-card h3 {
     color: var(--blue-dark);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.5;
 }
 
 
 /* =========================================
-   RESPONSIVE TABLET
+   9. FOOTER
+========================================= */
+
+.site-footer {
+    background: var(--blue-dark);
+    color: var(--white);
+    padding: 40px 0 22px;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    text-align: left;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.footer-logo img {
+    display: block;
+    width: 145px;
+    height: auto;
+    object-fit: contain;
+}
+
+.footer-content h3 {
+    color: var(--white);
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.footer-content p {
+    color: #E1EAF6;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer-bottom {
+    margin-top: 28px;
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #B9C9DF;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   10. RESPONSIVE TABLET
 ========================================= */
 
 @media (max-width: 900px) {
 
+    .site-header .container {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 14px 0;
+        gap: 13px 20px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        gap: 12px 18px;
+    }
+
     .hero-logo {
-        width: 400px;
+        width: 370px;
     }
 
     .level-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .domain-grid {
+    .feature-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .domain-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
 }
 
 
 /* =========================================
-   RESPONSIVE HP
+   11. RESPONSIVE HP
 ========================================= */
 
 @media (max-width: 560px) {
 
+    .container {
+        width: 90%;
+    }
+
+    /* Header */
+
+    .site-header .container {
+        gap: 12px;
+    }
+
+    .logo img {
+        width: 145px;
+    }
+
+    .main-nav {
+        gap: 9px 14px;
+    }
+
+    .main-nav a {
+        font-size: 11px;
+    }
+
+    .admin-link {
+        padding: 7px 13px;
+        font-size: 12px;
+    }
+
+    /* Hero */
+
     .hero {
-        padding: 50px 0 65px;
+        padding: 45px 0 55px;
     }
 
     .hero-logo {
-        width: 320px;
+        width: 290px;
         max-width: 85%;
+        margin-bottom: 14px;
     }
 
     .hero h1 {
-        font-size: 22px;
-        letter-spacing: 0.5px;
+        font-size: 21px;
+        letter-spacing: 0.4px;
     }
 
-    .hero .container > p {
+    .hero-content p {
         font-size: 14px;
+    }
+
+    /* Section */
+
+    .section {
+        padding: 52px 0;
     }
 
     .section-heading {
-        margin-bottom: 28px;
+        margin-bottom: 27px;
     }
 
     .section-heading h2 {
-        font-size: 25px;
+        font-size: 24px;
     }
 
     .section-heading p {
-        font-size: 14px;
+        font-size: 13px;
     }
+
+    /* Jenjang */
 
     .level-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -250,26 +675,51 @@
     }
 
     .level-card {
-        padding: 20px 12px;
+        min-height: 125px;
+        padding: 17px 10px;
     }
 
     .level-card h3 {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .level-card p {
-        font-size: 12px;
+        font-size: 11px;
     }
 
-    .level-icon {
-        width: 40px;
-        height: 40px;
+    /* Jelajahi Mathick */
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
-    .level-icon svg {
-        width: 27px;
-        height: 27px;
+    .feature-card {
+        min-height: 165px;
+        padding: 17px 13px;
     }
+
+    .feature-icon {
+        width: 30px;
+        height: 30px;
+        margin-bottom: 11px;
+    }
+
+    .feature-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .feature-card h3 {
+        font-size: 14px;
+    }
+
+    .feature-card p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    /* Bidang Matematika */
 
     .domain-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -277,19 +727,30 @@
     }
 
     .domain-card {
-        min-height: 120px;
-        padding: 17px 10px;
+        min-height: 115px;
+        padding: 15px 9px;
         gap: 9px;
     }
 
-    .domain-card i,
     .domain-card svg {
-        width: 29px;
-        height: 29px;
+        width: 27px;
+        height: 27px;
     }
 
     .domain-card h3 {
-        font-size: 13px;
+        font-size: 12px;
+    }
+
+    /* Footer */
+
+    .footer-content {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .footer-logo img {
+        width: 125px;
     }
 
 }
