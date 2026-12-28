@@ -288,48 +288,61 @@ a {
 
 
 /* =========================================
-   7. KARTU FITUR
+   7. JELAJAHI MATHICK - IKON FITUR
 ========================================= */
 
 .feature-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+    row-gap: 30px;
 }
 
 .feature-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px;
-    box-shadow: var(--shadow);
-    transition: 0.25s ease;
-    border-top: 4px solid var(--blue);
+    display: block;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 5px 0;
+    box-shadow: none;
+    transition: color 0.2s ease;
 }
 
-.feature-card:nth-child(2),
-.feature-card:nth-child(5) {
-    border-top-color: var(--orange);
+/* Ikon garis */
+
+.feature-icon {
+    display: block;
+    width: 23px;
+    height: 23px;
+    margin-bottom: 12px;
+    color: #171717;
+    stroke-width: 2;
+    transition: color 0.2s ease;
 }
 
-.feature-card:nth-child(3),
-.feature-card:nth-child(6) {
-    border-top-color: var(--green);
-}
-
-.feature-card:hover {
-    transform: translateY(-5px);
-}
+/* Judul fitur */
 
 .feature-card h3 {
-    color: var(--blue-dark);
-    font-size: 19px;
-    margin-bottom: 10px;
+    color: #171717;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 8px;
 }
 
+/* Deskripsi fitur */
+
 .feature-card p {
-    color: var(--muted);
+    color: #64748B;
     font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Efek saat diarahkan */
+
+.feature-card:hover .feature-icon,
+.feature-card:hover h3 {
+    color: var(--blue);
 }
 
 
@@ -430,7 +443,8 @@ a {
     }
 
     .feature-grid {
-        grid-template-columns: repeat(2, 1fr);
+        column-gap: 32px;
+        row-gap: 28px;
     }
 
 }
@@ -492,9 +506,14 @@ a {
         padding: 60px 0;
     }
 
-    .level-grid,
-    .feature-grid {
+    .level-grid {
         grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 22px;
+        row-gap: 28px;
     }
 
     .level-card {
@@ -502,7 +521,21 @@ a {
     }
 
     .feature-card {
-        padding: 24px;
+        padding: 5px 0;
+    }
+
+    .feature-icon {
+        width: 22px;
+        height: 22px;
+        margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+        font-size: 14px;
+    }
+
+    .feature-card p {
+        font-size: 13px;
     }
 
     .domain-list {
