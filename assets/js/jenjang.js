@@ -1,3 +1,286 @@
+```javascript
+document.addEventListener("DOMContentLoaded", async function () {
+    const supabase = window.mathickSupabase;
+    const $ = id => document.getElementById(id);
+
+    const domainSection = $("domainSection");
+    const topicSection = $("topicSection");
+    const domainList = $("domainList");
+    const topicList = $("topicList");
+    const navigation = $("navigation");
+    const backButton = $("backButton");
+
+    let educationLevel = null;
+    let currentView = "domain";
+
+    let selectedDomain = null;
+    let selectedTopic = null;
+    let selectedSubtopic = null;
+
+    let materialSection;
+    let subtopicSection;
+    let materialDetailSection;
+
+    // =====================================
+    // MEMUAT PUSTAKA EKSTERNAL
+    // =====================================
+
+    function loadScript(src, globalCheck) {
+        return new Promise(function (resolve, reject) {
+            if (typeof globalCheck === "function" && globalCheck()) {
+                resolve();
+                return;
+            }
+
+            const existing = Array.from(document.scripts)
+                .find(script => script.src === src);
+
+            if (existing) {
+                if (existing.dataset.loaded === "true") {
+                    resolve();
+                    return;
+                }
+
+                if (typeof globalCheck === "function" && globalCheck()) {
+                    existing.dataset.loaded = "true";
+                    resolve();
+                    return;
+                }
+
+                existing.addEventListener("load", function () {
+                    existing.dataset.loaded = "true";
+                    resolve();
+                }, { once: true });
+
+                existing.addEventListener("error", function () {
+                    reject(new Error("Pustaka gagal dimuat: " + src));
+                }, { once: true });
+
+                return;
+            }
+
+            const script = document.createElement("script");
+
+            script.src = src;
+            script.async = true;
+            script.dataset.loading = "true";
+
+            script.onload = function () {
+                script.dataset.loaded = "true";
+                script.dataset.loading = "false";
+                resolve();
+            };
+
+            script.onerror = function () {
+                script.dataset.loading = "false";
+                reject(new Error("Pustaka gagal dimuat: " + src));
+            };
+
+            document.head.appendChild(script);
+        });
+    }
+
+    // =====================================
+    // KONFIGURASI DAN PEMUATAN MATHJAX
+    // =====================================
+
+    async function loadContentLibraries() {
+        await loadScript(
+            "https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js",
+            () => Boolean(window.DOMPurify)
+        );
+
+        if (!window.DOMPurify) {
+            throw new Error("Pustaka pengaman konten tidak tersedia.");
+        }
+
+        if (!window.MathJax || !window.MathJax.startup ||
+            !window.MathJax.startup.document) {
+
+            const previousConfig = window.MathJax || {};
+
+            window.MathJax = {
+                ...previousConfig,
+
+                tex: {
+                    ...(previousConfig.tex || {}),
+                    inlineMath: [["\\(", "\\)"]],
+                    displayMath: [["\\[", "\\]"]],
+                    processEscapes: true
+                },
+
+                options: {
+                    ...(previousConfig.options || {}),
+                    skipHtmlTags: [
+                        "script",
+                        "noscript",
+                        "style",
+                        "textarea",
+                        "pre",
+                        "code"
+                    ]
+                },
+
+                startup: {
+                    ...(previousConfig.startup || {}),
+                    typeset: false
+                }
+            };
+        }
+
+        await loadScript(
+            "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js",
+            () => Boolean(
+                window.MathJax &&
+                window.MathJax.startup &&
+                window.MathJax.startup.document
+            )
+        );
+
+        if (
+            !window.MathJax ||
+            !window.MathJax.startup ||
+            !window.MathJax.typesetPromise
+        ) {
+            throw new Error("MathJax tidak berhasil diinisialisasi.");
+        }
+
+        try {
+            await window.MathJax.startup.promise;
+        } catch (error) {
+            console.error("MathJax startup gagal:", error);
+            throw new Error("MathJax gagal disiapkan untuk menampilkan rumus.");
+        }
+
+        console.log("DOMPurify dan MathJax berhasil dimuat.");
+    }
+
+    // =====================================
+    // MEMPROSES RUMUS MATEMATIKA
+    // =====================================
+
+    async function renderMath(content) {
+        if (!content) return;
+
+        if (
+            !window.MathJax ||
+            typeof window.MathJax.typesetPromise !== "function"
+        ) {
+            console.error("MathJax belum siap digunakan.");
+            return;
+        }
+
+        try {
+            if (typeof window.MathJax.typesetClear === "function") {
+                window.MathJax.typesetClear([content]);
+            }
+
+            await window.MathJax.typesetPromise([content]);
+        } catch (error) {
+            console.error("Rumus matematika gagal dirender:", error);
+        }
+    }
+
+    // =====================================
+    // MENGENALI JENJANG DARI NAMA HALAMAN
+    // =====================================
+
+    function getCurrentLevelSlug() {
+        const filename = window.location.pathname
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+        const slug = filename.replace(/\.html$/, "");
+        const allowedSlugs = ["sd", "smp", "sma", "umum"];
+
+        return allowedSlugs.includes(slug) ? slug : null;
+    }
+
+    // =====================================
+    // MEMBUAT ELEMEN HTML
+    // =====================================
+
+    function createElement(tag, className, text) {
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined && text !== null) {
+            element.textContent = text;
+        }
+
+        return element;
+    }
+
+    // =====================================
+    // MENAMPILKAN PESAN
+    // =====================================
+
+    function showMessage(container, message, isError = false) {
+        const element = createElement(
+            "div",
+            isError ? "status-message error" : "status-message",
+            message
+        );
+
+        container.replaceChildren(element);
+    }
+
+    // =====================================
+    // MEMBUAT KARTU YANG DAPAT DIKLIK
+    // =====================================
+
+    function createClickableCard(
+        className,
+        titleText,
+        descriptionText,
+        actionText,
+        callback
+    ) {
+        const article = createElement("article", className);
+
+        article.tabIndex = 0;
+        article.setAttribute("role", "button");
+
+        const title = createElement("h3", "", titleText);
+
+        const description = createElement(
+            "p",
+            "",
+            descriptionText || "Pelajari materi ini secara bertahap."
+        );
+
+        const action = createElement("span", "card-arrow", actionText);
+
+        article.append(title, description, action);
+
+        article.addEventListener("click", callback);
+
+        article.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                callback();
+            }
+        });
+
+        return article;
+    }
+
+    // =====================================
+    // MENYIAPKAN BAGIAN HALAMAN TAMBAHAN
+    // =====================================
+
+    function createAdditionalSections() {
+        const container = topicSection.parentElement;
+
+        subtopicSection = createElement("section");
+        subtopicSection.hidden = true;
+        subtopicSection.id = "subtopicSection";
+
+        materialSection = createElement("section");
         materialSection.hidden = true;
         materialSection.id = "materialSection";
 
@@ -112,13 +395,11 @@
 
         if (error) {
             console.error(error);
-
             showMessage(
                 domainList,
                 "Bidang matematika gagal dimuat. Silakan coba kembali.",
                 true
             );
-
             return;
         }
 
@@ -133,10 +414,7 @@
         domainList.replaceChildren();
 
         if (domains.length === 0) {
-            showMessage(
-                domainList,
-                "Belum ada bidang matematika yang tersedia."
-            );
+            showMessage(domainList, "Belum ada bidang matematika yang tersedia.");
             return;
         }
 
@@ -176,13 +454,11 @@
 
         if (relationError) {
             console.error(relationError);
-
             showMessage(
                 topicList,
                 "Data topik berdasarkan jenjang gagal dimuat. Silakan coba kembali.",
                 true
             );
-
             return;
         }
 
@@ -200,7 +476,6 @@
                 "Belum ada topik pembelajaran yang ditetapkan untuk jenjang " +
                 educationLevel.name + "."
             );
-
             return;
         }
 
@@ -214,13 +489,11 @@
 
         if (error) {
             console.error(error);
-
             showMessage(
                 topicList,
                 "Topik gagal dimuat. Silakan coba kembali.",
                 true
             );
-
             return;
         }
 
@@ -242,7 +515,6 @@
                 " pada jenjang " +
                 educationLevel.name + "."
             );
-
             return;
         }
 
@@ -292,13 +564,11 @@
 
         if (error) {
             console.error(error);
-
             showMessage(
                 subtopicList,
                 "Subtopik gagal dimuat. Silakan coba kembali.",
                 true
             );
-
             return;
         }
 
@@ -331,344 +601,9 @@
 
             container.appendChild(card);
         });
-    }        materialSection.hidden = true;
-        materialSection.id = "materialSection";
-
-        materialDetailSection = createElement("section");
-        materialDetailSection.hidden = true;
-        materialDetailSection.id = "materialDetailSection";
-
-        container.append(
-            subtopicSection,
-            materialSection,
-            materialDetailSection
-        );
     }
 
     // =====================================
-    // MENAMBAHKAN JUDUL BAGIAN
-    // =====================================
-
-    function createSectionHeading(section, eyebrow, title, description) {
-        const heading = createElement("div", "section-heading");
-
-        if (eyebrow) {
-            heading.appendChild(
-                createElement("p", "eyebrow", eyebrow)
-            );
-        }
-
-        heading.appendChild(createElement("h2", "", title));
-        heading.appendChild(createElement("p", "", description));
-
-        section.replaceChildren(heading);
-
-        return heading;
-    }
-
-    // =====================================
-    // MENGATUR TAMPILAN DAN TOMBOL KEMBALI
-    // =====================================
-
-    function showView(view) {
-        currentView = view;
-
-        domainSection.hidden = view !== "domain";
-        topicSection.hidden = view !== "topic";
-        subtopicSection.hidden = view !== "subtopic";
-        materialSection.hidden = view !== "material";
-        materialDetailSection.hidden = view !== "detail";
-
-        navigation.hidden = view === "domain";
-
-        const backLabels = {
-            topic: "← Kembali ke Bidang Matematika",
-            subtopic: "← Kembali ke Topik",
-            material: "← Kembali ke Subtopik",
-            detail: "← Kembali ke Materi"
-        };
-
-        if (backLabels[view]) {
-            backButton.textContent = backLabels[view];
-        }
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    }
-
-    // =====================================
-    // MEMUAT DATA JENJANG
-    // =====================================
-
-    async function loadEducationLevel() {
-        const slug = getCurrentLevelSlug();
-
-        if (!slug) {
-            throw new Error(
-                "Halaman jenjang tidak dikenali. Pastikan nama file adalah sd.html, smp.html, sma.html, atau umum.html."
-            );
-        }
-
-        const { data, error } = await supabase
-            .from("education_levels")
-            .select("id, name, slug")
-            .eq("slug", slug)
-            .maybeSingle();
-
-        if (error) {
-            console.error(error);
-            throw new Error(
-                "Data jenjang gagal dimuat dari Supabase."
-            );
-        }
-
-        if (!data) {
-            throw new Error(
-                "Data jenjang " + slug.toUpperCase() +
-                " belum ditemukan di Supabase."
-            );
-        }
-
-        educationLevel = data;
-    }
-
-    // =====================================
-    // MEMUAT BIDANG MATEMATIKA
-    // =====================================
-
-    async function loadDomains() {
-        showMessage(domainList, "Memuat bidang matematika...");
-
-        const { data, error } = await supabase
-            .from("domains")
-            .select("id, name, slug, description, sort_order")
-            .order("sort_order", { ascending: true })
-            .order("name", { ascending: true });
-
-        if (error) {
-            console.error(error);
-
-            showMessage(
-                domainList,
-                "Bidang matematika gagal dimuat. Silakan coba kembali.",
-                true
-            );
-
-            return;
-        }
-
-        renderDomains(data || []);
-    }
-
-    // =====================================
-    // MENAMPILKAN BIDANG MATEMATIKA
-    // =====================================
-
-    function renderDomains(domains) {
-        domainList.replaceChildren();
-
-        if (domains.length === 0) {
-            showMessage(
-                domainList,
-                "Belum ada bidang matematika yang tersedia."
-            );
-            return;
-        }
-
-        domains.forEach(function (domain) {
-            const card = createClickableCard(
-                "domain-card",
-                domain.name,
-                domain.description || "Jelajahi topik dalam bidang ini.",
-                "Lihat Topik →",
-                function () {
-                    selectedDomain = domain;
-                    loadTopics(domain);
-                }
-            );
-
-            domainList.appendChild(card);
-        });
-    }
-
-    // =====================================
-    // MEMUAT TOPIK BERDASARKAN BIDANG DAN JENJANG
-    // =====================================
-
-    async function loadTopics(domain) {
-        selectedDomain = domain;
-
-        showView("topic");
-        $("selectedDomainName").textContent = domain.name;
-
-        showMessage(topicList, "Memuat topik pembelajaran...");
-
-        const { data: topicRelations, error: relationError } =
-            await supabase
-                .from("topic_levels")
-                .select("topic_id")
-                .eq("education_level_id", educationLevel.id);
-
-        if (relationError) {
-            console.error(relationError);
-
-            showMessage(
-                topicList,
-                "Data topik berdasarkan jenjang gagal dimuat. Silakan coba kembali.",
-                true
-            );
-
-            return;
-        }
-
-        const topicIds = [
-            ...new Set(
-                (topicRelations || [])
-                    .map(item => item.topic_id)
-                    .filter(Boolean)
-            )
-        ];
-
-        if (topicIds.length === 0) {
-            showMessage(
-                topicList,
-                "Belum ada topik pembelajaran yang ditetapkan untuk jenjang " +
-                educationLevel.name + "."
-            );
-
-            return;
-        }
-
-        const { data, error } = await supabase
-            .from("topics")
-            .select("id, domain_id, name, slug, description, sort_order")
-            .eq("domain_id", domain.id)
-            .in("id", topicIds)
-            .order("sort_order", { ascending: true })
-            .order("name", { ascending: true });
-
-        if (error) {
-            console.error(error);
-
-            showMessage(
-                topicList,
-                "Topik gagal dimuat. Silakan coba kembali.",
-                true
-            );
-
-            return;
-        }
-
-        renderTopics(data || []);
-    }
-
-    // =====================================
-    // MENAMPILKAN TOPIK
-    // =====================================
-
-    function renderTopics(topics) {
-        topicList.replaceChildren();
-
-        if (topics.length === 0) {
-            showMessage(
-                topicList,
-                "Belum ada topik untuk bidang " +
-                selectedDomain.name +
-                " pada jenjang " +
-                educationLevel.name + "."
-            );
-
-            return;
-        }
-
-        topics.forEach(function (topic) {
-            const card = createClickableCard(
-                "topic-card",
-                topic.name,
-                topic.description || "Pelajari topik ini secara bertahap.",
-                "Lihat Subtopik →",
-                function () {
-                    selectedTopic = topic;
-                    loadSubtopics(topic);
-                }
-            );
-
-            topicList.appendChild(card);
-        });
-    }
-
-    // =====================================
-    // MEMUAT SUBTOPIK BERDASARKAN TOPIK
-    // =====================================
-
-    async function loadSubtopics(topic) {
-        selectedTopic = topic;
-
-        showView("subtopic");
-
-        createSectionHeading(
-            subtopicSection,
-            "TOPIK PEMBELAJARAN",
-            topic.name,
-            "Pilih subtopik yang ingin dipelajari."
-        );
-
-        const subtopicList = createElement("div", "topic-list");
-        subtopicSection.appendChild(subtopicList);
-
-        showMessage(subtopicList, "Memuat subtopik...");
-
-        const { data, error } = await supabase
-            .from("subtopics")
-            .select("id, topic_id, name, slug, description, sort_order")
-            .eq("topic_id", topic.id)
-            .order("sort_order", { ascending: true })
-            .order("name", { ascending: true });
-
-        if (error) {
-            console.error(error);
-
-            showMessage(
-                subtopicList,
-                "Subtopik gagal dimuat. Silakan coba kembali.",
-                true
-            );
-
-            return;
-        }
-
-        renderSubtopics(data || [], subtopicList);
-    }
-
-    // =====================================
-    // MENAMPILKAN SUBTOPIK
-    // =====================================
-
-    function renderSubtopics(subtopics, container) {
-        container.replaceChildren();
-
-        if (subtopics.length === 0) {
-            showMessage(container, "Belum ada subtopik untuk topik ini.");
-            return;
-        }
-
-        subtopics.forEach(function (subtopic) {
-            const card = createClickableCard(
-                "subtopic-card",
-                subtopic.name,
-                subtopic.description || "Pelajari materi dalam subtopik ini.",
-                "Lihat Materi →",
-                function () {
-                    selectedSubtopic = subtopic;
-                    loadMaterials(subtopic);
-                }
-            );
-
-            container.appendChild(card);
-        });
-    }    // =====================================
     // MENDAPATKAN ALAMAT GAMBAR
     // =====================================
 
@@ -739,13 +674,11 @@
 
         if (relationError) {
             console.error(relationError);
-
             showMessage(
                 materialList,
                 "Hubungan materi dengan subtopik gagal dimuat.",
                 true
             );
-
             return;
         }
 
@@ -762,7 +695,6 @@
                 materialList,
                 "Belum ada materi pembelajaran pada subtopik ini."
             );
-
             return;
         }
 
@@ -774,13 +706,11 @@
 
         if (levelError) {
             console.error(levelError);
-
             showMessage(
                 materialList,
                 "Data jenjang materi gagal dimuat.",
                 true
             );
-
             return;
         }
 
@@ -798,7 +728,6 @@
                 "Belum ada materi yang tersedia untuk jenjang " +
                 educationLevel.name + "."
             );
-
             return;
         }
 
@@ -813,13 +742,11 @@
 
         if (materialError) {
             console.error(materialError);
-
             showMessage(
                 materialList,
                 "Materi pembelajaran gagal dimuat.",
                 true
             );
-
             return;
         }
 
@@ -838,7 +765,6 @@
                 container,
                 "Belum ada materi yang dipublikasikan untuk subtopik ini."
             );
-
             return;
         }
 
@@ -882,19 +808,14 @@
             createElement("p", "eyebrow", "MATERI PEMBELAJARAN")
         );
 
-        heading.appendChild(
-            createElement("h2", "", material.title)
-        );
+        heading.appendChild(createElement("h2", "", material.title));
 
         if (material.summary) {
-            heading.appendChild(
-                createElement("p", "", material.summary)
-            );
+            heading.appendChild(createElement("p", "", material.summary));
         }
 
         wrapper.appendChild(heading);
 
-        // Tombol untuk mencetak atau menyimpan materi sebagai PDF.
         const downloadButton = createElement(
             "button",
             "material-download-button",
@@ -902,14 +823,12 @@
         );
 
         downloadButton.type = "button";
-
         downloadButton.setAttribute(
             "aria-label",
             "Unduh materi " + material.title + " sebagai PDF"
         );
 
         downloadButton.addEventListener("click", function () {
-            // Dialog cetak browser menyediakan pilihan Save as PDF.
             window.print();
         });
 
@@ -927,8 +846,6 @@
         const content = createElement("div", "material-content");
 
         if (material.content) {
-            // HTML dari editor Halaman Admin disaring terlebih dahulu
-            // sebelum ditampilkan pada Halaman Utama.
             content.innerHTML = window.DOMPurify.sanitize(
                 material.content,
                 {
@@ -949,8 +866,6 @@
         wrapper.appendChild(content);
         materialDetailSection.appendChild(wrapper);
 
-        // Memastikan MathJax selesai memproses rumus
-        // setelah konten materi masuk ke Halaman Utama.
         await renderMath(content);
     }
 
@@ -972,7 +887,9 @@
 
     // =====================================
     // TAMBAHAN TAMPILAN UNTUK MATERI
-    // =====================================    function addMaterialStyles() {
+    // =====================================
+
+    function addMaterialStyles() {
         const style = document.createElement("style");
 
         style.textContent = `
@@ -1165,7 +1082,6 @@
                 }
             }
 
-            /* Pengaturan khusus saat materi disimpan sebagai PDF. */
             @media print {
                 @page {
                     size: A4;
@@ -1252,7 +1168,6 @@
                 "Koneksi ke Supabase belum tersedia. Periksa konfigurasi Mathick.",
                 true
             );
-
             return;
         }
 
@@ -1265,9 +1180,7 @@
                 "Memeriksa jenjang pembelajaran..."
             );
 
-            // Pustaka harus siap sebelum materi ditampilkan.
             await loadContentLibraries();
-
             await loadEducationLevel();
             await loadDomains();
 
