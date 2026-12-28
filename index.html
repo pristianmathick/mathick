@@ -1,17 +1,141 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mathick — Every Tick Counts in Math</title>
+    <title>Tentang Mathick — Every Tick Counts in Math</title>
 
-    <meta name="description" content="Mathick adalah portal pembelajaran matematika yang menyediakan materi, lembar kerja, bank soal, kuis, permainan, video pembelajaran, pembahasan, kamus matematika, dan galeri.">
+    <meta name="description" content="Informasi tentang Mathick, tujuan pengembangan, makna slogan, dan fitur pembelajaran matematika.">
 
     <meta name="theme-color" content="#073477">
 
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" href="/favicon.png?v=4">
     <link rel="stylesheet" href="assets/css/style.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .about-hero {
+            background: linear-gradient(135deg, #073477, #05285C);
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .about-hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .about-hero p {
+            max-width: 720px;
+            margin: auto;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 24px;
+        }
+
+        .about-section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .about-section h2 {
+            color: #073477;
+            margin-bottom: 15px;
+            font-size: 23px;
+        }
+
+        .about-section p {
+            color: #44546A;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .about-slogan {
+            text-align: center;
+            background: #EAF1FA;
+            border-left: 5px solid #C95A00;
+        }
+
+        .about-slogan .slogan {
+            color: #C95A00;
+            font-size: 25px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .about-feature {
+            background: #F4F7FB;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .about-feature h3 {
+            color: #073477;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .about-feature p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .about-back {
+            display: inline-block;
+            margin-top: 10px;
+            background: #073477;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .about-back:hover {
+            background: #05285C;
+        }
+
+        @media (max-width: 600px) {
+            .about-hero h1 {
+                font-size: 29px;
+            }
+
+            .about-hero p {
+                font-size: 15px;
+            }
+
+            .about-section {
+                padding: 22px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-slogan .slogan {
+                font-size: 21px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -26,9 +150,10 @@
 
             <nav class="main-nav" aria-label="Navigasi utama">
                 <a href="index.html">Beranda</a>
-                <a href="#jenjang">Jenjang</a>
-                <a href="#fitur">Jelajahi Mathick</a>
-                <a href="#bidang">Bidang Matematika</a>
+                <a href="index.html#jenjang">Jenjang</a>
+                <a href="index.html#fitur">Jelajahi Mathick</a>
+                <a href="index.html#bidang">Bidang Matematika</a>
+                <a href="tentang.html" class="active">Tentang Mathick</a>
             </nav>
 
             <a href="admin/login.html" class="admin-link">
@@ -39,329 +164,150 @@
     </header>
 
 
-    <!-- KONTEN UTAMA -->
-    <main>
+    <!-- HERO -->
+    <section class="about-hero">
+        <h1>Tentang Mathick</h1>
 
-        <!-- HERO / HALAMAN PEMBUKA -->
-        <section class="hero">
-            <div class="container">
+        <p>
+            Mengenal lebih dekat Mathick, sebuah ruang belajar
+            matematika yang dirancang untuk membantu setiap orang
+            memahami matematika melalui langkah-langkah kecil yang bermakna.
+        </p>
+    </section>
 
-                <div class="hero-brand">
-                    <img
-                        src="assets/images/logo-mathick.png"
-                        alt="Logo Mathick"
-                    >
-                </div>
 
-                <p class="hero-tagline">
-                    Every Tick Counts in Math
-                </p>
+    <!-- KONTEN -->
+    <main class="about-container">
 
-                <p class="hero-description">
-                    Mathick merupakan portal pembelajaran matematika
-                    yang menyediakan materi, lembar kerja, bank soal,
-                    kuis interaktif, permainan matematika, dan video
-                    pembelajaran untuk mendukung proses belajar yang
-                    lebih menarik dan bermakna.
-                </p>
+        <section class="about-section">
+            <h2>Apa Itu Mathick?</h2>
 
-                <a href="#jenjang" class="button-primary">
-                    Jelajahi Materi
-                </a>
+            <p>
+                Mathick merupakan portal pembelajaran matematika
+                yang menyediakan berbagai sumber belajar dalam satu tempat.
+                Melalui Mathick, pengunjung dapat menjelajahi materi
+                pembelajaran, lembar kerja, bank soal, pembahasan,
+                video pembelajaran, kuis interaktif, permainan matematika,
+                galeri, dan kamus matematika.
+            </p>
 
-            </div>
+            <p>
+                Mathick dikembangkan sebagai ruang belajar yang dapat
+                diakses dengan mudah oleh siapa saja, sehingga kegiatan
+                belajar matematika dapat dilakukan secara lebih fleksibel.
+            </p>
         </section>
 
 
-        <!-- JENJANG PENDIDIKAN -->
-        <section class="section" id="jenjang">
-            <div class="container">
+        <section class="about-section about-slogan">
+            <h2>Makna Slogan Mathick</h2>
 
-                <p class="eyebrow">MULAI BELAJAR</p>
+            <p class="slogan">
+                Every Tick Counts in Math
+            </p>
 
-                <h2>Jelajahi Berdasarkan Jenjang</h2>
-
-                <p class="section-description">
-                    Pilih jenjang pendidikan untuk menemukan
-                    materi matematika yang sesuai.
-                </p>
-
-                <div class="level-grid">
-
-                    <a href="sd.html" class="level-card">
-                        <h3>SD</h3>
-                        <p>Sekolah Dasar</p>
-                    </a>
-
-                    <a href="smp.html" class="level-card">
-                        <h3>SMP</h3>
-                        <p>Sekolah Menengah Pertama</p>
-                    </a>
-
-                    <a href="sma.html" class="level-card">
-                        <h3>SMA</h3>
-                        <p>Sekolah Menengah Atas</p>
-                    </a>
-
-                    <a href="umum.html" class="level-card">
-                        <h3>Umum</h3>
-                        <p>Matematika untuk Semua</p>
-                    </a>
-
-                </div>
-
-            </div>
+            <p>
+                Setiap langkah kecil dalam belajar matematika memiliki
+                nilai. Setiap usaha untuk memahami konsep, mencoba
+                menyelesaikan soal, dan menemukan cara baru merupakan
+                bagian penting dari proses belajar.
+            </p>
         </section>
 
 
-        <!-- JELAJAHI MATHICK -->
-        <section class="section section-light" id="fitur">
-            <div class="container">
+        <section class="about-section">
+            <h2>Tujuan Mathick</h2>
 
-                <p class="eyebrow">JELAJAHI MATHICK</p>
+            <p>
+                Mathick bertujuan mendukung pembelajaran matematika
+                dengan menyediakan sumber belajar yang terorganisasi,
+                mudah dijelajahi, dan dapat dimanfaatkan sesuai kebutuhan.
+            </p>
 
-                <h2>Ruang Belajar Matematika</h2>
-
-                <p class="section-description">
-                    Beragam sumber belajar untuk mendukung
-                    pengalaman belajar matematika.
-                </p>
-
-                <div class="feature-grid">
-
-                    <!-- 01. MATERI PEMBELAJARAN -->
-                    <a
-                        href="jelajahi.html?menu=materi"
-                        class="feature-card"
-                        aria-label="Jelajahi Materi Pembelajaran"
-                    >
-                        <i
-                            data-lucide="book-open"
-                            class="feature-icon"
-                            aria-hidden="true"
-                        ></i>
-
-                        <h3>Materi Pembelajaran</h3>
-
-                        <p>
-                            Pelajari konsep matematika secara bertahap
-                            melalui penjelasan dan contoh.
-                        </p>
-                    </a>
+            <p>
+                Mathick juga diharapkan menjadi sarana untuk memperluas
+                akses terhadap berbagai bahan pembelajaran matematika
+                bagi guru maupun siapa saja yang ingin belajar.
+            </p>
+        </section>
 
 
-                    <!-- 02. LEMBAR KERJA -->
-                    <a
-                        href="jelajahi.html?menu=lembar-kerja"
-                        class="feature-card"
-                        aria-label="Jelajahi Lembar Kerja"
-                    >
-                        <i
-                            data-lucide="notebook-pen"
-                            class="feature-icon"
-                            aria-hidden="true"
-                        ></i>
+        <section class="about-section">
+            <h2>Fitur Mathick</h2>
 
-                        <h3>Lembar Kerja</h3>
+            <p>
+                Berbagai fitur disediakan untuk mendukung pengalaman
+                belajar matematika.
+            </p>
 
-                        <p>
-                            Eksplorasi, latihan, dan penerapan
-                            konsep matematika.
-                        </p>
-                    </a>
+            <div class="about-features">
 
+                <div class="about-feature">
+                    <h3>Materi Pembelajaran</h3>
+                    <p>Berbagai materi matematika yang disusun berdasarkan topik.</p>
+                </div>
 
-                    <!-- 03. BANK SOAL -->
-                    <a
-                        href="jelajahi.html?menu=bank-soal"
-                        class="feature-card"
-                        aria-label="Jelajahi Bank Soal"
-                    >
-                        <i
-                            data-lucide="clipboard-list"
-                            class="feature-icon"
-                            aria-hidden="true"
-                        ></i>
+                <div class="about-feature">
+                    <h3>Lembar Kerja</h3>
+                    <p>Lembar kegiatan untuk membantu proses belajar dan latihan.</p>
+                </div>
 
-                        <h3>Bank Soal</h3>
+                <div class="about-feature">
+                    <h3>Bank Soal dan Pembahasan</h3>
+                    <p>Kumpulan soal beserta pembahasan untuk memperdalam pemahaman.</p>
+                </div>
 
-                        <p>
-                            Kumpulan soal untuk melatih dan
-                            menguji pemahaman matematika.
-                        </p>
-                    </a>
+                <div class="about-feature">
+                    <h3>Video Pembelajaran</h3>
+                    <p>Sumber belajar dalam bentuk video untuk membantu memahami konsep.</p>
+                </div>
 
+                <div class="about-feature">
+                    <h3>Kuis Interaktif</h3>
+                    <p>Aktivitas kuis untuk menguji pemahaman matematika.</p>
+                </div>
 
-                    <!-- 04. PEMBAHASAN -->
-                    <a
-                        href="jelajahi.html?menu=pembahasan"
-                        class="feature-card"
-                        aria-label="Jelajahi Pembahasan"
-                    >
-                        <i
-                            data-lucide="message-square"
-                            class="feature-icon"
-                            aria-hidden="true"
-                        ></i>
+                <div class="about-feature">
+                    <h3>Permainan Matematika</h3>
+                    <p>Aktivitas belajar matematika melalui permainan.</p>
+                </div>
 
-                        <h3>Pembahasan</h3>
+                <div class="about-feature">
+                    <h3>Galeri</h3>
+                    <p>Ruang untuk menampilkan berbagai dokumentasi dan karya.</p>
+                </div>
 
-                        <p>
-                            Pelajari langkah-langkah penyelesaian
-                            soal secara terstruktur.
-                        </p>
-                    </a>
-
-
-                    <!-- 05. VIDEO PEMBELAJARAN -->
-                    <a
-                        href="jelajahi.html?menu=video"
-                        class="feature-card"
-                        aria-label="Jelajahi Video Pembelajaran"
-                    >
-                        <i
-                            data-lucide="video"
-                            class="feature-icon"
-                            aria-hidden="true"
-                        ></i>
-
-                        <h3>Video Pembelajaran</h3>
-
-                        <p>
-                            Pelajari konsep matematika melalui
-                            tayangan video.
-                        </p>
-                    </a>
-
-
-                    <!-- 06. KUIS INTERAKTIF -->
-                    <a
-                        href="jelajahi.html?menu=kuis"
-                        class="feature-card"
-                        aria-label="Jelajahi Kuis Interaktif"
-                    >
-                        <i
-                            data-lucide="brain"
-                            class="feature-icon"
-                            aria-hidden="true"
-                        ></i>
-
-                        <h3>Kuis Interaktif</h3>
-
-                        <p>
-                            Uji pemahaman melalui pertanyaan
-                            dan latihan interaktif.
-                        </p>
-                    </a>
-
-
-                    <!-- 07. PERMAINAN MATEMATIKA -->
-                    <a
-                        href="jelajahi.html?menu=permainan"
-                        class="feature-card"
-                        aria-label="Jelajahi Permainan Matematika"
-                    >
-                        <i
-                            data-lucide="gamepad-2"
-                            class="feature-icon"
-                            aria-hidden="true"
-                        ></i>
-
-                        <h3>Permainan Matematika</h3>
-
-                        <p>
-                            Kenali dan latih konsep matematika
-                            melalui permainan.
-                        </p>
-                    </a>
-
-
-                    <!-- 08. GALERI -->
-                    <a
-                        href="jelajahi.html?menu=galeri"
-                        class="feature-card"
-                        aria-label="Jelajahi Galeri"
-                    >
-                        <i
-                            data-lucide="images"
-                            class="feature-icon"
-                            aria-hidden="true"
-                        ></i>
-
-                        <h3>Galeri</h3>
-
-                        <p>
-                            Lihat kumpulan gambar, ilustrasi,
-                            dan dokumentasi pembelajaran.
-                        </p>
-                    </a>
-
-
-                    <!-- 09. KAMUS MATEMATIKA -->
-                    <a
-                        href="jelajahi.html?menu=kamus"
-                        class="feature-card"
-                        aria-label="Jelajahi Kamus Matematika"
-                    >
-                        <i
-                            data-lucide="book-a"
-                            class="feature-icon"
-                            aria-hidden="true"
-                        ></i>
-
-                        <h3>Kamus Matematika</h3>
-
-                        <p>
-                            Kenali istilah dan pengertian
-                            berbagai konsep matematika.
-                        </p>
-                    </a>
-
-
-                    <!-- 10. TENTANG MATHICK -->
-                    <a
-                        href="jelajahi.html?menu=tentang"
-                        class="feature-card"
-                        aria-label="Tentang Mathick"
-                    >
-                        <i
-                            data-lucide="info"
-                            class="feature-icon"
-                            aria-hidden="true"
-                        ></i>
-
-                        <h3>Tentang Mathick</h3>
-
-                        <p>
-                            Kenali Mathick dan tujuan
-                            pengembangan portal pembelajaran ini.
-                        </p>
-                    </a>
-
+                <div class="about-feature">
+                    <h3>Kamus Matematika</h3>
+                    <p>Penjelasan istilah dan konsep dalam pembelajaran matematika.</p>
                 </div>
 
             </div>
         </section>
 
 
-        <!-- BIDANG MATEMATIKA -->
-        <section class="section" id="bidang">
-            <div class="container">
+        <section class="about-section">
+            <h2>Jenjang Pendidikan</h2>
 
-                <p class="eyebrow">RUANG LINGKUP</p>
+            <p>
+                Materi Mathick dikelompokkan berdasarkan jenjang
+                pendidikan, yaitu Sekolah Dasar (SD), Sekolah Menengah
+                Pertama (SMP), Sekolah Menengah Atas (SMA), dan Umum.
+            </p>
+        </section>
 
-                <h2>Bidang Matematika</h2>
 
-                <div class="domain-list">
-                    <span>Bilangan</span>
-                    <span>Aljabar</span>
-                    <span>Pengukuran</span>
-                    <span>Geometri</span>
-                    <span>Analisis Data dan Peluang</span>
-                    <span>Kalkulus</span>
-                </div>
+        <section class="about-section" style="text-align: center;">
+            <h2>Mulai Jelajahi Mathick</h2>
 
-            </div>
+            <p>
+                Temukan berbagai sumber belajar dan mulailah
+                perjalanan belajar matematika melalui Mathick.
+            </p>
+
+            <a href="index.html" class="about-back">
+                Kembali ke Halaman Utama
+            </a>
         </section>
 
     </main>
@@ -376,7 +322,6 @@
             </a>
 
             <p>Every Tick Counts in Math</p>
-
             <p>Portal Pembelajaran Matematika</p>
 
             <p class="copyright">
@@ -386,14 +331,6 @@
         </div>
     </footer>
 
-
-    <!-- JAVASCRIPT DAN SUPABASE -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="assets/js/supabase.js"></script>
-    <script src="assets/js/app.js"></script>
-
-    <!-- IKON LUCIDE -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         if (window.lucide) {
             lucide.createIcons();
