@@ -1,4 +1,4 @@
-
+```css
 /* =========================================
    MATHICK - MAIN STYLESHEET
    Every Tick Counts in Math
@@ -288,61 +288,115 @@ a {
 
 
 /* =========================================
-   7. JELAJAHI MATHICK - IKON FITUR
+   7. JELAJAHI MATHICK - DELAPAN MENU
 ========================================= */
+
+/* Susunan kartu */
 
 .feature-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 48px;
-    row-gap: 30px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
 }
 
+/* Tampilan dasar kartu */
+
 .feature-card {
-    display: block;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 5px 0;
-    box-shadow: none;
-    transition: color 0.2s ease;
+    --feature-color: var(--blue);
+    --feature-light: var(--blue-light);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-height: 190px;
+    padding: 25px 24px;
+
+    background: var(--white);
+    border: 1.5px solid var(--feature-color);
+    border-radius: var(--radius);
+
+    box-shadow: 0 5px 18px rgba(7, 52, 119, 0.05);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+/* Pola warna:
+   Kiri  = Biru
+   Tengah = Oranye
+   Kanan = Hijau
+   Pola diulang pada baris berikutnya.
+*/
+
+.feature-card:nth-child(3n + 1) {
+    --feature-color: var(--blue);
+    --feature-light: var(--blue-light);
+}
+
+.feature-card:nth-child(3n + 2) {
+    --feature-color: var(--orange);
+    --feature-light: var(--orange-light);
+}
+
+.feature-card:nth-child(3n) {
+    --feature-color: var(--green);
+    --feature-light: var(--green-light);
 }
 
 /* Ikon garis */
 
 .feature-icon {
     display: block;
-    width: 23px;
-    height: 23px;
-    margin-bottom: 12px;
-    color: #171717;
-    stroke-width: 2;
-    transition: color 0.2s ease;
+    width: 30px;
+    height: 30px;
+
+    margin-bottom: 17px;
+
+    color: var(--feature-color);
+    stroke-width: 1.8;
+
+    transition: transform 0.25s ease;
 }
 
-/* Judul fitur */
+/* Judul menu */
 
 .feature-card h3 {
-    color: #171717;
-    font-size: 16px;
-    font-weight: 600;
+    color: var(--feature-color);
+    font-size: 17px;
+    font-weight: 700;
     line-height: 1.5;
+
     margin-bottom: 8px;
 }
 
-/* Deskripsi fitur */
+/* Deskripsi menu */
 
 .feature-card p {
-    color: #64748B;
+    color: var(--muted);
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 /* Efek saat diarahkan */
 
-.feature-card:hover .feature-icon,
-.feature-card:hover h3 {
-    color: var(--blue);
+.feature-card:hover {
+    background: var(--feature-light);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.08);
+}
+
+/* Efek fokus untuk navigasi keyboard */
+
+.feature-card:focus-visible {
+    outline: 3px solid var(--feature-color);
+    outline-offset: 4px;
 }
 
 
@@ -443,8 +497,8 @@ a {
     }
 
     .feature-grid {
-        column-gap: 32px;
-        row-gap: 28px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
     }
 
 }
@@ -510,10 +564,11 @@ a {
         grid-template-columns: 1fr;
     }
 
+    /* Kartu menu di HP */
+
     .feature-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 22px;
-        row-gap: 28px;
+        gap: 14px;
     }
 
     .level-card {
@@ -521,13 +576,14 @@ a {
     }
 
     .feature-card {
-        padding: 5px 0;
+        min-height: 180px;
+        padding: 18px 15px;
     }
 
     .feature-icon {
-        width: 22px;
-        height: 22px;
-        margin-bottom: 10px;
+        width: 25px;
+        height: 25px;
+        margin-bottom: 12px;
     }
 
     .feature-card h3 {
@@ -535,7 +591,8 @@ a {
     }
 
     .feature-card p {
-        font-size: 13px;
+        font-size: 12px;
+        line-height: 1.6;
     }
 
     .domain-list {
@@ -548,3 +605,4 @@ a {
     }
 
 }
+```
