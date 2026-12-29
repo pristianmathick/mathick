@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jelajahi Mathick</title>
+    <meta name="description" content="Jelajahi materi pembelajaran dan lembar kerja matematika di Mathick.">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/jelajahi.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo-mathick.png" alt="Mathick">
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Halaman Utama</a>
+            <a href="index.html#jenjang">Jenjang</a>
+            <a href="tentang.html">Tentang Mathick</a>
+        </div>
+
+        <a href="admin/login.html" class="admin-link">Admin</a>
+    </nav>
+</header>
+
+<main class="explore-main">
+
+    <section class="explore-heading">
+        <a href="index.html" class="back-link">← Kembali ke Halaman Utama</a>
+
+        <p class="eyebrow">JELAJAHI MATHICK</p>
+        <h1 id="pageTitle">Jelajahi Materi Pembelajaran</h1>
+        <p id="pageDescription">
+            Temukan materi dan sumber belajar matematika berdasarkan jenjang
+            dan topik yang ingin dipelajari.
+        </p>
+    </section>
+
+    <section class="explore-panel">
+
+        <div class="explore-tabs" role="tablist" aria-label="Jenis konten">
+            <button
+                type="button"
+                class="explore-tab active"
+                id="materiTab"
+                data-menu="materi"
+                role="tab"
+                aria-selected="true"
+            >
+                Materi Pembelajaran
+            </button>
+
+            <button
+                type="button"
+                class="explore-tab"
+                id="worksheetTab"
+                data-menu="lembar-kerja"
+                role="tab"
+                aria-selected="false"
+            >
+                Lembar Kerja
+            </button>
+        </div>
+
+        <div class="filter-area">
+            <div class="filter-heading">
+                <div>
+                    <h2>Temukan Konten</h2>
+                    <p>Gunakan penyaring berikut untuk mempersempit pencarian.</p>
+                </div>
+            </div>
+
+            <div class="filter-grid">
+
+                <div class="filter-field">
+                    <label for="levelFilter">Jenjang Pendidikan</label>
+                    <select id="levelFilter">
+                        <option value="">Semua Jenjang</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="domainFilter">Bidang Matematika</label>
+                    <select id="domainFilter">
+                        <option value="">Semua Bidang</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="topicFilter">Topik</label>
+                    <select id="topicFilter" disabled>
+                        <option value="">Semua Topik</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="subtopicFilter">Subtopik</label>
+                    <select id="subtopicFilter" disabled>
+                        <option value="">Semua Subtopik</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="search-field">
+                <label for="searchInput">Cari berdasarkan judul</label>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Ketik judul yang ingin dicari..."
+                >
+            </div>
+
+            <div class="filter-actions">
+                <button type="button" id="resetFilter" class="reset-button">
+                    Reset Penyaring
+                </button>
+            </div>
+        </div>
+
+        <section class="result-area">
+            <div class="result-heading">
+                <div>
+                    <p class="eyebrow">HASIL PENELUSURAN</p>
+                    <h2 id="resultTitle">Materi Pembelajaran</h2>
+                </div>
+
+                <span id="resultCount" class="result-count">0 konten</span>
+            </div>
+
+            <p id="resultMessage" class="result-message" role="status">
+                Memuat konten...
+            </p>
+
+            <div id="contentList" class="content-grid"></div>
+        </section>
+
+    </section>
+
+    <section id="comingSoon" class="coming-soon" hidden>
+        <h2 id="comingSoonTitle">Konten belum tersedia</h2>
+        <p id="comingSoonDescription">
+            Bagian ini sedang dipersiapkan untuk melengkapi Mathick.
+        </p>
+        <a href="index.html" class="back-home-button">Kembali ke Halaman Utama</a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 Mathick — Every Tick Counts in Math</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/jelajahi.js"></script>
+
+</body>
+</html>
