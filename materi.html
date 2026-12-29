@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Materi Pembelajaran — Mathick</title>
+    <meta name="description" content="Baca materi pembelajaran matematika di Mathick.">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/materi.css">
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: [
+                    'script', 'noscript', 'style',
+                    'textarea', 'pre', 'code'
+                ]
+            }
+        };
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo-mathick.png" alt="Mathick">
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Halaman Utama</a>
+            <a href="index.html#jenjang">Jenjang</a>
+            <a href="tentang.html">Tentang Mathick</a>
+        </div>
+
+        <a href="admin/login.html" class="admin-link">Admin</a>
+    </nav>
+</header>
+
+<main class="material-main">
+
+    <div class="material-navigation">
+        <a href="jelajahi.html?menu=materi" id="backLink">
+            ← Kembali ke Daftar Materi
+        </a>
+    </div>
+
+    <article class="material-container">
+
+        <div id="materialStatus" class="material-status" role="status">
+            Memuat materi...
+        </div>
+
+        <div id="materialContent" hidden>
+
+            <div class="material-header">
+                <div id="materialBreadcrumb" class="material-breadcrumb"></div>
+
+                <p class="material-eyebrow">MATERI PEMBELAJARAN</p>
+
+                <h1 id="materialTitle"></h1>
+
+                <p id="materialSummary" class="material-summary"></p>
+
+                <div class="material-information">
+                    <span id="materialDate"></span>
+                </div>
+            </div>
+
+            <div class="material-divider"></div>
+
+            <div id="materialBody" class="material-body"></div>
+
+            <div class="material-actions">
+                <button type="button" id="printMaterial">
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 Mathick — Every Tick Counts in Math</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/materi.js"></script>
+
+</body>
+</html>
