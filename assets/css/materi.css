@@ -1,0 +1,292 @@
+
+/* =========================================
+   MATHICK - HALAMAN BACA MATERI
+========================================= */
+
+.material-main {
+    width: min(900px, 92%);
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 40px 0 75px;
+}
+
+.material-navigation {
+    margin-bottom: 24px;
+}
+
+.material-navigation a {
+    color: var(--blue, #073477);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.material-navigation a:hover {
+    text-decoration: underline;
+}
+
+.material-container {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 38px;
+    box-shadow: 0 8px 28px rgba(7, 52, 119, 0.05);
+}
+
+.material-status {
+    padding: 25px 10px;
+    color: #64748b;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.material-header {
+    margin-bottom: 25px;
+}
+
+.material-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 25px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.material-breadcrumb span:not(:last-child)::after {
+    content: "/";
+    margin-left: 7px;
+    color: #94a3b8;
+}
+
+.material-eyebrow {
+    color: var(--orange, #C95A00);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.material-header h1 {
+    color: var(--blue, #073477);
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    margin-bottom: 13px;
+}
+
+.material-summary {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.material-information {
+    margin-top: 17px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.material-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 25px 0 30px;
+}
+
+.material-body {
+    color: #263548;
+    font-size: 15px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.material-body h1,
+.material-body h2,
+.material-body h3,
+.material-body h4 {
+    color: var(--blue, #073477);
+    line-height: 1.4;
+    margin: 28px 0 13px;
+}
+
+.material-body h1 {
+    font-size: 26px;
+}
+
+.material-body h2 {
+    font-size: 22px;
+}
+
+.material-body h3 {
+    font-size: 19px;
+}
+
+.material-body h4 {
+    font-size: 16px;
+}
+
+.material-body p {
+    margin: 0 0 16px;
+}
+
+.material-body ul,
+.material-body ol {
+    padding-left: 25px;
+    margin: 12px 0 20px;
+}
+
+.material-body li {
+    margin-bottom: 7px;
+}
+
+.material-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+
+.material-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.material-body th,
+.material-body td {
+    border: 1px solid #dbe3ed;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.material-body th {
+    background: #eef3f9;
+    color: var(--blue, #073477);
+}
+
+.material-body blockquote {
+    margin: 20px 0;
+    padding: 14px 18px;
+    border-left: 4px solid var(--orange, #C95A00);
+    background: #fff8f1;
+    color: #475569;
+}
+
+.material-body pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 15px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 13px;
+}
+
+.material-body a {
+    color: var(--blue, #073477);
+    text-decoration: underline;
+}
+
+.material-body .MathJax {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.material-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 35px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.material-actions button {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 18px;
+    background: var(--blue, #073477);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.material-actions button:hover {
+    background: var(--blue-dark, #05285C);
+}
+
+.site-footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .material-main {
+        padding-top: 25px;
+    }
+
+    .material-container {
+        padding: 22px 18px;
+        border-radius: 11px;
+    }
+
+    .material-body {
+        font-size: 14px;
+    }
+
+    .material-body table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .material-actions {
+        justify-content: stretch;
+    }
+
+    .material-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   CETAK / SIMPAN PDF
+========================================= */
+
+@media print {
+    body {
+        background: #ffffff !important;
+    }
+
+    .site-header,
+    .site-footer,
+    .material-navigation,
+    .material-actions {
+        display: none !important;
+    }
+
+    .material-main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .material-container {
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .material-body {
+        color: #000000;
+    }
+
+    .material-body a {
+        color: #000000;
+        text-decoration: none;
+    }
+}
