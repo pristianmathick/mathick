@@ -169,7 +169,7 @@ img {
 
 .hero-logo {
     display: block;
-    width: 420px;
+    width: 600px;
     max-width: 90%;
     height: auto;
     margin: 0 auto 18px;
@@ -544,7 +544,7 @@ img {
     }
 
     .hero-logo {
-        width: 400px;
+        width: 500px;
     }
 
     .level-grid {
