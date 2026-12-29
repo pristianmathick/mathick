@@ -1,0 +1,348 @@
+
+/* =========================================
+   MATHICK - HALAMAN JELAJAHI
+========================================= */
+
+.explore-main {
+    width: min(1150px, 92%);
+    margin: 0 auto;
+    padding: 45px 0 70px;
+    min-height: 70vh;
+}
+
+.explore-heading {
+    margin-bottom: 30px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--blue, #073477);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 28px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.explore-heading .eyebrow,
+.result-heading .eyebrow {
+    color: var(--orange, #C95A00);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.explore-heading h1 {
+    color: var(--blue, #073477);
+    font-size: clamp(27px, 4vw, 38px);
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.explore-heading > p:last-child {
+    color: #64748b;
+    max-width: 720px;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.explore-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(7, 52, 119, 0.05);
+}
+
+.explore-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.explore-tab {
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #64748b;
+    padding: 18px 25px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.explore-tab:hover {
+    color: var(--blue, #073477);
+    background: #f1f5f9;
+}
+
+.explore-tab.active {
+    color: var(--blue, #073477);
+    border-bottom-color: var(--orange, #C95A00);
+    background: #ffffff;
+}
+
+.filter-area {
+    padding: 28px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.filter-heading {
+    margin-bottom: 20px;
+}
+
+.filter-heading h2 {
+    color: #10243A;
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.filter-heading p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.filter-field label,
+.search-field label {
+    display: block;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.filter-field select,
+.search-field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d8e0e8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #10243A;
+    font: inherit;
+    font-size: 13px;
+}
+
+.filter-field select:focus,
+.search-field input:focus {
+    outline: 2px solid rgba(201, 90, 0, 0.2);
+    border-color: var(--orange, #C95A00);
+}
+
+.filter-field select:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.search-field {
+    margin-top: 18px;
+}
+
+.filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.reset-button {
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 10px 15px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    background: #f1f5f9;
+}
+
+.result-area {
+    padding: 28px;
+}
+
+.result-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.result-heading h2 {
+    color: var(--blue, #073477);
+    font-size: 21px;
+}
+
+.result-count {
+    flex-shrink: 0;
+    color: #64748b;
+    background: #f1f5f9;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.result-message {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.content-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 19px;
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.content-card:hover {
+    border-color: #b7c9df;
+    box-shadow: 0 7px 18px rgba(7, 52, 119, 0.07);
+    transform: translateY(-2px);
+}
+
+.content-card h3 {
+    color: var(--blue, #073477);
+    font-size: 16px;
+    line-height: 1.45;
+    margin-bottom: 9px;
+}
+
+.content-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.content-card .content-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.content-meta span {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #eef3f9;
+    color: #38516f;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.content-card .content-link {
+    align-self: flex-start;
+    margin-top: auto;
+    color: var(--orange, #C95A00);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.content-card .content-link:hover {
+    text-decoration: underline;
+}
+
+.coming-soon {
+    width: min(800px, 92%);
+    margin: 45px auto 80px;
+    padding: 35px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.coming-soon h2 {
+    color: var(--blue, #073477);
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.coming-soon p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.back-home-button {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 7px;
+    background: var(--blue, #073477);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .explore-main {
+        padding-top: 30px;
+    }
+
+    .filter-area,
+    .result-area {
+        padding: 20px;
+    }
+
+    .filter-grid,
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .explore-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .explore-tab {
+        padding: 15px 9px;
+        font-size: 12px;
+    }
+
+    .result-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
