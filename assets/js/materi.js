@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", async function () {
 
     const supabase = window.mathickSupabase;
@@ -13,15 +14,16 @@ document.addEventListener("DOMContentLoaded", async function () {
     const contentBox = $("materialContent");
     const backLink = $("backLink");
 
+    const breadcrumb = $("materialBreadcrumb");
     const titleElement = $("materialTitle");
     const summaryElement = $("materialSummary");
     const dateElement = $("materialDate");
     const bodyElement = $("materialBody");
     const printButton = $("printMaterial");
 
-    // =====================================
-    // PESAN STATUS
-    // =====================================
+    /* =====================================
+       1. PESAN STATUS
+    ===================================== */
 
     function showStatus(message, isError = false) {
 
@@ -35,25 +37,18 @@ document.addEventListener("DOMContentLoaded", async function () {
         contentBox.hidden = true;
     }
 
-    // =====================================
-    // MENAMPILKAN KONTEN
-    // =====================================
-
     function showContent() {
         statusBox.hidden = true;
         contentBox.hidden = false;
     }
 
-    // =====================================
-    // NAVIGASI KEMBALI
-    // =====================================
+    /* =====================================
+       2. NAVIGASI KEMBALI
+    ===================================== */
 
     async function setupBackLink() {
 
-        // Jika halaman sedang menampilkan detail materi
-        // dan memiliki informasi jenjang serta subtopik,
-        // tombol kembali menuju daftar materi subtopik tersebut.
-
+        // Detail materi yang dibuka dari daftar subtopik.
         if (materialId && levelId && subtopicId) {
 
             backLink.href =
@@ -67,9 +62,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
-        // Jika halaman menampilkan daftar materi,
-        // tombol kembali menuju halaman jenjang.
-
+        // Daftar materi atau detail yang memiliki informasi jenjang.
         if (levelId) {
 
             try {
@@ -84,7 +77,15 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                 if (data && data.slug) {
 
-                    backLink.href = data.slug + ".html";
+                    if (materialId) {
+                        backLink.href =
+                            "materi.html?material=" +
+                            encodeURIComponent(materialId) +
+                            "&level=" +
+                            encodeURIComponent(levelId);
+                    } else {
+                        backLink.href = data.slug + ".html";
+                    }
 
                     backLink.textContent =
                         "← Kembali ke Matematika " + data.name;
@@ -109,17 +110,16 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
+        // Materi yang dibuka melalui Jelajahi Mathick.
         backLink.href = "jelajahi.html?menu=materi";
         backLink.textContent = "← Kembali ke Daftar Materi";
     }
 
-    // =====================================
-    // MEMUAT INFORMASI KATEGORI
-    // =====================================
+    /* =====================================
+       3. BREADCRUMB KATEGORI
+    ===================================== */
 
     async function loadBreadcrumb() {
-
-        const breadcrumb = $("materialBreadcrumb");
 
         breadcrumb.replaceChildren();
 
@@ -133,7 +133,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                 .maybeSingle();
 
         if (subtopicError) throw subtopicError;
-
         if (!subtopic) return;
 
         const { data: topic, error: topicError } =
@@ -177,25 +176,24 @@ document.addEventListener("DOMContentLoaded", async function () {
         });
     }
 
-    // =====================================
-    // MENAMPILKAN JUDUL DAN RINGKASAN
-    // =====================================
+    /* =====================================
+       4. JUDUL DAN RINGKASAN
+    ===================================== */
 
     function setPageHeading(title, summary = "") {
 
         titleElement.textContent = title;
 
         summaryElement.textContent = summary;
-
         summaryElement.hidden = !summary;
 
         dateElement.textContent = "";
     }
 
-    // =====================================
-    // MENGAMBIL MATERI BERDASARKAN SUBTOPIK
-    // DAN JENJANG
-    // =====================================
+    /* =====================================
+       5. MENGAMBIL MATERI BERDASARKAN
+          JENJANG DAN SUBTOPIK
+    ===================================== */
 
     async function getMaterialsForSubtopic() {
 
@@ -206,14 +204,14 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
         }
 
-        // 1. Mengambil ID materi yang terhubung
-        // dengan subtopik yang dipilih.
-
-        const { data: subtopicRelations, error: subtopicError } =
-            await supabase
-                .from("material_subtopics")
-                .select("material_id")
-                .eq("subtopic_id", subtopicId);
+        // Mengambil materi yang terhubung dengan subtopik.
+        const {
+            data: subtopicRelations,
+            error: subtopicError
+        } = await supabase
+            .from("material_subtopics")
+            .select("material_id")
+            .eq("subtopic_id", subtopicId);
 
         if (subtopicError) throw subtopicError;
 
@@ -229,15 +227,15 @@ document.addEventListener("DOMContentLoaded", async function () {
             return [];
         }
 
-        // 2. Mengambil ID materi yang terhubung
-        // dengan jenjang yang sedang dipilih.
-
-        const { data: levelRelations, error: levelError } =
-            await supabase
-                .from("material_levels")
-                .select("material_id")
-                .eq("education_level_id", levelId)
-                .in("material_id", subtopicMaterialIds);
+        // Memastikan materi juga terhubung dengan jenjang.
+        const {
+            data: levelRelations,
+            error: levelError
+        } = await supabase
+            .from("material_levels")
+            .select("material_id")
+            .eq("education_level_id", levelId)
+            .in("material_id", subtopicMaterialIds);
 
         if (levelError) throw levelError;
 
@@ -253,26 +251,27 @@ document.addEventListener("DOMContentLoaded", async function () {
             return [];
         }
 
-        // 3. Mengambil materi yang sudah diterbitkan.
-
-        const { data: materials, error: materialError } =
-            await supabase
-                .from("materials")
-                .select(
-                    "id, title, slug, summary, is_published, created_at"
-                )
-                .in("id", allowedMaterialIds)
-                .eq("is_published", true)
-                .order("created_at", { ascending: false });
+        // Hanya mengambil materi yang sudah diterbitkan.
+        const {
+            data: materials,
+            error: materialError
+        } = await supabase
+            .from("materials")
+            .select(
+                "id, title, slug, summary, is_published, created_at"
+            )
+            .in("id", allowedMaterialIds)
+            .eq("is_published", true)
+            .order("created_at", { ascending: false });
 
         if (materialError) throw materialError;
 
         return materials || [];
     }
 
-    // =====================================
-    // MENAMPILKAN DAFTAR MATERI
-    // =====================================
+    /* =====================================
+       6. MENAMPILKAN KARTU MATERI
+    ===================================== */
 
     function renderMaterialList(materials) {
 
@@ -298,9 +297,21 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         materials.forEach(function (material) {
 
-            const card = document.createElement("article");
+            // Seluruh kartu merupakan satu tautan.
+            const card = document.createElement("a");
 
             card.className = "material-list-card";
+
+            const detailUrl = new URL(
+                "materi.html",
+                window.location.href
+            );
+
+            detailUrl.searchParams.set("material", material.id);
+            detailUrl.searchParams.set("level", levelId);
+            detailUrl.searchParams.set("subtopic", subtopicId);
+
+            card.href = detailUrl.toString();
 
             const heading = document.createElement("h2");
 
@@ -312,27 +323,15 @@ document.addEventListener("DOMContentLoaded", async function () {
             summary.textContent =
                 material.summary || "Buka materi untuk mulai belajar.";
 
-            const button = document.createElement("a");
+            const linkText = document.createElement("span");
 
-            button.className = "material-list-link";
-
-            button.textContent = "Baca Materi →";
-
-            const detailUrl = new URL(
-                "materi.html",
-                window.location.href
-            );
-
-            detailUrl.searchParams.set("material", material.id);
-            detailUrl.searchParams.set("level", levelId);
-            detailUrl.searchParams.set("subtopic", subtopicId);
-
-            button.href = detailUrl.toString();
+            linkText.className = "material-list-link";
+            linkText.textContent = "Baca Materi →";
 
             card.append(
                 heading,
                 summary,
-                button
+                linkText
             );
 
             list.appendChild(card);
@@ -341,9 +340,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         bodyElement.appendChild(list);
     }
 
-    // =====================================
-    // MEMUAT DAFTAR MATERI
-    // =====================================
+    /* =====================================
+       7. MEMUAT DAFTAR MATERI
+    ===================================== */
 
     async function loadMaterialList() {
 
@@ -352,7 +351,10 @@ document.addEventListener("DOMContentLoaded", async function () {
             await setupBackLink();
             await loadBreadcrumb();
 
-            const { data: subtopic, error } = await supabase
+            const {
+                data: subtopic,
+                error
+            } = await supabase
                 .from("subtopics")
                 .select("id, name")
                 .eq("id", subtopicId)
@@ -379,10 +381,12 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             renderMaterialList(materials);
 
+            // Tombol unduh hanya ditampilkan pada halaman isi materi.
             printButton.hidden = true;
 
             document.title =
-                subtopic.name + " — Materi Pembelajaran — Mathick";
+                subtopic.name +
+                " — Materi Pembelajaran — Mathick";
 
             showContent();
 
@@ -401,9 +405,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     }
 
-    // =====================================
-    // MEMUAT SATU MATERI
-    // =====================================
+    /* =====================================
+       8. MEMUAT DETAIL MATERI
+    ===================================== */
 
     async function loadMaterial() {
 
@@ -411,7 +415,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             await setupBackLink();
 
-            const { data: material, error } = await supabase
+            const {
+                data: material,
+                error
+            } = await supabase
                 .from("materials")
                 .select(
                     "id, title, slug, summary, content, is_published, created_at"
@@ -437,8 +444,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 material.summary || ""
             );
 
-            // Menampilkan tanggal penerbitan.
-
+            // Tanggal penerbitan.
             if (material.created_at) {
 
                 const date = new Date(material.created_at);
@@ -452,8 +458,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                     });
             }
 
-            // Membersihkan HTML sebelum ditampilkan.
-
+            // Pengamanan konten HTML.
             if (!window.DOMPurify) {
 
                 throw new Error(
@@ -479,6 +484,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             await loadBreadcrumb();
 
+            // Tombol unduh tampil di kanan atas.
             printButton.hidden = false;
 
             document.title =
@@ -488,7 +494,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             showContent();
 
             // Memproses rumus matematika.
-
             if (
                 window.MathJax &&
                 typeof window.MathJax.typesetPromise === "function"
@@ -514,17 +519,17 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     }
 
-    // =====================================
-    // CETAK / SIMPAN PDF
-    // =====================================
+    /* =====================================
+       9. UNDUH / CETAK MATERI
+    ===================================== */
 
     printButton.addEventListener("click", function () {
         window.print();
     });
 
-    // =====================================
-    // MULAI APLIKASI
-    // =====================================
+    /* =====================================
+       10. MULAI APLIKASI
+    ===================================== */
 
     async function init() {
 
@@ -538,9 +543,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
-        // Jika parameter material tersedia,
-        // tampilkan isi materi.
-
+        // Jika ada ID materi, tampilkan detail.
         if (materialId) {
 
             await loadMaterial();
@@ -548,10 +551,9 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
-        // Jika parameter subtopic dan level tersedia,
+        // Jika ada ID jenjang dan subtopik,
         // tampilkan daftar materi.
-
-        if (subtopicId && levelId) {
+        if (levelId && subtopicId) {
 
             await loadMaterialList();
 
