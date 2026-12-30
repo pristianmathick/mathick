@@ -34,8 +34,8 @@
 <body>
 
 <header class="site-header">
-    <nav class="navbar">
-        <a href="index.html" class="logo">
+    <nav class="navbar material-navbar">
+        <a href="index.html" class="logo" aria-label="Mathick - Halaman Utama">
             <img src="assets/images/logo-mathick.png" alt="Mathick">
         </a>
 
@@ -65,6 +65,12 @@
 
         <div id="materialContent" hidden>
 
+            <div class="material-toolbar">
+                <button type="button" id="printMaterial" hidden>
+                    Unduh Materi (PDF)
+                </button>
+            </div>
+
             <div class="material-header">
                 <div id="materialBreadcrumb" class="material-breadcrumb"></div>
 
@@ -83,20 +89,15 @@
 
             <div id="materialBody" class="material-body"></div>
 
-            <div class="material-actions">
-                <button type="button" id="printMaterial">
-                    Cetak / Simpan PDF
-                </button>
-            </div>
-
         </div>
 
     </article>
 
 </main>
 
-<footer class="site-footer">
-    <p>© 2026 Mathick — Every Tick Counts in Math</p>
+<footer class="site-footer material-footer">
+    <p><strong>Mathick</strong> — Every Tick Counts in Math</p>
+    <p>Portal Pembelajaran Matematika</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
