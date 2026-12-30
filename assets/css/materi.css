@@ -344,7 +344,7 @@
 
 .site-footer.material-footer {
     padding: 27px 15px;
-    color: #64748b;
+    color: #FFFFFF;
     text-align: center;
     font-size: 13px;
     line-height: 1.8;
@@ -352,14 +352,16 @@
 
 .material-footer p {
     margin: 0;
+    color: #FFFFFF;
 }
 
 .material-footer p:first-child {
-    color: var(--blue, #073477);
+    color: #FFFFFF;
     font-size: 14px;
 }
 
 .material-footer strong {
+    color: #FFFFFF;
     font-weight: 700;
 }
 
