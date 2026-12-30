@@ -3,6 +3,42 @@
    MATHICK - HALAMAN BACA MATERI
 ========================================= */
 
+/* =========================================
+   1. NAVBAR
+========================================= */
+
+.site-header .material-navbar {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    gap: 24px;
+}
+
+.material-navbar .logo {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+}
+
+.material-navbar .nav-links {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 4vw, 48px);
+    white-space: nowrap;
+}
+
+.material-navbar .admin-link {
+    justify-self: end;
+}
+
+/* =========================================
+   2. AREA UTAMA
+========================================= */
+
 .material-main {
     width: min(900px, 92%);
     min-height: 70vh;
@@ -40,6 +76,41 @@
     font-size: 14px;
     line-height: 1.7;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   3. TOMBOL UNDUH MATERI
+========================================= */
+
+.material-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.material-toolbar button {
+    border: 0;
+    border-radius: 7px;
+    padding: 11px 17px;
+    background: var(--blue, #073477);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.material-toolbar button:hover {
+    background: var(--blue-dark, #05285C);
+}
+
+/* =========================================
+   4. KEPALA MATERI
+========================================= */
 
 .material-header {
     margin-bottom: 25px;
@@ -93,6 +164,10 @@
     background: #e2e8f0;
     margin: 25px 0 30px;
 }
+
+/* =========================================
+   5. ISI MATERI
+========================================= */
 
 .material-body {
     color: #263548;
@@ -195,34 +270,127 @@
     overflow-y: hidden;
 }
 
-.material-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 35px;
-    padding-top: 22px;
-    border-top: 1px solid #e2e8f0;
+/* =========================================
+   6. DAFTAR KARTU MATERI
+========================================= */
+
+.material-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
 }
 
-.material-actions button {
-    border: 0;
-    border-radius: 7px;
-    padding: 12px 18px;
-    background: var(--blue, #073477);
-    color: #ffffff;
+.material-list-card {
+    display: block;
+    padding: 22px 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none !important;
+    box-shadow: 0 3px 12px rgba(7, 52, 119, 0.04);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.material-list-card:hover {
+    border-color: var(--blue, #073477);
+    box-shadow: 0 8px 20px rgba(7, 52, 119, 0.09);
+    transform: translateY(-2px);
+}
+
+.material-list-card:focus-visible {
+    outline: 3px solid rgba(7, 52, 119, 0.25);
+    outline-offset: 3px;
+}
+
+.material-list-card h2 {
+    margin: 0 0 9px;
+    color: var(--blue, #073477);
+    font-size: 19px;
+    line-height: 1.45;
+}
+
+.material-list-card p {
+    margin: 0 0 15px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.material-list-card .material-list-link {
+    display: inline-block;
+    color: var(--orange, #C95A00);
     font-size: 13px;
     font-weight: 700;
-    cursor: pointer;
+    text-decoration: none;
 }
 
-.material-actions button:hover {
-    background: var(--blue-dark, #05285C);
-}
-
-.site-footer {
-    text-align: center;
-    padding: 25px 15px;
+.material-empty-message {
+    padding: 20px;
     color: #64748b;
-    font-size: 12px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 9px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   7. FOOTER
+========================================= */
+
+.site-footer.material-footer {
+    padding: 27px 15px;
+    color: #64748b;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.material-footer p {
+    margin: 0;
+}
+
+.material-footer p:first-child {
+    color: var(--blue, #073477);
+    font-size: 14px;
+}
+
+.material-footer strong {
+    font-weight: 700;
+}
+
+/* =========================================
+   8. RESPONSIVE
+========================================= */
+
+@media (max-width: 760px) {
+    .site-header .material-navbar {
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+    }
+
+    .material-navbar .logo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .material-navbar .admin-link {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .material-navbar .nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        white-space: normal;
+    }
 }
 
 @media (max-width: 600px) {
@@ -235,6 +403,14 @@
         border-radius: 11px;
     }
 
+    .material-toolbar {
+        margin-bottom: 20px;
+    }
+
+    .material-toolbar button {
+        width: 100%;
+    }
+
     .material-body {
         font-size: 14px;
     }
@@ -244,17 +420,17 @@
         overflow-x: auto;
     }
 
-    .material-actions {
-        justify-content: stretch;
+    .material-list-card {
+        padding: 18px;
     }
 
-    .material-actions button {
-        width: 100%;
+    .material-list-card h2 {
+        font-size: 17px;
     }
 }
 
 /* =========================================
-   CETAK / SIMPAN PDF
+   9. CETAK / SIMPAN PDF
 ========================================= */
 
 @media print {
@@ -265,7 +441,7 @@
     .site-header,
     .site-footer,
     .material-navigation,
-    .material-actions {
+    .material-toolbar {
         display: none !important;
     }
 
