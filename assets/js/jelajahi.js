@@ -29,8 +29,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     let topics = [];
     let subtopics = [];
 
-    // Menyimpan seluruh konten hasil pemuatan,
-    // sebelum diterapkan filter pencarian.
     let allContents = [];
 
     const menuTitles = {
@@ -79,7 +77,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     function setActiveMenu(menu) {
-
         activeMenu = menu;
 
         materiTab.classList.toggle("active", menu === "materi");
@@ -100,7 +97,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         $("resultTitle").textContent = menuTitles[menu].result;
 
         const newUrl = new URL(window.location.href);
-
         newUrl.searchParams.set("menu", menu);
 
         window.history.replaceState({}, "", newUrl);
@@ -161,24 +157,13 @@ document.addEventListener("DOMContentLoaded", async function () {
         topics = requests[2].data || [];
         subtopics = requests[3].data || [];
 
-        // Mengisi pilihan jenjang.
         levels.forEach(function (level) {
-            createOption(
-                levelFilter,
-                level.id,
-                level.name
-            );
+            createOption(levelFilter, level.id, level.name);
         });
 
-        // Mengisi pilihan bidang matematika.
         domains.forEach(function (domain) {
-            createOption(
-                domainFilter,
-                domain.id,
-                domain.name
-            );
+            createOption(domainFilter, domain.id, domain.name);
         });
-
     }
 
     // =====================================
@@ -210,7 +195,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                     .filter(Boolean)
             )
         ];
-
     }
 
     // =====================================
@@ -225,7 +209,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         subtopicFilter.disabled = true;
 
         const selectedDomain = domainFilter.value;
-
         const allowedTopicIds = await getAllowedTopicIds();
 
         const filteredTopics = topics.filter(function (topic) {
@@ -239,21 +222,13 @@ document.addEventListener("DOMContentLoaded", async function () {
                 allowedTopicIds.includes(topic.id);
 
             return matchesDomain && matchesLevel;
-
         });
 
         filteredTopics.forEach(function (topic) {
-
-            createOption(
-                topicFilter,
-                topic.id,
-                topic.name
-            );
-
+            createOption(topicFilter, topic.id, topic.name);
         });
 
         topicFilter.disabled = filteredTopics.length === 0;
-
     }
 
     // =====================================
@@ -271,17 +246,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         });
 
         filteredSubtopics.forEach(function (item) {
-
-            createOption(
-                subtopicFilter,
-                item.id,
-                item.name
-            );
-
+            createOption(subtopicFilter, item.id, item.name);
         });
 
         subtopicFilter.disabled = filteredSubtopics.length === 0;
-
     }
 
     // =====================================
@@ -294,27 +262,18 @@ document.addEventListener("DOMContentLoaded", async function () {
         const selectedTopic = topicFilter.value;
         const selectedSubtopic = subtopicFilter.value;
 
-        // Jika subtopik dipilih, gunakan subtopik tersebut.
         if (selectedSubtopic) {
-
             return subtopics
                 .filter(item => item.id === selectedSubtopic)
                 .map(item => item.id);
-
         }
 
-        // Jika topik dipilih, ambil semua subtopik
-        // yang berada di dalam topik tersebut.
         if (selectedTopic) {
-
             return subtopics
                 .filter(item => item.topic_id === selectedTopic)
                 .map(item => item.id);
-
         }
 
-        // Jika bidang dipilih, ambil semua subtopik
-        // dari seluruh topik pada bidang tersebut.
         if (selectedDomain) {
 
             const domainTopicIds = topics
@@ -324,12 +283,9 @@ document.addEventListener("DOMContentLoaded", async function () {
             return subtopics
                 .filter(item => domainTopicIds.includes(item.topic_id))
                 .map(item => item.id);
-
         }
 
-        // Tidak ada filter kategori.
         return null;
-
     }
 
     // =====================================
@@ -358,9 +314,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         let allowedContentIds = null;
 
-        // ---------------------------------
         // FILTER JENJANG
-        // ---------------------------------
 
         if (levelFilter.value) {
 
@@ -383,12 +337,9 @@ document.addEventListener("DOMContentLoaded", async function () {
                         .filter(Boolean)
                 )
             ];
-
         }
 
-        // ---------------------------------
         // FILTER BIDANG, TOPIK, SUBTOPIK
-        // ---------------------------------
 
         const filteredSubtopicIds = getFilteredSubtopicIds();
 
@@ -418,18 +369,14 @@ document.addEventListener("DOMContentLoaded", async function () {
                 )
             ];
 
-            // Jika filter jenjang juga dipilih,
-            // ambil irisan kedua kelompok ID.
             allowedContentIds = allowedContentIds === null
                 ? categoryContentIds
                 : allowedContentIds.filter(
                     id => categoryContentIds.includes(id)
                 );
-
         }
 
         return allowedContentIds;
-
     }
 
     // =====================================
@@ -455,7 +402,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
 
             query = query.in("id", materialIds);
-
         }
 
         const { data, error } = await query;
@@ -468,7 +414,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         return data || [];
-
     }
 
     // =====================================
@@ -494,7 +439,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
 
             query = query.in("id", worksheetIds);
-
         }
 
         const { data, error } = await query;
@@ -507,74 +451,20 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         return data || [];
-
     }
 
     // =====================================
     // MEMBUAT KARTU KONTEN
+    // SELURUH KARTU DAPAT DIKLIK
     // =====================================
 
     function createContentCard(item) {
 
-        const card = document.createElement("article");
-        card.className = "content-card";
+        const isMaterial = activeMenu === "materi";
 
-        // Judul.
-        const title = document.createElement("h3");
+        let destination = "";
 
-        title.textContent =
-            escapeText(item.title) || "Tanpa Judul";
-
-        // Deskripsi.
-        const description = document.createElement("p");
-
-        description.textContent = activeMenu === "materi"
-            ? escapeText(item.summary) ||
-                "Materi pembelajaran matematika."
-            : escapeText(item.description) ||
-                "Lembar Kerja matematika.";
-
-        // Informasi tambahan.
-        const meta = document.createElement("div");
-        meta.className = "content-meta";
-
-        if (levelFilter.value) {
-
-            const selectedLevel = levels.find(
-                level => level.id === levelFilter.value
-            );
-
-            if (selectedLevel) {
-
-                const tag = document.createElement("span");
-
-                tag.textContent = selectedLevel.name;
-
-                meta.appendChild(tag);
-
-            }
-
-        }
-
-        if (activeMenu === "lembar-kerja") {
-
-            const typeTag = document.createElement("span");
-
-            typeTag.textContent =
-                item.content_type === "interactive"
-                    ? "Interaktif"
-                    : "PDF";
-
-            meta.appendChild(typeTag);
-
-        }
-
-        // Tautan.
-        const link = document.createElement("a");
-
-        link.className = "content-link";
-
-        if (activeMenu === "materi") {
+        if (isMaterial) {
 
             const detailUrl = new URL(
                 "materi.html",
@@ -597,42 +487,110 @@ document.addEventListener("DOMContentLoaded", async function () {
                 );
             }
 
-            link.href = detailUrl.toString();
-            link.textContent = "Baca Materi →";
+            destination = detailUrl.toString();
 
         } else {
 
-            link.href = item.resource_url || "#";
+            destination = escapeText(item.resource_url);
+        }
 
-            link.textContent =
+        // Jika sumber Lembar Kerja belum tersedia,
+        // kartu tetap ditampilkan tetapi tidak menjadi tautan.
+
+        const card = document.createElement(
+            destination ? "a" : "article"
+        );
+
+        card.className = "content-card";
+
+        if (destination) {
+            card.href = destination;
+
+            if (!isMaterial) {
+                card.target = "_blank";
+                card.rel = "noopener noreferrer";
+            }
+        }
+
+        // JUDUL
+
+        const title = document.createElement("h3");
+
+        title.textContent =
+            escapeText(item.title) || "Tanpa Judul";
+
+        // DESKRIPSI
+
+        const description = document.createElement("p");
+
+        description.textContent = isMaterial
+            ? escapeText(item.summary) ||
+                "Materi pembelajaran matematika."
+            : escapeText(item.description) ||
+                "Lembar Kerja matematika.";
+
+        // INFORMASI TAMBAHAN
+
+        const meta = document.createElement("div");
+        meta.className = "content-meta";
+
+        if (levelFilter.value) {
+
+            const selectedLevel = levels.find(
+                level => level.id === levelFilter.value
+            );
+
+            if (selectedLevel) {
+
+                const tag = document.createElement("span");
+                tag.textContent = selectedLevel.name;
+
+                meta.appendChild(tag);
+            }
+        }
+
+        if (!isMaterial) {
+
+            const typeTag = document.createElement("span");
+
+            typeTag.textContent =
+                item.content_type === "interactive"
+                    ? "Interaktif"
+                    : "PDF";
+
+            meta.appendChild(typeTag);
+        }
+
+        // PETUNJUK KLIK
+
+        const linkText = document.createElement("span");
+        linkText.className = "content-link";
+
+        if (isMaterial) {
+
+            linkText.textContent = "Baca Materi →";
+
+        } else if (destination) {
+
+            linkText.textContent =
                 item.content_type === "interactive"
                     ? "Buka Lembar Kerja →"
                     : "Buka Dokumen PDF →";
 
-            if (item.resource_url) {
+        } else {
 
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-
-            } else {
-
-                link.setAttribute("aria-disabled", "true");
-                link.style.opacity = "0.5";
-                link.textContent = "Sumber belum tersedia";
-
-            }
-
+            linkText.textContent = "Sumber belum tersedia";
+            linkText.style.opacity = "0.5";
         }
 
         card.append(
             title,
             description,
             meta,
-            link
+            linkText
         );
 
         return card;
-
     }
 
     // =====================================
@@ -661,9 +619,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             return title.includes(keyword) ||
                 description.includes(keyword);
-
         });
-
     }
 
     // =====================================
@@ -687,7 +643,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
             return;
-
         }
 
         showMessage(
@@ -695,13 +650,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
 
         visibleItems.forEach(function (item) {
-
             contentList.appendChild(
                 createContentCard(item)
             );
-
         });
-
     }
 
     // =====================================
@@ -718,14 +670,12 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
             return;
-
         }
 
         showMessage("Memuat konten...");
         setCount(0);
 
         contentList.replaceChildren();
-
         allContents = [];
 
         try {
@@ -734,8 +684,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                 ? await loadMaterials()
                 : await loadWorksheets();
 
-            // Simpan seluruh data terlebih dahulu.
-            // Pencarian diterapkan saat proses render.
             allContents = data;
 
             renderContents();
@@ -751,9 +699,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 "Gagal memuat konten: " + error.message,
                 true
             );
-
         }
-
     }
 
     // =====================================
@@ -769,9 +715,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         searchInput.value = "";
 
         await renderTopics();
-
         await loadContents();
-
     }
 
     // =====================================
@@ -785,7 +729,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         searchInput.value = "";
 
         await loadContents();
-
     });
 
     worksheetTab.addEventListener("click", async function () {
@@ -795,7 +738,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         searchInput.value = "";
 
         await loadContents();
-
     });
 
     // =====================================
@@ -804,11 +746,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     levelFilter.addEventListener("change", async function () {
 
-        // Pilihan topik dan subtopik direset
-        // karena daftar topik bergantung pada jenjang.
         topicFilter.value = "";
         subtopicFilter.value = "";
-
         searchInput.value = "";
 
         try {
@@ -820,9 +759,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             console.error(error);
             showMessage(error.message, true);
-
         }
-
     });
 
     // =====================================
@@ -833,7 +770,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         topicFilter.value = "";
         subtopicFilter.value = "";
-
         searchInput.value = "";
 
         try {
@@ -845,9 +781,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             console.error(error);
             showMessage(error.message, true);
-
         }
-
     });
 
     // =====================================
@@ -857,13 +791,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     topicFilter.addEventListener("change", async function () {
 
         subtopicFilter.value = "";
-
         searchInput.value = "";
 
         renderSubtopics();
 
         await loadContents();
-
     });
 
     // =====================================
@@ -875,7 +807,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         searchInput.value = "";
 
         await loadContents();
-
     });
 
     // =====================================
@@ -883,11 +814,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     searchInput.addEventListener("input", function () {
-
-        // Tidak perlu mengambil ulang data dari Supabase.
-        // Pencarian dilakukan terhadap seluruh data yang sudah dimuat.
         renderContents();
-
     });
 
     // =====================================
@@ -920,7 +847,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             "Menu ini akan dikembangkan pada tahap berikutnya di Mathick.";
 
         return;
-
     }
 
     // =====================================
@@ -935,16 +861,12 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
         }
 
-        // Atur tab aktif tanpa memuat konten dahulu.
         setActiveMenu(activeMenu);
 
-        // Muat seluruh kategori.
         await loadCategories();
 
-        // Atur pilihan topik berdasarkan jenjang awal.
         await renderTopics();
 
-        // Muat konten satu kali setelah kategori siap.
         await loadContents();
 
     } catch (error) {
@@ -958,7 +880,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             "Gagal menyiapkan halaman: " + error.message,
             true
         );
-
     }
 
 });
