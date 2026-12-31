@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -20,9 +21,7 @@
             color: #10243A;
         }
 
-        /* =====================================
-           NAVBAR ADMIN MATHICK
-        ===================================== */
+        /* NAVBAR ADMIN */
 
         .header {
             position: sticky;
@@ -191,6 +190,74 @@
         textarea:focus {
             outline: 2px solid #ff8a00;
             border-color: transparent;
+        }
+
+        /* UNGGAH PDF */
+
+        .upload-box {
+            border: 1px dashed #b8c6d6;
+            border-radius: 9px;
+            padding: 17px;
+            margin-bottom: 18px;
+            background: #f8fafc;
+        }
+
+        .upload-box label {
+            margin-bottom: 10px;
+        }
+
+        .upload-box input[type="file"] {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d8e0e8;
+            border-radius: 7px;
+            background: white;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .upload-help {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 9px;
+        }
+
+        .file-info {
+            display: none;
+            margin-top: 12px;
+            padding: 11px;
+            background: #eff6ff;
+            border-radius: 7px;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .file-info.visible {
+            display: block;
+        }
+
+        .current-file {
+            margin-top: 12px;
+            padding: 11px;
+            background: #f0fdf4;
+            border-radius: 7px;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .current-file a {
+            color: #08752B;
+            font-weight: bold;
+        }
+
+        .upload-status {
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.5;
         }
 
         .category-group {
@@ -506,7 +573,9 @@
 
     </div>
 
-</header><main>
+</header>
+
+<main>
 
     <section class="page-heading">
         <h2>Lembar Kerja</h2>
@@ -560,18 +629,69 @@
                 <option value="interactive">Lembar Kerja Interaktif</option>
             </select>
 
-            <label for="resourceUrl">
-                URL PDF / Halaman Interaktif
-            </label>
-            <input
-                type="url"
-                id="resourceUrl"
-                placeholder="https://..."
-            >
+            <!-- UNGGAH PDF -->
+
+            <div id="pdfUploadSection">
+
+                <div class="upload-box">
+
+                    <label for="pdfFile">
+                        Pilih Dokumen PDF
+                    </label>
+
+                    <input
+                        type="file"
+                        id="pdfFile"
+                        accept=".pdf,application/pdf"
+                    >
+
+                    <p class="upload-help">
+                        Pilih dokumen PDF dari komputer.
+                        Ukuran maksimal file adalah 20 MB.
+                    </p>
+
+                    <div
+                        id="selectedFileInfo"
+                        class="file-info"
+                    ></div>
+
+                    <div
+                        id="currentPdfInfo"
+                        class="current-file"
+                        hidden
+                    ></div>
+
+                    <p
+                        id="uploadStatus"
+                        class="upload-status"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+            </div>
+
+            <!-- URL LEMBAR KERJA INTERAKTIF -->
+
+            <div id="interactiveUrlSection" hidden>
+
+                <label for="resourceUrl">
+                    URL Halaman Interaktif
+                </label>
+
+                <input
+                    type="url"
+                    id="resourceUrl"
+                    placeholder="https://..."
+                >
+
+            </div>
 
             <label for="cover">
                 Alamat Gambar Sampul
             </label>
+
             <input
                 type="text"
                 id="cover"
@@ -596,10 +716,12 @@
 
             <div class="category-group">
                 <h4>2. Bidang, Topik, dan Subtopik Matematika</h4>
+
                 <p class="section-note">
                     Centang subtopik yang berkaitan dengan lembar kerja.
                     Pilihan mengikuti susunan kategori yang tersedia.
                 </p>
+
                 <div id="topicOptions">
                     Memuat bidang matematika...
                 </div>
@@ -615,6 +737,7 @@
             </div>
 
             <div class="button-row">
+
                 <button
                     type="submit"
                     class="primary"
@@ -631,6 +754,7 @@
                 >
                     Batal Edit
                 </button>
+
             </div>
 
             <p
@@ -653,6 +777,7 @@
         </p>
 
         <div class="table-wrap">
+
             <table>
                 <thead>
                     <tr>
@@ -667,6 +792,7 @@
 
                 <tbody id="worksheetList"></tbody>
             </table>
+
         </div>
 
     </section>
@@ -686,6 +812,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     const supabase = window.mathickSupabase;
 
+    const STORAGE_BUCKET = "mathick-public";
+    const MAX_FILE_SIZE = 20 * 1024 * 1024;
+
     const form = document.getElementById("worksheetForm");
     const worksheetList = document.getElementById("worksheetList");
     const formMessage = document.getElementById("formMessage");
@@ -698,6 +827,16 @@ document.addEventListener("DOMContentLoaded", async function () {
     const slugInput = document.getElementById("slug");
     const worksheetIdInput = document.getElementById("worksheetId");
 
+    const contentTypeInput = document.getElementById("contentType");
+    const pdfFileInput = document.getElementById("pdfFile");
+    const pdfUploadSection = document.getElementById("pdfUploadSection");
+    const interactiveUrlSection = document.getElementById("interactiveUrlSection");
+    const resourceUrlInput = document.getElementById("resourceUrl");
+
+    const selectedFileInfo = document.getElementById("selectedFileInfo");
+    const currentPdfInfo = document.getElementById("currentPdfInfo");
+    const uploadStatus = document.getElementById("uploadStatus");
+
     const levelOptions = document.getElementById("levelOptions");
 
     let educationLevels = [];
@@ -707,15 +846,21 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     let isSaving = false;
 
+    // URL PDF yang sedang tersimpan ketika form edit dibuka.
+    let originalResourceUrl = null;
+
     // =====================================
     // PESAN
     // =====================================
 
     function showFormMessage(message, type = "error") {
+
         formMessage.textContent = message;
+
         formMessage.style.color = type === "success"
             ? "#16803d"
             : "#b91c1c";
+
     }
 
     function getErrorMessage(error) {
@@ -723,11 +868,312 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     function updateSaveButton() {
+
         if (isSaving) return;
 
         saveButton.textContent = worksheetIdInput.value
             ? "Simpan Perubahan"
             : "Simpan Lembar Kerja";
+
+    }
+
+    // =====================================
+    // MENGATUR JENIS LEMBAR KERJA
+    // =====================================
+
+    function updateContentTypeDisplay() {
+
+        const type = contentTypeInput.value;
+
+        const isPdf = type === "pdf";
+
+        pdfUploadSection.hidden = !isPdf;
+        interactiveUrlSection.hidden = isPdf;
+
+        resourceUrlInput.required = !isPdf;
+
+    }
+
+    contentTypeInput.addEventListener(
+        "change",
+        updateContentTypeDisplay
+    );
+
+    // =====================================
+    // INFORMASI FILE PDF
+    // =====================================
+
+    function formatFileSize(bytes) {
+
+        if (bytes < 1024 * 1024) {
+            return (bytes / 1024).toFixed(1) + " KB";
+        }
+
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+
+    }
+
+    pdfFileInput.addEventListener("change", function () {
+
+        const file = pdfFileInput.files[0];
+
+        selectedFileInfo.replaceChildren();
+        selectedFileInfo.classList.remove("visible");
+
+        uploadStatus.textContent = "";
+
+        if (!file) return;
+
+        const fileName = file.name.toLowerCase();
+
+        const isPdf =
+            file.type === "application/pdf" ||
+            fileName.endsWith(".pdf");
+
+        if (!isPdf) {
+
+            pdfFileInput.value = "";
+
+            showFormMessage(
+                "File tidak sesuai. Silakan pilih dokumen PDF."
+            );
+
+            return;
+
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+
+            pdfFileInput.value = "";
+
+            showFormMessage(
+                "Ukuran file melebihi batas maksimal 20 MB."
+            );
+
+            return;
+
+        }
+
+        if (file.size === 0) {
+
+            pdfFileInput.value = "";
+
+            showFormMessage("File PDF kosong dan tidak dapat diunggah.");
+
+            return;
+
+        }
+
+        const name = document.createElement("strong");
+        name.textContent = file.name;
+
+        const size = document.createElement("div");
+        size.textContent = "Ukuran: " + formatFileSize(file.size);
+
+        selectedFileInfo.append(name, size);
+        selectedFileInfo.classList.add("visible");
+
+        formMessage.textContent = "";
+
+    });
+
+    // =====================================
+    // MENAMPILKAN PDF YANG SUDAH TERSIMPAN
+    // =====================================
+
+    function showCurrentPdf(url) {
+
+        currentPdfInfo.replaceChildren();
+
+        if (!url) {
+
+            currentPdfInfo.hidden = true;
+            return;
+
+        }
+
+        const text = document.createElement("span");
+        text.textContent = "PDF saat ini: ";
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Lihat PDF";
+
+        currentPdfInfo.append(text, link);
+
+        const note = document.createElement("p");
+        note.textContent =
+            "Pilih file baru di atas jika ingin mengganti PDF ini.";
+
+        note.style.marginTop = "6px";
+
+        currentPdfInfo.appendChild(note);
+        currentPdfInfo.hidden = false;
+
+    }
+
+    // =====================================
+    // MENGAMBIL PATH FILE DARI URL STORAGE
+    // =====================================
+
+    function getStoragePathFromUrl(url) {
+
+        if (!url) return null;
+
+        try {
+
+            const marker =
+                "/storage/v1/object/public/" + STORAGE_BUCKET + "/";
+
+            const position = url.indexOf(marker);
+
+            if (position === -1) return null;
+
+            const encodedPath = url.substring(
+                position + marker.length
+            );
+
+            return encodedPath
+                .split("/")
+                .map(part => decodeURIComponent(part))
+                .join("/");
+
+        } catch (error) {
+
+            console.warn("Tidak dapat membaca path Storage:", error);
+
+            return null;
+
+        }
+
+    }
+
+    // =====================================
+    // MENGUNGGAH PDF KE SUPABASE STORAGE
+    // =====================================
+
+    async function uploadPdf(file) {
+
+        if (!file) return null;
+
+        if (file.size > MAX_FILE_SIZE) {
+            throw new Error("Ukuran PDF maksimal 20 MB.");
+        }
+
+        const fileName = file.name.toLowerCase();
+
+        if (
+            file.type !== "application/pdf" &&
+            !fileName.endsWith(".pdf")
+        ) {
+            throw new Error("File yang diunggah harus berformat PDF.");
+        }
+
+        const safeName = file.name
+            .replace(/[^a-zA-Z0-9._-]/g, "-")
+            .replace(/-+/g, "-");
+
+        const uniqueName =
+            Date.now() + "-" +
+            crypto.randomUUID() + "-" +
+            safeName;
+
+        const filePath = "worksheets/" + uniqueName;
+
+        uploadStatus.style.color = "#64748b";
+        uploadStatus.textContent = "Sedang mengunggah PDF...";
+
+        const { data, error } = await supabase
+            .storage
+            .from(STORAGE_BUCKET)
+            .upload(filePath, file, {
+                cacheControl: "3600",
+                contentType: "application/pdf",
+                upsert: false
+            });
+
+        if (error) {
+
+            uploadStatus.style.color = "#b91c1c";
+
+            throw new Error(
+                "Gagal mengunggah PDF: " + error.message
+            );
+
+        }
+
+        const { data: publicData } = supabase
+            .storage
+            .from(STORAGE_BUCKET)
+            .getPublicUrl(data.path);
+
+        if (!publicData?.publicUrl) {
+            throw new Error("URL publik PDF tidak berhasil dibuat.");
+        }
+
+        uploadStatus.style.color = "#16803d";
+        uploadStatus.textContent = "PDF berhasil diunggah.";
+
+        return {
+            path: data.path,
+            url: publicData.publicUrl
+        };
+
+    }
+
+    // =====================================
+    // MENGHAPUS FILE STORAGE JIKA TIDAK DIPAKAI
+    // =====================================
+
+    async function removeStorageFileIfUnused(url, excludedId = null) {
+
+        const filePath = getStoragePathFromUrl(url);
+
+        // Jangan menghapus URL yang bukan berasal dari bucket ini.
+        if (!filePath) return;
+
+        let query = supabase
+            .from("worksheets")
+            .select("id")
+            .eq("resource_url", url)
+            .limit(1);
+
+        if (excludedId) {
+            query = query.neq("id", excludedId);
+        }
+
+        const { data, error } = await query;
+
+        if (error) {
+
+            console.warn(
+                "Pemeriksaan penggunaan file gagal. File tidak dihapus:",
+                error.message
+            );
+
+            return;
+
+        }
+
+        // Jika masih digunakan worksheet lain, jangan dihapus.
+        if (data && data.length > 0) return;
+
+        const { error: removeError } = await supabase
+            .storage
+            .from(STORAGE_BUCKET)
+            .remove([filePath]);
+
+        if (removeError) {
+
+            console.warn(
+                "Gagal membersihkan file Storage:",
+                removeError.message
+            );
+
+        }
+
     }
 
     // =====================================
@@ -757,14 +1203,19 @@ document.addEventListener("DOMContentLoaded", async function () {
         } = await supabase.rpc("is_admin");
 
         if (adminError || isAdmin !== true) {
+
             await supabase.auth.signOut();
+
             window.location.replace("login.html");
+
             return false;
+
         }
 
         logoutButton.hidden = false;
 
         return true;
+
     }
 
     // =====================================
@@ -815,6 +1266,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         container.appendChild(label);
 
         return input;
+
     }
 
     // =====================================
@@ -829,7 +1281,9 @@ document.addEventListener("DOMContentLoaded", async function () {
             )
         ).map(input => input.value);
 
-    }    // =====================================
+    }
+
+    // =====================================
     // MEMUAT DATA KATEGORI
     // =====================================
 
@@ -865,10 +1319,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         for (let i = 0; i < results.length; i++) {
 
             if (results[i].error) {
+
                 throw new Error(
                     "Gagal memuat " + tableNames[i] +
                     ": " + results[i].error.message
                 );
+
             }
 
         }
@@ -892,9 +1348,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         levelOptions.replaceChildren();
 
         if (educationLevels.length === 0) {
+
             levelOptions.textContent =
                 "Belum ada data jenjang pendidikan.";
+
             return;
+
         }
 
         educationLevels.forEach(function (level) {
@@ -918,11 +1377,15 @@ document.addEventListener("DOMContentLoaded", async function () {
     function renderTopics(selectedIds = []) {
 
         const container = document.getElementById("topicOptions");
+
         container.replaceChildren();
 
         if (domains.length === 0) {
+
             container.textContent = "Belum ada bidang matematika.";
+
             return;
+
         }
 
         domains.forEach(function (domain) {
@@ -943,6 +1406,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             if (domainTopics.length === 0) {
 
                 const note = document.createElement("p");
+
                 note.textContent = "Belum ada topik pada bidang ini.";
                 note.style.fontSize = "12px";
                 note.style.color = "#94a3b8";
@@ -969,6 +1433,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 if (topicSubtopics.length === 0) {
 
                     const note = document.createElement("p");
+
                     note.textContent = "Belum ada subtopik.";
                     note.style.fontSize = "12px";
                     note.style.color = "#94a3b8";
@@ -1016,15 +1481,19 @@ document.addEventListener("DOMContentLoaded", async function () {
         const selectedSubtopics = getCheckedValues("subtopic");
 
         if (levels.length === 0) {
+
             throw new Error(
                 "Silakan pilih minimal satu jenjang pendidikan."
             );
+
         }
 
         if (selectedSubtopics.length === 0) {
+
             throw new Error(
                 "Silakan pilih minimal satu subtopik matematika."
             );
+
         }
 
     }
@@ -1066,10 +1535,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                 .eq("worksheet_id", worksheetId);
 
             if (deleteError) {
+
                 throw new Error(
                     "Gagal memperbarui " + relation.table +
                     ": " + deleteError.message
                 );
+
             }
 
             if (relation.rows.length > 0) {
@@ -1079,10 +1550,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                     .insert(relation.rows);
 
                 if (insertError) {
+
                     throw new Error(
                         "Gagal menyimpan " + relation.table +
                         ": " + insertError.message
                     );
+
                 }
 
             }
@@ -1141,15 +1614,21 @@ document.addEventListener("DOMContentLoaded", async function () {
             .order("created_at", { ascending: false });
 
         if (error) {
+
             listMessage.textContent =
                 "Gagal memuat Lembar Kerja: " + error.message;
+
             return;
+
         }
 
         if (!data || data.length === 0) {
+
             listMessage.textContent =
                 "Belum ada Lembar Kerja. Silakan tambahkan data baru.";
+
             return;
+
         }
 
         listMessage.textContent =
@@ -1166,6 +1645,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             titleCell.textContent = item.title || "-";
 
             const typeCell = document.createElement("td");
+
             typeCell.textContent =
                 item.content_type === "pdf"
                     ? "PDF"
@@ -1175,6 +1655,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             slugCell.textContent = item.slug || "-";
 
             const statusCell = document.createElement("td");
+
             statusCell.textContent = item.is_published
                 ? "Terbit"
                 : "Belum terbit";
@@ -1184,10 +1665,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                 : "status unpublished";
 
             const actionCell = document.createElement("td");
+
             const actions = document.createElement("div");
             actions.className = "actions";
 
             const editButton = document.createElement("button");
+
             editButton.type = "button";
             editButton.textContent = "Edit";
             editButton.className = "secondary";
@@ -1197,6 +1680,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             });
 
             const deleteButton = document.createElement("button");
+
             deleteButton.type = "button";
             deleteButton.textContent = "Hapus";
             deleteButton.className = "danger";
@@ -1221,7 +1705,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         });
 
-    }    // =====================================
+    }
+
+    // =====================================
     // MENYIMPAN LEMBAR KERJA
     // =====================================
 
@@ -1232,8 +1718,14 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (isSaving) return;
 
         formMessage.textContent = "";
+        uploadStatus.textContent = "";
 
         const id = worksheetIdInput.value;
+        const contentType = contentTypeInput.value;
+        const selectedFile = pdfFileInput.files[0];
+
+        let uploadedFile = null;
+        let savedWorksheetId = id;
 
         try {
 
@@ -1247,56 +1739,116 @@ document.addEventListener("DOMContentLoaded", async function () {
                 throw new Error("Slug Lembar Kerja wajib diisi.");
             }
 
-            const resourceUrl =
-                document.getElementById("resourceUrl").value.trim();
+            let resourceUrl = null;
 
-            if (resourceUrl && !/^https?:\/\//i.test(resourceUrl)) {
-                throw new Error(
-                    "URL sumber harus diawali http:// atau https://."
-                );
+            if (contentType === "pdf") {
+
+                if (selectedFile) {
+
+                    if (selectedFile.size > MAX_FILE_SIZE) {
+                        throw new Error("Ukuran PDF maksimal 20 MB.");
+                    }
+
+                    if (
+                        selectedFile.type !== "application/pdf" &&
+                        !selectedFile.name.toLowerCase().endsWith(".pdf")
+                    ) {
+                        throw new Error("File harus berformat PDF.");
+                    }
+
+                } else if (id && originalResourceUrl) {
+
+                    // Pertahankan PDF lama jika tidak ada file pengganti.
+                    resourceUrl = originalResourceUrl;
+
+                } else {
+
+                    throw new Error(
+                        "Silakan pilih dokumen PDF terlebih dahulu."
+                    );
+
+                }
+
+            } else {
+
+                resourceUrl = resourceUrlInput.value.trim();
+
+                if (!resourceUrl) {
+                    throw new Error("URL halaman interaktif wajib diisi.");
+                }
+
+                let parsedUrl;
+
+                try {
+                    parsedUrl = new URL(resourceUrl);
+                } catch {
+                    throw new Error("URL halaman interaktif tidak valid.");
+                }
+
+                if (
+                    parsedUrl.protocol !== "http:" &&
+                    parsedUrl.protocol !== "https:"
+                ) {
+                    throw new Error(
+                        "URL harus menggunakan http:// atau https://."
+                    );
+                }
+
             }
 
         } catch (error) {
 
             showFormMessage(getErrorMessage(error));
+
             return;
 
         }
 
         isSaving = true;
         saveButton.disabled = true;
+        cancelButton.disabled = true;
+
         saveButton.textContent = "Menyimpan...";
-
-        const worksheet = {
-
-            title: titleInput.value.trim(),
-            slug: slugInput.value.trim(),
-
-            description:
-                document.getElementById("description").value.trim(),
-
-            instructions:
-                document.getElementById("instructions").value.trim(),
-
-            content_type:
-                document.getElementById("contentType").value,
-
-            resource_url:
-                document.getElementById("resourceUrl").value.trim() || null,
-
-            cover_image_path:
-                document.getElementById("cover").value.trim() || null,
-
-            is_published:
-                document.getElementById("published").checked,
-
-            updated_at: new Date().toISOString()
-
-        };
 
         try {
 
-            let savedWorksheetId = id;
+            // Unggah file baru jika admin memilih PDF.
+            if (contentType === "pdf" && selectedFile) {
+
+                uploadedFile = await uploadPdf(selectedFile);
+
+            }
+
+            const resourceUrl =
+                contentType === "pdf"
+                    ? (uploadedFile?.url || originalResourceUrl)
+                    : resourceUrlInput.value.trim();
+
+            const worksheet = {
+
+                title: titleInput.value.trim(),
+
+                slug: slugInput.value.trim(),
+
+                description:
+                    document.getElementById("description").value.trim(),
+
+                instructions:
+                    document.getElementById("instructions").value.trim(),
+
+                content_type: contentType,
+
+                resource_url: resourceUrl || null,
+
+                cover_image_path:
+                    document.getElementById("cover").value.trim() || null,
+
+                is_published:
+                    document.getElementById("published").checked,
+
+                updated_at: new Date().toISOString()
+
+            };
 
             if (id) {
 
@@ -1306,6 +1858,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                     .eq("id", id);
 
                 if (error) throw error;
+
+                savedWorksheetId = id;
 
             } else {
 
@@ -1321,7 +1875,21 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             }
 
+            // Simpan kategori.
             await saveWorksheetCategories(savedWorksheetId);
+
+            // Bersihkan file lama setelah URL baru berhasil disimpan.
+            if (
+                originalResourceUrl &&
+                originalResourceUrl !== resourceUrl
+            ) {
+
+                await removeStorageFileIfUnused(
+                    originalResourceUrl,
+                    savedWorksheetId
+                );
+
+            }
 
             showFormMessage(
                 "Lembar Kerja dan kategorinya berhasil disimpan.",
@@ -1329,9 +1897,22 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
             resetForm();
+
             await loadWorksheets();
 
         } catch (error) {
+
+            // Jika penyimpanan data utama gagal, hapus unggahan baru.
+            // Jika data utama sudah tersimpan, jangan hapus file yang
+            // mungkin sudah direferensikan oleh database.
+            if (uploadedFile && !savedWorksheetId) {
+
+                await supabase
+                    .storage
+                    .from(STORAGE_BUCKET)
+                    .remove([uploadedFile.path]);
+
+            }
 
             showFormMessage(
                 "Gagal menyimpan Lembar Kerja: " +
@@ -1341,7 +1922,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         } finally {
 
             isSaving = false;
+
             saveButton.disabled = false;
+            cancelButton.disabled = false;
+
             updateSaveButton();
 
         }
@@ -1369,11 +1953,15 @@ document.addEventListener("DOMContentLoaded", async function () {
             document.getElementById("instructions").value =
                 item.instructions || "";
 
-            document.getElementById("contentType").value =
+            contentTypeInput.value =
                 item.content_type || "pdf";
 
-            document.getElementById("resourceUrl").value =
-                item.resource_url || "";
+            originalResourceUrl = item.resource_url || null;
+
+            resourceUrlInput.value =
+                item.content_type === "interactive"
+                    ? (item.resource_url || "")
+                    : "";
 
             document.getElementById("cover").value =
                 item.cover_image_path || "";
@@ -1381,12 +1969,28 @@ document.addEventListener("DOMContentLoaded", async function () {
             document.getElementById("published").checked =
                 item.is_published === true;
 
+            pdfFileInput.value = "";
+
+            selectedFileInfo.replaceChildren();
+            selectedFileInfo.classList.remove("visible");
+
+            uploadStatus.textContent = "";
+
+            showCurrentPdf(
+                item.content_type === "pdf"
+                    ? item.resource_url
+                    : null
+            );
+
+            updateContentTypeDisplay();
+
             await loadWorksheetCategories(item.id);
 
             document.getElementById("formTitle").textContent =
                 "Edit Lembar Kerja";
 
             updateSaveButton();
+
             cancelButton.hidden = false;
 
             formMessage.textContent = "";
@@ -1434,10 +2038,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                     .eq("worksheet_id", item.id);
 
                 if (error) {
+
                     throw new Error(
                         "Gagal menghapus hubungan pada " +
                         table + ": " + error.message
                     );
+
                 }
 
             }
@@ -1448,6 +2054,18 @@ document.addEventListener("DOMContentLoaded", async function () {
                 .eq("id", item.id);
 
             if (deleteError) throw deleteError;
+
+            // Hapus PDF hanya jika sudah tidak dipakai worksheet lain.
+            if (
+                item.content_type === "pdf" &&
+                item.resource_url
+            ) {
+
+                await removeStorageFileIfUnused(
+                    item.resource_url
+                );
+
+            }
 
             alert("Lembar Kerja berhasil dihapus.");
 
@@ -1478,14 +2096,32 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         worksheetIdInput.value = "";
 
+        originalResourceUrl = null;
+
         document.getElementById("formTitle").textContent =
             "Tambah Lembar Kerja Baru";
 
         saveButton.textContent = "Simpan Lembar Kerja";
+
         cancelButton.hidden = true;
 
         document.getElementById("published").checked = true;
-        document.getElementById("contentType").value = "pdf";
+
+        contentTypeInput.value = "pdf";
+
+        pdfFileInput.value = "";
+
+        resourceUrlInput.value = "";
+
+        selectedFileInfo.replaceChildren();
+        selectedFileInfo.classList.remove("visible");
+
+        currentPdfInfo.replaceChildren();
+        currentPdfInfo.hidden = true;
+
+        uploadStatus.textContent = "";
+
+        updateContentTypeDisplay();
 
         renderLevels();
         renderTopics();
@@ -1532,11 +2168,14 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     try {
 
+        updateContentTypeDisplay();
+
         const authorized = await checkAdmin();
 
         if (!authorized) return;
 
         await loadCategories();
+
         await loadWorksheets();
 
     } catch (error) {
